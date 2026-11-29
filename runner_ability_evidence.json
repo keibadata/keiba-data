@@ -1,6 +1,6 @@
 {
-  "updated_at": "2026-11-29T08:19:36.228687+09:00",
-  "target_race_id": "202605050801",
+  "updated_at": "2026-11-29T09:06:23.474111+09:00",
+  "target_race_id": "202608050802",
   "version": "ability_evidence_v1",
   "comparison_schema_version": "field_comparison_v1",
   "position_schema_version": "corner_position_evidence_v1",
@@ -9,26 +9,26 @@
   "future_race_usage": false,
   "leak_check_passed": true,
   "summary": {
-    "horse_count": 16,
-    "past_race_count": 39,
-    "field_matched_count": 39,
+    "horse_count": 10,
+    "past_race_count": 19,
+    "field_matched_count": 18,
     "field_conflict_count": 0,
-    "winner_time_gap_count": 39,
-    "direct_comparison_row_count": 6,
-    "comparable_direct_row_count": 6,
-    "unique_direct_meeting_count": 3,
-    "unique_comparable_meeting_count": 3,
+    "winner_time_gap_count": 18,
+    "direct_comparison_row_count": 4,
+    "comparable_direct_row_count": 4,
+    "unique_direct_meeting_count": 2,
+    "unique_comparable_meeting_count": 2,
     "pace_known_count": 0,
-    "passing_4c_known_count": 38,
-    "passing_4c_unknown_count": 1,
-    "passing_4c_history_observed_count": 39,
-    "passing_4c_db_difference_count": 13,
+    "passing_4c_known_count": 17,
+    "passing_4c_unknown_count": 2,
+    "passing_4c_history_observed_count": 18,
+    "passing_4c_db_difference_count": 7,
     "passing_4c_conflict_count": 0,
-    "race_lap_unique_count": 36,
-    "race_lap_linked_run_count": 39,
-    "race_lap_unlinked_run_count": 0,
+    "race_lap_unique_count": 16,
+    "race_lap_linked_run_count": 18,
+    "race_lap_unlinked_run_count": 1,
     "race_lap_invalid_count": 0,
-    "source_pace_known_run_count": 39
+    "source_pace_known_run_count": 18
   },
   "notes": [
     "クラスは実績の分類。クラス名だけで能力を決めない。",
@@ -47,131 +47,59 @@
   ],
   "horses": [
     {
-      "horse_id": "2024102970",
+      "horse_id": "2024107261",
       "horse_number": "1",
-      "horse_name": "ロジグローリー",
+      "horse_name": "エスヴェドラ",
       "class_counts": {
-        "未勝利": 2,
         "新馬": 1
       },
       "past_races": [
         {
-          "race_id": "202605050402",
-          "date": "2026-11-15",
-          "race_name": "2歳未勝利",
-          "race_class": "未勝利",
+          "race_id": "202608041105",
+          "date": "2026-11-01",
+          "race_name": "2歳新馬",
+          "race_class": "新馬",
           "race_class_source": "race_name",
           "surface": "芝",
-          "distance": 1800.0,
-          "finish_raw": "6",
-          "finish": 6,
-          "last3f": 34.6,
-          "passing_raw": "11-11-11",
-          "margin_raw": "0.7",
+          "distance": 1600.0,
+          "finish_raw": "5",
+          "finish": 5,
+          "last3f": 34.9,
+          "passing_raw": "4-2",
+          "margin_raw": "1.3",
           "field": {
             "matched": true,
             "classified_finish_count": 17,
             "last3f_observed_count": 17,
-            "last3f_rank": 6,
-            "winner_time_gap_seconds": 0.7,
-            "passing_4c": 11,
+            "last3f_rank": 12,
+            "winner_time_gap_seconds": 1.3,
+            "passing_4c": 2,
             "passing_4c_evidence": {
-              "value": 11,
+              "value": 2,
               "status": "history_within_group_range",
               "source": "runner_history.passing",
-              "history_value": 11,
-              "database_flat_value": 12,
-              "past_horse_number": "13",
-              "corner_order_raw": "12,17(2,16)11,6(3,9,14)8(1,13)(4,7)(10,15)5",
+              "history_value": 2,
+              "database_flat_value": 4,
+              "past_horse_number": "14",
+              "corner_order_raw": "15(17,6,14)(2,3,8)(4,9,12)(7,10,16)11,5(1,13)",
               "group": {
                 "horse_numbers": [
-                  1,
-                  13
+                  17,
+                  6,
+                  14
                 ],
-                "rank_min": 11,
-                "rank_max": 12,
+                "rank_min": 2,
+                "rank_max": 4,
                 "leader_horse_number": null
               },
               "database_difference": true,
-              "unknown_reason": ""
-            },
-            "current_opponents": [
-              {
-                "comparison_key": "202605050402|2024102970|2024107076",
-                "horse_id": "2024107076",
-                "horse_name": "シュートザワークス",
-                "current_horse_number": "5",
-                "past_horse_number": "11",
-                "finish_raw": "2",
-                "finish": 2,
-                "own_finish": 6,
-                "outcome": "後着",
-                "own_minus_opponent_seconds": 0.6
-              }
-            ],
-            "comparison_conflicts": [],
-            "pace_label": null,
-            "pace_unknown_reason": "ラップ接続済み。ペース判定・展開有利不利は未判定",
-            "race_lap_key": "202605050402",
-            "source_pace_code": "S",
-            "race_lap_unknown_reason": ""
-          },
-          "opponent_strength": null,
-          "pace_advantage": null,
-          "trouble": null,
-          "issue_resolution": null,
-          "unknowns": [
-            "相手の実力",
-            "展開の有利不利",
-            "不利の有無",
-            "課題克服"
-          ],
-          "flags": []
-        },
-        {
-          "race_id": "202606040104",
-          "date": "2026-09-05",
-          "race_name": "2歳未勝利",
-          "race_class": "未勝利",
-          "race_class_source": "race_name",
-          "surface": "芝",
-          "distance": 1800.0,
-          "finish_raw": "8",
-          "finish": 8,
-          "last3f": 36.3,
-          "passing_raw": "7-8-4-5",
-          "margin_raw": "1.7",
-          "field": {
-            "matched": true,
-            "classified_finish_count": 11,
-            "last3f_observed_count": 11,
-            "last3f_rank": 9,
-            "winner_time_gap_seconds": 1.7,
-            "passing_4c": 5,
-            "passing_4c_evidence": {
-              "value": 5,
-              "status": "history_within_group_range",
-              "source": "runner_history.passing",
-              "history_value": 5,
-              "database_flat_value": 5,
-              "past_horse_number": "6",
-              "corner_order_raw": "(*5,10)8,1,6(3,2)4,9,11=7",
-              "group": {
-                "horse_numbers": [
-                  6
-                ],
-                "rank_min": 5,
-                "rank_max": 5,
-                "leader_horse_number": null
-              },
-              "database_difference": false,
               "unknown_reason": ""
             },
             "current_opponents": [],
             "comparison_conflicts": [],
             "pace_label": null,
             "pace_unknown_reason": "ラップ接続済み。ペース判定・展開有利不利は未判定",
-            "race_lap_key": "202606040104",
+            "race_lap_key": "202608041105",
             "source_pace_code": "S",
             "race_lap_unknown_reason": ""
           },
@@ -186,26 +114,37 @@
             "課題克服"
           ],
           "flags": []
-        },
+        }
+      ]
+    },
+    {
+      "horse_id": "2024101071",
+      "horse_number": "2",
+      "horse_name": "サウンドファイト",
+      "class_counts": {
+        "未勝利": 2,
+        "新馬": 1
+      },
+      "past_races": [
         {
-          "race_id": "202604030202",
-          "date": "2026-08-23",
-          "race_name": "2歳新馬",
-          "race_class": "新馬",
+          "race_id": "202608050304",
+          "date": "2026-11-14",
+          "race_name": "2歳未勝利",
+          "race_class": "未勝利",
           "race_class_source": "race_name",
           "surface": "芝",
-          "distance": 2000.0,
-          "finish_raw": "5",
-          "finish": 5,
-          "last3f": 35.3,
-          "passing_raw": "1-1-1-1",
-          "margin_raw": "0.7",
+          "distance": 1800.0,
+          "finish_raw": "2",
+          "finish": 2,
+          "last3f": 34.2,
+          "passing_raw": "2-1",
+          "margin_raw": "0.1",
           "field": {
             "matched": true,
-            "classified_finish_count": 11,
-            "last3f_observed_count": 11,
-            "last3f_rank": 6,
-            "winner_time_gap_seconds": 0.7,
+            "classified_finish_count": 13,
+            "last3f_observed_count": 13,
+            "last3f_rank": 2,
+            "winner_time_gap_seconds": 0.1,
             "passing_4c": 1,
             "passing_4c_evidence": {
               "value": 1,
@@ -213,26 +152,158 @@
               "source": "runner_history.passing",
               "history_value": 1,
               "database_flat_value": 2,
-              "past_horse_number": "10",
-              "corner_order_raw": "(7,*10,3)9(4,8,11)6,1,5-2",
+              "past_horse_number": "9",
+              "corner_order_raw": "(12,*9,13)(5,4,8)(1,2,11)-3(7,10)6",
               "group": {
                 "horse_numbers": [
-                  7,
-                  10,
-                  3
+                  12,
+                  9,
+                  13
                 ],
                 "rank_min": 1,
                 "rank_max": 3,
-                "leader_horse_number": 10
+                "leader_horse_number": 9
               },
               "database_difference": true,
+              "unknown_reason": ""
+            },
+            "current_opponents": [
+              {
+                "comparison_key": "202608050304|2024101071|2024104848",
+                "horse_id": "2024104848",
+                "horse_name": "ナムラサフラン",
+                "current_horse_number": "5",
+                "past_horse_number": "5",
+                "finish_raw": "8",
+                "finish": 8,
+                "own_finish": 2,
+                "outcome": "先着",
+                "own_minus_opponent_seconds": -1.3
+              }
+            ],
+            "comparison_conflicts": [],
+            "pace_label": null,
+            "pace_unknown_reason": "ラップ接続済み。ペース判定・展開有利不利は未判定",
+            "race_lap_key": "202608050304",
+            "source_pace_code": "S",
+            "race_lap_unknown_reason": ""
+          },
+          "opponent_strength": null,
+          "pace_advantage": null,
+          "trouble": null,
+          "issue_resolution": null,
+          "unknowns": [
+            "相手の実力",
+            "展開の有利不利",
+            "不利の有無",
+            "課題克服"
+          ],
+          "flags": []
+        },
+        {
+          "race_id": "202607030101",
+          "date": "2026-08-22",
+          "race_name": "2歳未勝利",
+          "race_class": "未勝利",
+          "race_class_source": "race_name",
+          "surface": "芝",
+          "distance": 1600.0,
+          "finish_raw": "3",
+          "finish": 3,
+          "last3f": 34.3,
+          "passing_raw": "3-4-4",
+          "margin_raw": "0.6",
+          "field": {
+            "matched": true,
+            "classified_finish_count": 9,
+            "last3f_observed_count": 9,
+            "last3f_rank": 2,
+            "winner_time_gap_seconds": 0.6,
+            "passing_4c": 4,
+            "passing_4c_evidence": {
+              "value": 4,
+              "status": "history_within_group_range",
+              "source": "runner_history.passing",
+              "history_value": 4,
+              "database_flat_value": 4,
+              "past_horse_number": "4",
+              "corner_order_raw": "(*2,6)1-4(7,3)8,9-5",
+              "group": {
+                "horse_numbers": [
+                  4
+                ],
+                "rank_min": 4,
+                "rank_max": 4,
+                "leader_horse_number": null
+              },
+              "database_difference": false,
               "unknown_reason": ""
             },
             "current_opponents": [],
             "comparison_conflicts": [],
             "pace_label": null,
             "pace_unknown_reason": "ラップ接続済み。ペース判定・展開有利不利は未判定",
-            "race_lap_key": "202604030202",
+            "race_lap_key": "202607030101",
+            "source_pace_code": "M",
+            "race_lap_unknown_reason": ""
+          },
+          "opponent_strength": null,
+          "pace_advantage": null,
+          "trouble": null,
+          "issue_resolution": null,
+          "unknowns": [
+            "相手の実力",
+            "展開の有利不利",
+            "不利の有無",
+            "課題克服"
+          ],
+          "flags": []
+        },
+        {
+          "race_id": "202607020403",
+          "date": "2026-08-02",
+          "race_name": "2歳新馬",
+          "race_class": "新馬",
+          "race_class_source": "race_name",
+          "surface": "芝",
+          "distance": 1600.0,
+          "finish_raw": "8",
+          "finish": 8,
+          "last3f": 34.5,
+          "passing_raw": "7-7-6",
+          "margin_raw": "0.8",
+          "field": {
+            "matched": true,
+            "classified_finish_count": 10,
+            "last3f_observed_count": 10,
+            "last3f_rank": 5,
+            "winner_time_gap_seconds": 0.8,
+            "passing_4c": 6,
+            "passing_4c_evidence": {
+              "value": 6,
+              "status": "history_within_group_range",
+              "source": "runner_history.passing",
+              "history_value": 6,
+              "database_flat_value": 6,
+              "past_horse_number": "4",
+              "corner_order_raw": "3,2(1,9)8(4,10)7,6-5",
+              "group": {
+                "horse_numbers": [
+                  4,
+                  10
+                ],
+                "rank_min": 6,
+                "rank_max": 7,
+                "leader_horse_number": null
+              },
+              "database_difference": false,
+              "unknown_reason": ""
+            },
+            "current_opponents": [],
+            "comparison_conflicts": [],
+            "pace_label": null,
+            "pace_unknown_reason": "ラップ接続済み。ペース判定・展開有利不利は未判定",
+            "race_lap_key": "202607020403",
             "source_pace_code": "S",
             "race_lap_unknown_reason": ""
           },
@@ -251,59 +322,102 @@
       ]
     },
     {
-      "horse_id": "2024101391",
-      "horse_number": "2",
-      "horse_name": "フェスティヴガッツ",
+      "horse_id": "2024101904",
+      "horse_number": "3",
+      "horse_name": "マイフレダ",
       "class_counts": {
+        "不明": 1,
         "未勝利": 1,
         "新馬": 1
       },
       "past_races": [
         {
-          "race_id": "202603030103",
-          "date": "2026-11-07",
+          "race_id": "202650111810",
+          "date": "2026-11-18",
+          "race_name": "JRA交流水晶山特別",
+          "race_class": null,
+          "race_class_source": "race_name",
+          "surface": "ダート",
+          "distance": 1400.0,
+          "finish_raw": "6",
+          "finish": 6,
+          "last3f": 44.2,
+          "passing_raw": "3-3-4-6",
+          "margin_raw": "3.1",
+          "field": {
+            "matched": false,
+            "classified_finish_count": null,
+            "last3f_observed_count": null,
+            "last3f_rank": null,
+            "winner_time_gap_seconds": null,
+            "passing_4c": null,
+            "passing_4c_evidence": null,
+            "current_opponents": [],
+            "comparison_conflicts": [],
+            "pace_label": null,
+            "pace_unknown_reason": "ラップ・ペース判定データ未接続",
+            "race_lap_key": null,
+            "source_pace_code": null,
+            "race_lap_unknown_reason": "対応する検証済みラップがない"
+          },
+          "opponent_strength": null,
+          "pace_advantage": null,
+          "trouble": null,
+          "issue_resolution": null,
+          "unknowns": [
+            "相手の実力",
+            "展開の有利不利",
+            "不利の有無",
+            "課題克服"
+          ],
+          "flags": []
+        },
+        {
+          "race_id": "202609040503",
+          "date": "2026-09-19",
           "race_name": "2歳未勝利",
           "race_class": "未勝利",
           "race_class_source": "race_name",
           "surface": "ダート",
-          "distance": 1700.0,
-          "finish_raw": "3",
-          "finish": 3,
-          "last3f": 38.1,
-          "passing_raw": "8-7-7-6",
-          "margin_raw": "0.3",
+          "distance": 1400.0,
+          "finish_raw": "10",
+          "finish": 10,
+          "last3f": 40.2,
+          "passing_raw": "7-7",
+          "margin_raw": "2.2",
           "field": {
             "matched": true,
-            "classified_finish_count": 15,
-            "last3f_observed_count": 15,
-            "last3f_rank": 3,
-            "winner_time_gap_seconds": 0.3,
-            "passing_4c": 6,
+            "classified_finish_count": 11,
+            "last3f_observed_count": 11,
+            "last3f_rank": 7,
+            "winner_time_gap_seconds": 2.2,
+            "passing_4c": 7,
             "passing_4c_evidence": {
-              "value": 6,
+              "value": 7,
               "status": "history_within_group_range",
               "source": "runner_history.passing",
-              "history_value": 6,
-              "database_flat_value": 6,
+              "history_value": 7,
+              "database_flat_value": 8,
               "past_horse_number": "9",
-              "corner_order_raw": "(*15,4)(1,5)2(9,13)(8,12)(6,3)(14,11)10=7",
+              "corner_order_raw": "(*3,5)(1,10)(4,2)(11,9,7)-8=6",
               "group": {
                 "horse_numbers": [
+                  11,
                   9,
-                  13
+                  7
                 ],
-                "rank_min": 6,
-                "rank_max": 7,
+                "rank_min": 7,
+                "rank_max": 9,
                 "leader_horse_number": null
               },
-              "database_difference": false,
+              "database_difference": true,
               "unknown_reason": ""
             },
             "current_opponents": [],
             "comparison_conflicts": [],
             "pace_label": null,
             "pace_unknown_reason": "ラップ接続済み。ペース判定・展開有利不利は未判定",
-            "race_lap_key": "202603030103",
+            "race_lap_key": "202609040503",
             "source_pace_code": "H",
             "race_lap_unknown_reason": ""
           },
@@ -320,41 +434,42 @@
           "flags": []
         },
         {
-          "race_id": "202605040404",
-          "date": "2026-10-11",
+          "race_id": "202607030303",
+          "date": "2026-08-29",
           "race_name": "2歳新馬",
           "race_class": "新馬",
           "race_class_source": "race_name",
-          "surface": "ダート",
-          "distance": 1600.0,
-          "finish_raw": "5",
-          "finish": 5,
-          "last3f": 38.8,
-          "passing_raw": "1-1",
-          "margin_raw": "1.4",
+          "surface": "芝",
+          "distance": 1400.0,
+          "finish_raw": "8",
+          "finish": 8,
+          "last3f": 34.3,
+          "passing_raw": "10-8",
+          "margin_raw": "0.7",
           "field": {
             "matched": true,
-            "classified_finish_count": 16,
-            "last3f_observed_count": 16,
-            "last3f_rank": 12,
-            "winner_time_gap_seconds": 1.4,
-            "passing_4c": 1,
+            "classified_finish_count": 12,
+            "last3f_observed_count": 12,
+            "last3f_rank": 6,
+            "winner_time_gap_seconds": 0.7,
+            "passing_4c": 8,
             "passing_4c_evidence": {
-              "value": 1,
+              "value": 8,
               "status": "history_within_group_range",
               "source": "runner_history.passing",
-              "history_value": 1,
-              "database_flat_value": 1,
-              "past_horse_number": "3",
-              "corner_order_raw": "(*3,8)15(1,7)(9,11)(10,16)(13,14)(2,6)5-12-4",
+              "history_value": 8,
+              "database_flat_value": 8,
+              "past_horse_number": "9",
+              "corner_order_raw": "2,4,5,7(1,8,6)(9,12,3)10-11",
               "group": {
                 "horse_numbers": [
-                  3,
-                  8
+                  9,
+                  12,
+                  3
                 ],
-                "rank_min": 1,
-                "rank_max": 2,
-                "leader_horse_number": 3
+                "rank_min": 8,
+                "rank_max": 10,
+                "leader_horse_number": null
               },
               "database_difference": false,
               "unknown_reason": ""
@@ -363,8 +478,8 @@
             "comparison_conflicts": [],
             "pace_label": null,
             "pace_unknown_reason": "ラップ接続済み。ペース判定・展開有利不利は未判定",
-            "race_lap_key": "202605040404",
-            "source_pace_code": "M",
+            "race_lap_key": "202607030303",
+            "source_pace_code": "S",
             "race_lap_unknown_reason": ""
           },
           "opponent_strength": null,
@@ -382,59 +497,215 @@
       ]
     },
     {
-      "horse_id": "2024102784",
-      "horse_number": "3",
-      "horse_name": "ヤマニンスペッキオ",
+      "horse_id": "2024101594",
+      "horse_number": "4",
+      "horse_name": "エイシンジュゲム",
       "class_counts": {
-        "未勝利": 2,
         "新馬": 1
       },
       "past_races": [
         {
-          "race_id": "202605040501",
-          "date": "2026-10-12",
-          "race_name": "2歳未勝利",
-          "race_class": "未勝利",
+          "race_id": "202608050105",
+          "date": "2026-11-07",
+          "race_name": "2歳新馬",
+          "race_class": "新馬",
           "race_class_source": "race_name",
-          "surface": "ダート",
-          "distance": 1400.0,
-          "finish_raw": "4",
-          "finish": 4,
-          "last3f": 37.6,
-          "passing_raw": "6-6",
-          "margin_raw": "1.7",
+          "surface": "芝",
+          "distance": 1800.0,
+          "finish_raw": "2",
+          "finish": 2,
+          "last3f": 33.9,
+          "passing_raw": "5-2",
+          "margin_raw": "0.1",
           "field": {
             "matched": true,
-            "classified_finish_count": 16,
-            "last3f_observed_count": 16,
-            "last3f_rank": 5,
-            "winner_time_gap_seconds": 1.7,
-            "passing_4c": 6,
+            "classified_finish_count": 8,
+            "last3f_observed_count": 8,
+            "last3f_rank": 1,
+            "winner_time_gap_seconds": 0.1,
+            "passing_4c": 2,
             "passing_4c_evidence": {
-              "value": 6,
+              "value": 2,
               "status": "history_within_group_range",
               "source": "runner_history.passing",
-              "history_value": 6,
-              "database_flat_value": 7,
-              "past_horse_number": "13",
-              "corner_order_raw": "4,15,2(6,10)-(11,13)(7,16)(3,8)-12(14,9)5,1",
+              "history_value": 2,
+              "database_flat_value": 3,
+              "past_horse_number": "8",
+              "corner_order_raw": "2(5,8)(1,7)(3,6)-4",
               "group": {
                 "horse_numbers": [
-                  11,
-                  13
+                  5,
+                  8
                 ],
-                "rank_min": 6,
-                "rank_max": 7,
+                "rank_min": 2,
+                "rank_max": 3,
                 "leader_horse_number": null
               },
               "database_difference": true,
+              "unknown_reason": ""
+            },
+            "current_opponents": [
+              {
+                "comparison_key": "202608050105|2024101154|2024101594",
+                "horse_id": "2024101154",
+                "horse_name": "アルフレッド",
+                "current_horse_number": "8",
+                "past_horse_number": "3",
+                "finish_raw": "5",
+                "finish": 5,
+                "own_finish": 2,
+                "outcome": "先着",
+                "own_minus_opponent_seconds": -1.4
+              }
+            ],
+            "comparison_conflicts": [],
+            "pace_label": null,
+            "pace_unknown_reason": "ラップ接続済み。ペース判定・展開有利不利は未判定",
+            "race_lap_key": "202608050105",
+            "source_pace_code": "S",
+            "race_lap_unknown_reason": ""
+          },
+          "opponent_strength": null,
+          "pace_advantage": null,
+          "trouble": null,
+          "issue_resolution": null,
+          "unknowns": [
+            "相手の実力",
+            "展開の有利不利",
+            "不利の有無",
+            "課題克服"
+          ],
+          "flags": []
+        }
+      ]
+    },
+    {
+      "horse_id": "2024104848",
+      "horse_number": "5",
+      "horse_name": "ナムラサフラン",
+      "class_counts": {
+        "未勝利": 3,
+        "新馬": 1
+      },
+      "past_races": [
+        {
+          "race_id": "202608050304",
+          "date": "2026-11-14",
+          "race_name": "2歳未勝利",
+          "race_class": "未勝利",
+          "race_class_source": "race_name",
+          "surface": "芝",
+          "distance": 1800.0,
+          "finish_raw": "8",
+          "finish": 8,
+          "last3f": 35.3,
+          "passing_raw": "3-4",
+          "margin_raw": "1.4",
+          "field": {
+            "matched": true,
+            "classified_finish_count": 13,
+            "last3f_observed_count": 13,
+            "last3f_rank": 11,
+            "winner_time_gap_seconds": 1.4,
+            "passing_4c": 4,
+            "passing_4c_evidence": {
+              "value": 4,
+              "status": "history_within_group_range",
+              "source": "runner_history.passing",
+              "history_value": 4,
+              "database_flat_value": 4,
+              "past_horse_number": "5",
+              "corner_order_raw": "(12,*9,13)(5,4,8)(1,2,11)-3(7,10)6",
+              "group": {
+                "horse_numbers": [
+                  5,
+                  4,
+                  8
+                ],
+                "rank_min": 4,
+                "rank_max": 6,
+                "leader_horse_number": null
+              },
+              "database_difference": false,
+              "unknown_reason": ""
+            },
+            "current_opponents": [
+              {
+                "comparison_key": "202608050304|2024101071|2024104848",
+                "horse_id": "2024101071",
+                "horse_name": "サウンドファイト",
+                "current_horse_number": "2",
+                "past_horse_number": "9",
+                "finish_raw": "2",
+                "finish": 2,
+                "own_finish": 8,
+                "outcome": "後着",
+                "own_minus_opponent_seconds": 1.3
+              }
+            ],
+            "comparison_conflicts": [],
+            "pace_label": null,
+            "pace_unknown_reason": "ラップ接続済み。ペース判定・展開有利不利は未判定",
+            "race_lap_key": "202608050304",
+            "source_pace_code": "S",
+            "race_lap_unknown_reason": ""
+          },
+          "opponent_strength": null,
+          "pace_advantage": null,
+          "trouble": null,
+          "issue_resolution": null,
+          "unknowns": [
+            "相手の実力",
+            "展開の有利不利",
+            "不利の有無",
+            "課題克服"
+          ],
+          "flags": []
+        },
+        {
+          "race_id": "202608041002",
+          "date": "2026-10-31",
+          "race_name": "2歳未勝利",
+          "race_class": "未勝利",
+          "race_class_source": "race_name",
+          "surface": "芝",
+          "distance": 1600.0,
+          "finish_raw": "6",
+          "finish": 6,
+          "last3f": 34.3,
+          "passing_raw": "7-7",
+          "margin_raw": "0.4",
+          "field": {
+            "matched": true,
+            "classified_finish_count": 10,
+            "last3f_observed_count": 10,
+            "last3f_rank": 4,
+            "winner_time_gap_seconds": 0.4,
+            "passing_4c": 7,
+            "passing_4c_evidence": {
+              "value": 7,
+              "status": "history_within_group_range",
+              "source": "runner_history.passing",
+              "history_value": 7,
+              "database_flat_value": 7,
+              "past_horse_number": "3",
+              "corner_order_raw": "9,8(1,10)6,5,3,7(2,4)",
+              "group": {
+                "horse_numbers": [
+                  3
+                ],
+                "rank_min": 7,
+                "rank_max": 7,
+                "leader_horse_number": null
+              },
+              "database_difference": false,
               "unknown_reason": ""
             },
             "current_opponents": [],
             "comparison_conflicts": [],
             "pace_label": null,
             "pace_unknown_reason": "ラップ接続済み。ペース判定・展開有利不利は未判定",
-            "race_lap_key": "202605040501",
+            "race_lap_key": "202608041002",
             "source_pace_code": "M",
             "race_lap_unknown_reason": ""
           },
@@ -451,39 +722,39 @@
           "flags": []
         },
         {
-          "race_id": "202606040703",
-          "date": "2026-09-22",
+          "race_id": "202608040602",
+          "date": "2026-10-17",
           "race_name": "2歳未勝利",
           "race_class": "未勝利",
           "race_class_source": "race_name",
-          "surface": "ダート",
+          "surface": "芝",
           "distance": 1200.0,
-          "finish_raw": "5",
-          "finish": 5,
-          "last3f": 38.0,
-          "passing_raw": "6-5",
-          "margin_raw": "0.8",
+          "finish_raw": "10",
+          "finish": 10,
+          "last3f": 34.3,
+          "passing_raw": "11-11",
+          "margin_raw": "1.5",
           "field": {
             "matched": true,
             "classified_finish_count": 11,
             "last3f_observed_count": 11,
-            "last3f_rank": 6,
-            "winner_time_gap_seconds": 0.8,
-            "passing_4c": 5,
+            "last3f_rank": 7,
+            "winner_time_gap_seconds": 1.5,
+            "passing_4c": 11,
             "passing_4c_evidence": {
-              "value": 5,
+              "value": 11,
               "status": "history_within_group_range",
               "source": "runner_history.passing",
-              "history_value": 5,
-              "database_flat_value": 5,
-              "past_horse_number": "9",
-              "corner_order_raw": "(*5,8)(6,2)-9,7,4,3(11,10)1",
+              "history_value": 11,
+              "database_flat_value": 11,
+              "past_horse_number": "2",
+              "corner_order_raw": "4(7,6)(1,3)5(11,8)(10,9)-2",
               "group": {
                 "horse_numbers": [
-                  9
+                  2
                 ],
-                "rank_min": 5,
-                "rank_max": 5,
+                "rank_min": 11,
+                "rank_max": 11,
                 "leader_horse_number": null
               },
               "database_difference": false,
@@ -493,8 +764,8 @@
             "comparison_conflicts": [],
             "pace_label": null,
             "pace_unknown_reason": "ラップ接続済み。ペース判定・展開有利不利は未判定",
-            "race_lap_key": "202606040703",
-            "source_pace_code": "H",
+            "race_lap_key": "202608040602",
+            "source_pace_code": "M",
             "race_lap_unknown_reason": ""
           },
           "opponent_strength": null,
@@ -510,39 +781,38 @@
           "flags": []
         },
         {
-          "race_id": "202606040106",
-          "date": "2026-09-05",
+          "race_id": "202607020302",
+          "date": "2026-08-01",
           "race_name": "2歳新馬",
           "race_class": "新馬",
           "race_class_source": "race_name",
-          "surface": "ダート",
-          "distance": 1200.0,
-          "finish_raw": "10",
-          "finish": 10,
-          "last3f": 37.7,
-          "passing_raw": "11-11",
-          "margin_raw": "3.0",
+          "surface": "芝",
+          "distance": 1400.0,
+          "finish_raw": "11",
+          "finish": 11,
+          "last3f": 34.5,
+          "passing_raw": "12-12",
+          "margin_raw": "2.0",
           "field": {
             "matched": true,
-            "classified_finish_count": 14,
-            "last3f_observed_count": 14,
-            "last3f_rank": 4,
-            "winner_time_gap_seconds": 3.0,
-            "passing_4c": 11,
+            "classified_finish_count": 13,
+            "last3f_observed_count": 13,
+            "last3f_rank": 7,
+            "winner_time_gap_seconds": 2.0,
+            "passing_4c": 12,
             "passing_4c_evidence": {
-              "value": 11,
+              "value": 12,
               "status": "history_within_group_range",
               "source": "runner_history.passing",
-              "history_value": 11,
-              "database_flat_value": 11,
-              "past_horse_number": "7",
-              "corner_order_raw": "10=1-14-13(2,11)-12-5-(9,8)-(7,3)-(6,4)",
+              "history_value": 12,
+              "database_flat_value": 12,
+              "past_horse_number": "2",
+              "corner_order_raw": "4(8,13)3(6,11)(1,7)12(5,9)-2=10",
               "group": {
                 "horse_numbers": [
-                  7,
-                  3
+                  2
                 ],
-                "rank_min": 11,
+                "rank_min": 12,
                 "rank_max": 12,
                 "leader_horse_number": null
               },
@@ -553,8 +823,8 @@
             "comparison_conflicts": [],
             "pace_label": null,
             "pace_unknown_reason": "ラップ接続済み。ペース判定・展開有利不利は未判定",
-            "race_lap_key": "202606040106",
-            "source_pace_code": "H",
+            "race_lap_key": "202607020302",
+            "source_pace_code": "M",
             "race_lap_unknown_reason": ""
           },
           "opponent_strength": null,
@@ -572,49 +842,50 @@
       ]
     },
     {
-      "horse_id": "2024104505",
-      "horse_number": "4",
-      "horse_name": "グラスリズム",
+      "horse_id": "2024100483",
+      "horse_number": "6",
+      "horse_name": "ケーリュケイオン",
       "class_counts": {
         "未勝利": 1,
         "新馬": 1
       },
       "past_races": [
         {
-          "race_id": "202605050201",
-          "date": "2026-11-08",
+          "race_id": "202608050401",
+          "date": "2026-11-15",
           "race_name": "2歳未勝利",
           "race_class": "未勝利",
           "race_class_source": "race_name",
           "surface": "ダート",
-          "distance": 1600.0,
-          "finish_raw": "8",
-          "finish": 8,
-          "last3f": 39.2,
-          "passing_raw": "11-11",
-          "margin_raw": "1.4",
+          "distance": 1800.0,
+          "finish_raw": "3",
+          "finish": 3,
+          "last3f": 39.6,
+          "passing_raw": "1-1-1-1",
+          "margin_raw": "0.3",
           "field": {
             "matched": true,
-            "classified_finish_count": 11,
-            "last3f_observed_count": 11,
-            "last3f_rank": 3,
-            "winner_time_gap_seconds": 1.4,
-            "passing_4c": 11,
+            "classified_finish_count": 9,
+            "last3f_observed_count": 9,
+            "last3f_rank": 5,
+            "winner_time_gap_seconds": 0.3,
+            "passing_4c": 1,
             "passing_4c_evidence": {
-              "value": 11,
+              "value": 1,
               "status": "history_within_group_range",
               "source": "runner_history.passing",
-              "history_value": 11,
-              "database_flat_value": 11,
-              "past_horse_number": "8",
-              "corner_order_raw": "2(6,7)10(1,3,9)-11,4-5,8",
+              "history_value": 1,
+              "database_flat_value": 1,
+              "past_horse_number": "2",
+              "corner_order_raw": "(*2,7)3-1,4,6,5(9,8)",
               "group": {
                 "horse_numbers": [
-                  8
+                  2,
+                  7
                 ],
-                "rank_min": 11,
-                "rank_max": 11,
-                "leader_horse_number": null
+                "rank_min": 1,
+                "rank_max": 2,
+                "leader_horse_number": 2
               },
               "database_difference": false,
               "unknown_reason": ""
@@ -623,7 +894,7 @@
             "comparison_conflicts": [],
             "pace_label": null,
             "pace_unknown_reason": "ラップ接続済み。ペース判定・展開有利不利は未判定",
-            "race_lap_key": "202605050201",
+            "race_lap_key": "202608050401",
             "source_pace_code": "H",
             "race_lap_unknown_reason": ""
           },
@@ -640,390 +911,51 @@
           "flags": []
         },
         {
-          "race_id": "202605040905",
-          "date": "2026-10-25",
+          "race_id": "202608040803",
+          "date": "2026-10-24",
           "race_name": "2歳新馬",
           "race_class": "新馬",
           "race_class_source": "race_name",
-          "surface": "芝",
+          "surface": "ダート",
           "distance": 1800.0,
-          "finish_raw": "11",
-          "finish": 11,
-          "last3f": 36.5,
-          "passing_raw": "9-11-10",
-          "margin_raw": "2.4",
-          "field": {
-            "matched": true,
-            "classified_finish_count": 13,
-            "last3f_observed_count": 13,
-            "last3f_rank": 12,
-            "winner_time_gap_seconds": 2.4,
-            "passing_4c": 10,
-            "passing_4c_evidence": {
-              "value": 10,
-              "status": "history_within_group_range",
-              "source": "runner_history.passing",
-              "history_value": 10,
-              "database_flat_value": 10,
-              "past_horse_number": "9",
-              "corner_order_raw": "(*6,7,2)10(1,8,11)4,5(9,13)3,12",
-              "group": {
-                "horse_numbers": [
-                  9,
-                  13
-                ],
-                "rank_min": 10,
-                "rank_max": 11,
-                "leader_horse_number": null
-              },
-              "database_difference": false,
-              "unknown_reason": ""
-            },
-            "current_opponents": [],
-            "comparison_conflicts": [],
-            "pace_label": null,
-            "pace_unknown_reason": "ラップ接続済み。ペース判定・展開有利不利は未判定",
-            "race_lap_key": "202605040905",
-            "source_pace_code": "S",
-            "race_lap_unknown_reason": ""
-          },
-          "opponent_strength": null,
-          "pace_advantage": null,
-          "trouble": null,
-          "issue_resolution": null,
-          "unknowns": [
-            "相手の実力",
-            "展開の有利不利",
-            "不利の有無",
-            "課題克服"
-          ],
-          "flags": []
-        }
-      ]
-    },
-    {
-      "horse_id": "2024107076",
-      "horse_number": "5",
-      "horse_name": "シュートザワークス",
-      "class_counts": {
-        "未勝利": 3,
-        "新馬": 1
-      },
-      "past_races": [
-        {
-          "race_id": "202605050402",
-          "date": "2026-11-15",
-          "race_name": "2歳未勝利",
-          "race_class": "未勝利",
-          "race_class_source": "race_name",
-          "surface": "芝",
-          "distance": 1800.0,
-          "finish_raw": "2",
-          "finish": 2,
-          "last3f": 34.5,
-          "passing_raw": "4-4-5",
-          "margin_raw": "0.1",
-          "field": {
-            "matched": true,
-            "classified_finish_count": 17,
-            "last3f_observed_count": 17,
-            "last3f_rank": 5,
-            "winner_time_gap_seconds": 0.1,
-            "passing_4c": 5,
-            "passing_4c_evidence": {
-              "value": 5,
-              "status": "history_within_group_range",
-              "source": "runner_history.passing",
-              "history_value": 5,
-              "database_flat_value": 5,
-              "past_horse_number": "11",
-              "corner_order_raw": "12,17(2,16)11,6(3,9,14)8(1,13)(4,7)(10,15)5",
-              "group": {
-                "horse_numbers": [
-                  11
-                ],
-                "rank_min": 5,
-                "rank_max": 5,
-                "leader_horse_number": null
-              },
-              "database_difference": false,
-              "unknown_reason": ""
-            },
-            "current_opponents": [
-              {
-                "comparison_key": "202605050402|2024102970|2024107076",
-                "horse_id": "2024102970",
-                "horse_name": "ロジグローリー",
-                "current_horse_number": "1",
-                "past_horse_number": "13",
-                "finish_raw": "6",
-                "finish": 6,
-                "own_finish": 2,
-                "outcome": "先着",
-                "own_minus_opponent_seconds": -0.6
-              }
-            ],
-            "comparison_conflicts": [],
-            "pace_label": null,
-            "pace_unknown_reason": "ラップ接続済み。ペース判定・展開有利不利は未判定",
-            "race_lap_key": "202605050402",
-            "source_pace_code": "S",
-            "race_lap_unknown_reason": ""
-          },
-          "opponent_strength": null,
-          "pace_advantage": null,
-          "trouble": null,
-          "issue_resolution": null,
-          "unknowns": [
-            "相手の実力",
-            "展開の有利不利",
-            "不利の有無",
-            "課題克服"
-          ],
-          "flags": []
-        },
-        {
-          "race_id": "202606040402",
-          "date": "2026-09-13",
-          "race_name": "2歳未勝利",
-          "race_class": "未勝利",
-          "race_class_source": "race_name",
-          "surface": "芝",
-          "distance": 2000.0,
           "finish_raw": "3",
           "finish": 3,
-          "last3f": 36.5,
-          "passing_raw": "6-6-3-3",
-          "margin_raw": "1.0",
+          "last3f": 37.0,
+          "passing_raw": "7-7-7-7",
+          "margin_raw": "0.8",
           "field": {
             "matched": true,
-            "classified_finish_count": 9,
-            "last3f_observed_count": 9,
-            "last3f_rank": 3,
-            "winner_time_gap_seconds": 1.0,
-            "passing_4c": null,
-            "passing_4c_evidence": {
-              "value": null,
-              "status": "unknown",
-              "source": null,
-              "history_value": 3,
-              "database_flat_value": 3,
-              "past_horse_number": "8",
-              "corner_order_raw": "5,3,8-2,1(6,10)-9,4   7",
-              "group": null,
-              "database_difference": false,
-              "unknown_reason": "馬群表記との照合ができない"
-            },
-            "current_opponents": [],
-            "comparison_conflicts": [],
-            "pace_label": null,
-            "pace_unknown_reason": "ラップ接続済み。ペース判定・展開有利不利は未判定",
-            "race_lap_key": "202606040402",
-            "source_pace_code": "S",
-            "race_lap_unknown_reason": ""
-          },
-          "opponent_strength": null,
-          "pace_advantage": null,
-          "trouble": null,
-          "issue_resolution": null,
-          "unknowns": [
-            "相手の実力",
-            "展開の有利不利",
-            "不利の有無",
-            "課題克服"
-          ],
-          "flags": []
-        },
-        {
-          "race_id": "202604020701",
-          "date": "2026-08-15",
-          "race_name": "2歳未勝利",
-          "race_class": "未勝利",
-          "race_class_source": "race_name",
-          "surface": "芝",
-          "distance": 1800.0,
-          "finish_raw": "2",
-          "finish": 2,
-          "last3f": 33.4,
-          "passing_raw": "7-7",
-          "margin_raw": "0.5",
-          "field": {
-            "matched": true,
-            "classified_finish_count": 9,
-            "last3f_observed_count": 9,
-            "last3f_rank": 1,
-            "winner_time_gap_seconds": 0.5,
+            "classified_finish_count": 16,
+            "last3f_observed_count": 16,
+            "last3f_rank": 2,
+            "winner_time_gap_seconds": 0.8,
             "passing_4c": 7,
             "passing_4c_evidence": {
               "value": 7,
               "status": "history_within_group_range",
               "source": "runner_history.passing",
               "history_value": 7,
-              "database_flat_value": 7,
-              "past_horse_number": "6",
-              "corner_order_raw": "1,3(2,4)(8,9)(6,7)5",
+              "database_flat_value": 8,
+              "past_horse_number": "1",
+              "corner_order_raw": "5(9,16)-14(3,6)(4,1)-7(2,12)8(10,13)15,11",
               "group": {
                 "horse_numbers": [
-                  6,
-                  7
+                  4,
+                  1
                 ],
                 "rank_min": 7,
                 "rank_max": 8,
                 "leader_horse_number": null
               },
-              "database_difference": false,
-              "unknown_reason": ""
-            },
-            "current_opponents": [],
-            "comparison_conflicts": [],
-            "pace_label": null,
-            "pace_unknown_reason": "ラップ接続済み。ペース判定・展開有利不利は未判定",
-            "race_lap_key": "202604020701",
-            "source_pace_code": "S",
-            "race_lap_unknown_reason": ""
-          },
-          "opponent_strength": null,
-          "pace_advantage": null,
-          "trouble": null,
-          "issue_resolution": null,
-          "unknowns": [
-            "相手の実力",
-            "展開の有利不利",
-            "不利の有無",
-            "課題克服"
-          ],
-          "flags": []
-        },
-        {
-          "race_id": "202605030604",
-          "date": "2026-06-21",
-          "race_name": "2歳新馬",
-          "race_class": "新馬",
-          "race_class_source": "race_name",
-          "surface": "芝",
-          "distance": 1400.0,
-          "finish_raw": "3",
-          "finish": 3,
-          "last3f": 33.8,
-          "passing_raw": "5-4",
-          "margin_raw": "0.7",
-          "field": {
-            "matched": true,
-            "classified_finish_count": 10,
-            "last3f_observed_count": 10,
-            "last3f_rank": 4,
-            "winner_time_gap_seconds": 0.7,
-            "passing_4c": 4,
-            "passing_4c_evidence": {
-              "value": 4,
-              "status": "history_within_group_range",
-              "source": "runner_history.passing",
-              "history_value": 4,
-              "database_flat_value": 4,
-              "past_horse_number": "1",
-              "corner_order_raw": "(*7,9)6(1,8)10(4,2)-(5,3)",
-              "group": {
-                "horse_numbers": [
-                  1,
-                  8
-                ],
-                "rank_min": 4,
-                "rank_max": 5,
-                "leader_horse_number": null
-              },
-              "database_difference": false,
-              "unknown_reason": ""
-            },
-            "current_opponents": [],
-            "comparison_conflicts": [],
-            "pace_label": null,
-            "pace_unknown_reason": "ラップ接続済み。ペース判定・展開有利不利は未判定",
-            "race_lap_key": "202605030604",
-            "source_pace_code": "S",
-            "race_lap_unknown_reason": ""
-          },
-          "opponent_strength": null,
-          "pace_advantage": null,
-          "trouble": null,
-          "issue_resolution": null,
-          "unknowns": [
-            "相手の実力",
-            "展開の有利不利",
-            "不利の有無",
-            "課題克服"
-          ],
-          "flags": []
-        }
-      ]
-    },
-    {
-      "horse_id": "2024101318",
-      "horse_number": "6",
-      "horse_name": "アイアンマン",
-      "class_counts": {
-        "新馬": 1
-      },
-      "past_races": [
-        {
-          "race_id": "202605040105",
-          "date": "2026-10-03",
-          "race_name": "2歳新馬",
-          "race_class": "新馬",
-          "race_class_source": "race_name",
-          "surface": "芝",
-          "distance": 1800.0,
-          "finish_raw": "11",
-          "finish": 11,
-          "last3f": 37.1,
-          "passing_raw": "5-5-4",
-          "margin_raw": "4.1",
-          "field": {
-            "matched": true,
-            "classified_finish_count": 11,
-            "last3f_observed_count": 11,
-            "last3f_rank": 11,
-            "winner_time_gap_seconds": 4.1,
-            "passing_4c": 4,
-            "passing_4c_evidence": {
-              "value": 4,
-              "status": "history_within_group_range",
-              "source": "runner_history.passing",
-              "history_value": 4,
-              "database_flat_value": 5,
-              "past_horse_number": "7",
-              "corner_order_raw": "1-3,8(6,7,11)(5,9)4,2-10",
-              "group": {
-                "horse_numbers": [
-                  6,
-                  7,
-                  11
-                ],
-                "rank_min": 4,
-                "rank_max": 6,
-                "leader_horse_number": null
-              },
               "database_difference": true,
               "unknown_reason": ""
             },
-            "current_opponents": [
-              {
-                "comparison_key": "202605040105|2024101318|2024102104",
-                "horse_id": "2024102104",
-                "horse_name": "セイウンウェルス",
-                "current_horse_number": "12",
-                "past_horse_number": "11",
-                "finish_raw": "10",
-                "finish": 10,
-                "own_finish": 11,
-                "outcome": "後着",
-                "own_minus_opponent_seconds": 0.5
-              }
-            ],
+            "current_opponents": [],
             "comparison_conflicts": [],
             "pace_label": null,
             "pace_unknown_reason": "ラップ接続済み。ペース判定・展開有利不利は未判定",
-            "race_lap_key": "202605040105",
-            "source_pace_code": "S",
+            "race_lap_key": "202608040803",
+            "source_pace_code": "M",
             "race_lap_unknown_reason": ""
           },
           "opponent_strength": null,
@@ -1041,33 +973,33 @@
       ]
     },
     {
-      "horse_id": "2024104310",
+      "horse_id": "2024103729",
       "horse_number": "7",
-      "horse_name": "イチザサンダー",
+      "horse_name": "アルファマロン",
       "class_counts": {
-        "未勝利": 2,
+        "未勝利": 1,
         "新馬": 1
       },
       "past_races": [
         {
-          "race_id": "202605050102",
-          "date": "2026-11-07",
+          "race_id": "202605050601",
+          "date": "2026-11-23",
           "race_name": "2歳未勝利",
           "race_class": "未勝利",
           "race_class_source": "race_name",
           "surface": "ダート",
-          "distance": 1300.0,
-          "finish_raw": "8",
-          "finish": 8,
-          "last3f": 36.8,
-          "passing_raw": "12-13",
-          "margin_raw": "2.1",
+          "distance": 1600.0,
+          "finish_raw": "13",
+          "finish": 13,
+          "last3f": 37.7,
+          "passing_raw": "13-13",
+          "margin_raw": "3.0",
           "field": {
             "matched": true,
             "classified_finish_count": 13,
             "last3f_observed_count": 13,
-            "last3f_rank": 2,
-            "winner_time_gap_seconds": 2.1,
+            "last3f_rank": 5,
+            "winner_time_gap_seconds": 3.0,
             "passing_4c": 13,
             "passing_4c_evidence": {
               "value": 13,
@@ -1075,11 +1007,11 @@
               "source": "runner_history.passing",
               "history_value": 13,
               "database_flat_value": 13,
-              "past_horse_number": "3",
-              "corner_order_raw": "10,13(7,1)-(5,12)(4,9,8)(6,11)-2-3",
+              "past_horse_number": "1",
+              "corner_order_raw": "5,10(4,12)9(6,7)-2=3(11,8)13-1",
               "group": {
                 "horse_numbers": [
-                  3
+                  1
                 ],
                 "rank_min": 13,
                 "rank_max": 13,
@@ -1092,8 +1024,8 @@
             "comparison_conflicts": [],
             "pace_label": null,
             "pace_unknown_reason": "ラップ接続済み。ペース判定・展開有利不利は未判定",
-            "race_lap_key": "202605050102",
-            "source_pace_code": "H",
+            "race_lap_key": "202605050601",
+            "source_pace_code": "M",
             "race_lap_unknown_reason": ""
           },
           "opponent_strength": null,
@@ -1109,52 +1041,43 @@
           "flags": []
         },
         {
-          "race_id": "202604040303",
-          "date": "2026-10-24",
-          "race_name": "2歳未勝利",
-          "race_class": "未勝利",
+          "race_id": "202604040205",
+          "date": "2026-10-18",
+          "race_name": "2歳新馬",
+          "race_class": "新馬",
           "race_class_source": "race_name",
-          "surface": "ダート",
-          "distance": 1200.0,
-          "finish_raw": "12",
-          "finish": 12,
-          "last3f": 39.8,
-          "passing_raw": "4-4",
-          "margin_raw": "2.5",
+          "surface": "芝",
+          "distance": 1600.0,
+          "finish_raw": "8",
+          "finish": 8,
+          "last3f": 34.0,
+          "passing_raw": "8-8",
+          "margin_raw": "1.2",
           "field": {
             "matched": true,
             "classified_finish_count": 14,
             "last3f_observed_count": 14,
-            "last3f_rank": 13,
-            "winner_time_gap_seconds": 2.5,
-            "passing_4c": 4,
+            "last3f_rank": 9,
+            "winner_time_gap_seconds": 1.2,
+            "passing_4c": null,
             "passing_4c_evidence": {
-              "value": 4,
-              "status": "history_within_group_range",
-              "source": "runner_history.passing",
-              "history_value": 4,
-              "database_flat_value": 6,
-              "past_horse_number": "14",
-              "corner_order_raw": "(*10,11,13)(7,6,14)(4,9)(2,12)(3,5)-8,1",
-              "group": {
-                "horse_numbers": [
-                  7,
-                  6,
-                  14
-                ],
-                "rank_min": 4,
-                "rank_max": 6,
-                "leader_horse_number": null
-              },
-              "database_difference": true,
-              "unknown_reason": ""
+              "value": null,
+              "status": "unknown",
+              "source": null,
+              "history_value": 8,
+              "database_flat_value": 8,
+              "past_horse_number": "2",
+              "corner_order_raw": "10(1,12,15)9,7,11,2,8(6,5)(4,14)13   3",
+              "group": null,
+              "database_difference": false,
+              "unknown_reason": "馬群表記との照合ができない"
             },
             "current_opponents": [],
             "comparison_conflicts": [],
             "pace_label": null,
             "pace_unknown_reason": "ラップ接続済み。ペース判定・展開有利不利は未判定",
-            "race_lap_key": "202604040303",
-            "source_pace_code": "H",
+            "race_lap_key": "202604040205",
+            "source_pace_code": "S",
             "race_lap_unknown_reason": ""
           },
           "opponent_strength": null,
@@ -1168,335 +1091,75 @@
             "課題克服"
           ],
           "flags": []
-        },
+        }
+      ]
+    },
+    {
+      "horse_id": "2024101154",
+      "horse_number": "8",
+      "horse_name": "アルフレッド",
+      "class_counts": {
+        "新馬": 1
+      },
+      "past_races": [
         {
-          "race_id": "202604020402",
-          "date": "2026-08-02",
+          "race_id": "202608050105",
+          "date": "2026-11-07",
           "race_name": "2歳新馬",
           "race_class": "新馬",
           "race_class_source": "race_name",
-          "surface": "ダート",
+          "surface": "芝",
           "distance": 1800.0,
-          "finish_raw": "11",
-          "finish": 11,
-          "last3f": 44.4,
-          "passing_raw": "3-3-6-7",
-          "margin_raw": "5.9",
+          "finish_raw": "5",
+          "finish": 5,
+          "last3f": 34.8,
+          "passing_raw": "5-6",
+          "margin_raw": "1.5",
           "field": {
             "matched": true,
-            "classified_finish_count": 12,
-            "last3f_observed_count": 12,
-            "last3f_rank": 11,
-            "winner_time_gap_seconds": 5.9,
-            "passing_4c": 7,
+            "classified_finish_count": 8,
+            "last3f_observed_count": 8,
+            "last3f_rank": 3,
+            "winner_time_gap_seconds": 1.5,
+            "passing_4c": 6,
             "passing_4c_evidence": {
-              "value": 7,
+              "value": 6,
               "status": "history_within_group_range",
               "source": "runner_history.passing",
-              "history_value": 7,
-              "database_flat_value": 7,
-              "past_horse_number": "9",
-              "corner_order_raw": "(*5,12,2)10,6-7-9,11-3,1=8=4",
+              "history_value": 6,
+              "database_flat_value": 6,
+              "past_horse_number": "3",
+              "corner_order_raw": "2(5,8)(1,7)(3,6)-4",
               "group": {
                 "horse_numbers": [
-                  9
+                  3,
+                  6
                 ],
-                "rank_min": 7,
+                "rank_min": 6,
                 "rank_max": 7,
                 "leader_horse_number": null
               },
               "database_difference": false,
               "unknown_reason": ""
             },
-            "current_opponents": [],
-            "comparison_conflicts": [],
-            "pace_label": null,
-            "pace_unknown_reason": "ラップ接続済み。ペース判定・展開有利不利は未判定",
-            "race_lap_key": "202604020402",
-            "source_pace_code": "M",
-            "race_lap_unknown_reason": ""
-          },
-          "opponent_strength": null,
-          "pace_advantage": null,
-          "trouble": null,
-          "issue_resolution": null,
-          "unknowns": [
-            "相手の実力",
-            "展開の有利不利",
-            "不利の有無",
-            "課題克服"
-          ],
-          "flags": []
-        }
-      ]
-    },
-    {
-      "horse_id": "2024108330",
-      "horse_number": "8",
-      "horse_name": "ダノンアイコニック",
-      "class_counts": {
-        "新馬": 1
-      },
-      "past_races": [
-        {
-          "race_id": "202605040806",
-          "date": "2026-10-24",
-          "race_name": "2歳新馬",
-          "race_class": "新馬",
-          "race_class_source": "race_name",
-          "surface": "ダート",
-          "distance": 1400.0,
-          "finish_raw": "2",
-          "finish": 2,
-          "last3f": 36.9,
-          "passing_raw": "3-3",
-          "margin_raw": "0.2",
-          "field": {
-            "matched": true,
-            "classified_finish_count": 16,
-            "last3f_observed_count": 16,
-            "last3f_rank": 2,
-            "winner_time_gap_seconds": 0.2,
-            "passing_4c": 3,
-            "passing_4c_evidence": {
-              "value": 3,
-              "status": "history_within_group_range",
-              "source": "runner_history.passing",
-              "history_value": 3,
-              "database_flat_value": 3,
-              "past_horse_number": "3",
-              "corner_order_raw": "11-7(3,14)(5,8,12)-6-4(2,10)(1,13,15)9=16",
-              "group": {
-                "horse_numbers": [
-                  3,
-                  14
-                ],
-                "rank_min": 3,
-                "rank_max": 4,
-                "leader_horse_number": null
-              },
-              "database_difference": false,
-              "unknown_reason": ""
-            },
-            "current_opponents": [],
-            "comparison_conflicts": [],
-            "pace_label": null,
-            "pace_unknown_reason": "ラップ接続済み。ペース判定・展開有利不利は未判定",
-            "race_lap_key": "202605040806",
-            "source_pace_code": "H",
-            "race_lap_unknown_reason": ""
-          },
-          "opponent_strength": null,
-          "pace_advantage": null,
-          "trouble": null,
-          "issue_resolution": null,
-          "unknowns": [
-            "相手の実力",
-            "展開の有利不利",
-            "不利の有無",
-            "課題克服"
-          ],
-          "flags": []
-        }
-      ]
-    },
-    {
-      "horse_id": "2024100211",
-      "horse_number": "9",
-      "horse_name": "フクノブロッサム",
-      "class_counts": {
-        "新馬": 1
-      },
-      "past_races": [
-        {
-          "race_id": "202601020305",
-          "date": "2026-08-29",
-          "race_name": "2歳新馬",
-          "race_class": "新馬",
-          "race_class_source": "race_name",
-          "surface": "ダート",
-          "distance": 1700.0,
-          "finish_raw": "13",
-          "finish": 13,
-          "last3f": 42.1,
-          "passing_raw": "6-8-12-14",
-          "margin_raw": "4.3",
-          "field": {
-            "matched": true,
-            "classified_finish_count": 14,
-            "last3f_observed_count": 14,
-            "last3f_rank": 13,
-            "winner_time_gap_seconds": 4.3,
-            "passing_4c": 14,
-            "passing_4c_evidence": {
-              "value": 14,
-              "status": "history_within_group_range",
-              "source": "runner_history.passing",
-              "history_value": 14,
-              "database_flat_value": 14,
-              "past_horse_number": "7",
-              "corner_order_raw": "5(10,11)-1,12,8,13(2,9)(4,3)(6,14)7",
-              "group": {
-                "horse_numbers": [
-                  7
-                ],
-                "rank_min": 14,
-                "rank_max": 14,
-                "leader_horse_number": null
-              },
-              "database_difference": false,
-              "unknown_reason": ""
-            },
             "current_opponents": [
               {
-                "comparison_key": "202601020305|2024100211|2024105699",
-                "horse_id": "2024105699",
-                "horse_name": "ゴーストミステリー",
-                "current_horse_number": "11",
-                "past_horse_number": "10",
-                "finish_raw": "7",
-                "finish": 7,
-                "own_finish": 13,
+                "comparison_key": "202608050105|2024101154|2024101594",
+                "horse_id": "2024101594",
+                "horse_name": "エイシンジュゲム",
+                "current_horse_number": "4",
+                "past_horse_number": "8",
+                "finish_raw": "2",
+                "finish": 2,
+                "own_finish": 5,
                 "outcome": "後着",
-                "own_minus_opponent_seconds": 3.3
+                "own_minus_opponent_seconds": 1.4
               }
             ],
             "comparison_conflicts": [],
             "pace_label": null,
             "pace_unknown_reason": "ラップ接続済み。ペース判定・展開有利不利は未判定",
-            "race_lap_key": "202601020305",
-            "source_pace_code": "H",
-            "race_lap_unknown_reason": ""
-          },
-          "opponent_strength": null,
-          "pace_advantage": null,
-          "trouble": null,
-          "issue_resolution": null,
-          "unknowns": [
-            "相手の実力",
-            "展開の有利不利",
-            "不利の有無",
-            "課題克服"
-          ],
-          "flags": []
-        }
-      ]
-    },
-    {
-      "horse_id": "2024106350",
-      "horse_number": "10",
-      "horse_name": "ディーヴァレギオン",
-      "class_counts": {
-        "未勝利": 2,
-        "新馬": 1
-      },
-      "past_races": [
-        {
-          "race_id": "202605050401",
-          "date": "2026-11-15",
-          "race_name": "2歳未勝利",
-          "race_class": "未勝利",
-          "race_class_source": "race_name",
-          "surface": "ダート",
-          "distance": 1400.0,
-          "finish_raw": "8",
-          "finish": 8,
-          "last3f": 36.5,
-          "passing_raw": "12-12",
-          "margin_raw": "0.9",
-          "field": {
-            "matched": true,
-            "classified_finish_count": 16,
-            "last3f_observed_count": 16,
-            "last3f_rank": 3,
-            "winner_time_gap_seconds": 0.9,
-            "passing_4c": 12,
-            "passing_4c_evidence": {
-              "value": 12,
-              "status": "history_within_group_range",
-              "source": "runner_history.passing",
-              "history_value": 12,
-              "database_flat_value": 12,
-              "past_horse_number": "10",
-              "corner_order_raw": "8(9,14)(7,16)3(12,13)(1,6)15(10,11,5)4,2",
-              "group": {
-                "horse_numbers": [
-                  10,
-                  11,
-                  5
-                ],
-                "rank_min": 12,
-                "rank_max": 14,
-                "leader_horse_number": null
-              },
-              "database_difference": false,
-              "unknown_reason": ""
-            },
-            "current_opponents": [],
-            "comparison_conflicts": [],
-            "pace_label": null,
-            "pace_unknown_reason": "ラップ接続済み。ペース判定・展開有利不利は未判定",
-            "race_lap_key": "202605050401",
-            "source_pace_code": "M",
-            "race_lap_unknown_reason": ""
-          },
-          "opponent_strength": null,
-          "pace_advantage": null,
-          "trouble": null,
-          "issue_resolution": null,
-          "unknowns": [
-            "相手の実力",
-            "展開の有利不利",
-            "不利の有無",
-            "課題克服"
-          ],
-          "flags": []
-        },
-        {
-          "race_id": "202607020301",
-          "date": "2026-08-01",
-          "race_name": "2歳未勝利",
-          "race_class": "未勝利",
-          "race_class_source": "race_name",
-          "surface": "芝",
-          "distance": 2000.0,
-          "finish_raw": "10",
-          "finish": 10,
-          "last3f": null,
-          "passing_raw": "10-10-10-9",
-          "margin_raw": "26.9",
-          "field": {
-            "matched": true,
-            "classified_finish_count": 10,
-            "last3f_observed_count": 9,
-            "last3f_rank": null,
-            "winner_time_gap_seconds": 26.9,
-            "passing_4c": 9,
-            "passing_4c_evidence": {
-              "value": 9,
-              "status": "history_within_group_range",
-              "source": "runner_history.passing",
-              "history_value": 9,
-              "database_flat_value": 10,
-              "past_horse_number": "9",
-              "corner_order_raw": "(*1,2)(3,10)4(6,7)8(5,9)",
-              "group": {
-                "horse_numbers": [
-                  5,
-                  9
-                ],
-                "rank_min": 9,
-                "rank_max": 10,
-                "leader_horse_number": null
-              },
-              "database_difference": true,
-              "unknown_reason": ""
-            },
-            "current_opponents": [],
-            "comparison_conflicts": [],
-            "pace_label": null,
-            "pace_unknown_reason": "ラップ接続済み。ペース判定・展開有利不利は未判定",
-            "race_lap_key": "202607020301",
+            "race_lap_key": "202608050105",
             "source_pace_code": "S",
             "race_lap_unknown_reason": ""
           },
@@ -1510,284 +1173,64 @@
             "不利の有無",
             "課題克服"
           ],
-          "flags": [
-            "上がり不明を固定点に置換しない"
-          ]
-        },
-        {
-          "race_id": "202609030306",
-          "date": "2026-06-13",
-          "race_name": "2歳新馬",
-          "race_class": "新馬",
-          "race_class_source": "race_name",
-          "surface": "ダート",
-          "distance": 1400.0,
-          "finish_raw": "6",
-          "finish": 6,
-          "last3f": 39.2,
-          "passing_raw": "9-8",
-          "margin_raw": "2.1",
-          "field": {
-            "matched": true,
-            "classified_finish_count": 13,
-            "last3f_observed_count": 13,
-            "last3f_rank": 4,
-            "winner_time_gap_seconds": 2.1,
-            "passing_4c": 8,
-            "passing_4c_evidence": {
-              "value": 8,
-              "status": "history_within_group_range",
-              "source": "runner_history.passing",
-              "history_value": 8,
-              "database_flat_value": 9,
-              "past_horse_number": "11",
-              "corner_order_raw": "1(10,12)5,4(2,9)(13,11)3-6=8=7",
-              "group": {
-                "horse_numbers": [
-                  13,
-                  11
-                ],
-                "rank_min": 8,
-                "rank_max": 9,
-                "leader_horse_number": null
-              },
-              "database_difference": true,
-              "unknown_reason": ""
-            },
-            "current_opponents": [],
-            "comparison_conflicts": [],
-            "pace_label": null,
-            "pace_unknown_reason": "ラップ接続済み。ペース判定・展開有利不利は未判定",
-            "race_lap_key": "202609030306",
-            "source_pace_code": "H",
-            "race_lap_unknown_reason": ""
-          },
-          "opponent_strength": null,
-          "pace_advantage": null,
-          "trouble": null,
-          "issue_resolution": null,
-          "unknowns": [
-            "相手の実力",
-            "展開の有利不利",
-            "不利の有無",
-            "課題克服"
-          ],
           "flags": []
         }
       ]
     },
     {
-      "horse_id": "2024105699",
-      "horse_number": "11",
-      "horse_name": "ゴーストミステリー",
+      "horse_id": "2024106238",
+      "horse_number": "9",
+      "horse_name": "ガランテリア",
       "class_counts": {
         "新馬": 1
       },
       "past_races": [
         {
-          "race_id": "202601020305",
-          "date": "2026-08-29",
-          "race_name": "2歳新馬",
-          "race_class": "新馬",
-          "race_class_source": "race_name",
-          "surface": "ダート",
-          "distance": 1700.0,
-          "finish_raw": "7",
-          "finish": 7,
-          "last3f": 40.2,
-          "passing_raw": "2-3-1-2",
-          "margin_raw": "1.0",
-          "field": {
-            "matched": true,
-            "classified_finish_count": 14,
-            "last3f_observed_count": 14,
-            "last3f_rank": 8,
-            "winner_time_gap_seconds": 1.0,
-            "passing_4c": 2,
-            "passing_4c_evidence": {
-              "value": 2,
-              "status": "history_within_group_range",
-              "source": "runner_history.passing",
-              "history_value": 2,
-              "database_flat_value": 2,
-              "past_horse_number": "10",
-              "corner_order_raw": "5(10,11)-1,12,8,13(2,9)(4,3)(6,14)7",
-              "group": {
-                "horse_numbers": [
-                  10,
-                  11
-                ],
-                "rank_min": 2,
-                "rank_max": 3,
-                "leader_horse_number": null
-              },
-              "database_difference": false,
-              "unknown_reason": ""
-            },
-            "current_opponents": [
-              {
-                "comparison_key": "202601020305|2024100211|2024105699",
-                "horse_id": "2024100211",
-                "horse_name": "フクノブロッサム",
-                "current_horse_number": "9",
-                "past_horse_number": "7",
-                "finish_raw": "13",
-                "finish": 13,
-                "own_finish": 7,
-                "outcome": "先着",
-                "own_minus_opponent_seconds": -3.3
-              }
-            ],
-            "comparison_conflicts": [],
-            "pace_label": null,
-            "pace_unknown_reason": "ラップ接続済み。ペース判定・展開有利不利は未判定",
-            "race_lap_key": "202601020305",
-            "source_pace_code": "H",
-            "race_lap_unknown_reason": ""
-          },
-          "opponent_strength": null,
-          "pace_advantage": null,
-          "trouble": null,
-          "issue_resolution": null,
-          "unknowns": [
-            "相手の実力",
-            "展開の有利不利",
-            "不利の有無",
-            "課題克服"
-          ],
-          "flags": []
-        }
-      ]
-    },
-    {
-      "horse_id": "2024102104",
-      "horse_number": "12",
-      "horse_name": "セイウンウェルス",
-      "class_counts": {
-        "未勝利": 1,
-        "新馬": 1
-      },
-      "past_races": [
-        {
-          "race_id": "202605040402",
-          "date": "2026-10-11",
-          "race_name": "2歳未勝利",
-          "race_class": "未勝利",
-          "race_class_source": "race_name",
-          "surface": "芝",
-          "distance": 1600.0,
-          "finish_raw": "7",
-          "finish": 7,
-          "last3f": 35.4,
-          "passing_raw": "9-8",
-          "margin_raw": "1.4",
-          "field": {
-            "matched": true,
-            "classified_finish_count": 12,
-            "last3f_observed_count": 12,
-            "last3f_rank": 4,
-            "winner_time_gap_seconds": 1.4,
-            "passing_4c": 8,
-            "passing_4c_evidence": {
-              "value": 8,
-              "status": "history_within_group_range",
-              "source": "runner_history.passing",
-              "history_value": 8,
-              "database_flat_value": 8,
-              "past_horse_number": "5",
-              "corner_order_raw": "(*3,6)8(2,4)(1,7)(5,9)(11,10)-12",
-              "group": {
-                "horse_numbers": [
-                  5,
-                  9
-                ],
-                "rank_min": 8,
-                "rank_max": 9,
-                "leader_horse_number": null
-              },
-              "database_difference": false,
-              "unknown_reason": ""
-            },
-            "current_opponents": [],
-            "comparison_conflicts": [],
-            "pace_label": null,
-            "pace_unknown_reason": "ラップ接続済み。ペース判定・展開有利不利は未判定",
-            "race_lap_key": "202605040402",
-            "source_pace_code": "M",
-            "race_lap_unknown_reason": ""
-          },
-          "opponent_strength": null,
-          "pace_advantage": null,
-          "trouble": null,
-          "issue_resolution": null,
-          "unknowns": [
-            "相手の実力",
-            "展開の有利不利",
-            "不利の有無",
-            "課題克服"
-          ],
-          "flags": []
-        },
-        {
-          "race_id": "202605040105",
+          "race_id": "202608040105",
           "date": "2026-10-03",
           "race_name": "2歳新馬",
           "race_class": "新馬",
           "race_class_source": "race_name",
           "surface": "芝",
-          "distance": 1800.0,
-          "finish_raw": "10",
-          "finish": 10,
-          "last3f": 36.6,
-          "passing_raw": "5-5-4",
-          "margin_raw": "3.6",
+          "distance": 1600.0,
+          "finish_raw": "7",
+          "finish": 7,
+          "last3f": 34.7,
+          "passing_raw": "14-10",
+          "margin_raw": "1.0",
           "field": {
             "matched": true,
-            "classified_finish_count": 11,
-            "last3f_observed_count": 11,
-            "last3f_rank": 10,
-            "winner_time_gap_seconds": 3.6,
-            "passing_4c": 4,
+            "classified_finish_count": 16,
+            "last3f_observed_count": 16,
+            "last3f_rank": 2,
+            "winner_time_gap_seconds": 1.0,
+            "passing_4c": 10,
             "passing_4c_evidence": {
-              "value": 4,
+              "value": 10,
               "status": "history_within_group_range",
               "source": "runner_history.passing",
-              "history_value": 4,
-              "database_flat_value": 6,
-              "past_horse_number": "11",
-              "corner_order_raw": "1-3,8(6,7,11)(5,9)4,2-10",
+              "history_value": 10,
+              "database_flat_value": 11,
+              "past_horse_number": "6",
+              "corner_order_raw": "11(2,13,14)(4,15,16)(1,9)(10,6)(5,7)12,3=8",
               "group": {
                 "horse_numbers": [
-                  6,
-                  7,
-                  11
+                  10,
+                  6
                 ],
-                "rank_min": 4,
-                "rank_max": 6,
+                "rank_min": 10,
+                "rank_max": 11,
                 "leader_horse_number": null
               },
               "database_difference": true,
               "unknown_reason": ""
             },
-            "current_opponents": [
-              {
-                "comparison_key": "202605040105|2024101318|2024102104",
-                "horse_id": "2024101318",
-                "horse_name": "アイアンマン",
-                "current_horse_number": "6",
-                "past_horse_number": "7",
-                "finish_raw": "11",
-                "finish": 11,
-                "own_finish": 10,
-                "outcome": "先着",
-                "own_minus_opponent_seconds": -0.5
-              }
-            ],
+            "current_opponents": [],
             "comparison_conflicts": [],
             "pace_label": null,
             "pace_unknown_reason": "ラップ接続済み。ペース判定・展開有利不利は未判定",
-            "race_lap_key": "202605040105",
-            "source_pace_code": "S",
+            "race_lap_key": "202608040105",
+            "source_pace_code": "M",
             "race_lap_unknown_reason": ""
           },
           "opponent_strength": null,
@@ -1805,819 +1248,59 @@
       ]
     },
     {
-      "horse_id": "2024102830",
-      "horse_number": "13",
-      "horse_name": "アイデアルカット",
+      "horse_id": "2024105657",
+      "horse_number": "10",
+      "horse_name": "オミゴト",
       "class_counts": {
-        "未勝利": 3,
-        "G3": 1,
         "新馬": 1
       },
       "past_races": [
         {
-          "race_id": "202605041102",
-          "date": "2026-11-01",
-          "race_name": "2歳未勝利",
-          "race_class": "未勝利",
-          "race_class_source": "race_name",
-          "surface": "ダート",
-          "distance": 1400.0,
-          "finish_raw": "6",
-          "finish": 6,
-          "last3f": 37.4,
-          "passing_raw": "8-7",
-          "margin_raw": "0.7",
-          "field": {
-            "matched": true,
-            "classified_finish_count": 16,
-            "last3f_observed_count": 16,
-            "last3f_rank": 5,
-            "winner_time_gap_seconds": 0.7,
-            "passing_4c": 7,
-            "passing_4c_evidence": {
-              "value": 7,
-              "status": "history_within_group_range",
-              "source": "runner_history.passing",
-              "history_value": 7,
-              "database_flat_value": 7,
-              "past_horse_number": "8",
-              "corner_order_raw": "(*6,10)(11,13)-2,15-(8,14)12(1,5,16)(4,7)=9-3",
-              "group": {
-                "horse_numbers": [
-                  8,
-                  14
-                ],
-                "rank_min": 7,
-                "rank_max": 8,
-                "leader_horse_number": null
-              },
-              "database_difference": false,
-              "unknown_reason": ""
-            },
-            "current_opponents": [],
-            "comparison_conflicts": [],
-            "pace_label": null,
-            "pace_unknown_reason": "ラップ接続済み。ペース判定・展開有利不利は未判定",
-            "race_lap_key": "202605041102",
-            "source_pace_code": "H",
-            "race_lap_unknown_reason": ""
-          },
-          "opponent_strength": null,
-          "pace_advantage": null,
-          "trouble": null,
-          "issue_resolution": null,
-          "unknowns": [
-            "相手の実力",
-            "展開の有利不利",
-            "不利の有無",
-            "課題克服"
-          ],
-          "flags": []
-        },
-        {
-          "race_id": "202604040302",
-          "date": "2026-10-24",
-          "race_name": "2歳未勝利",
-          "race_class": "未勝利",
+          "race_id": "202608040205",
+          "date": "2026-10-04",
+          "race_name": "2歳新馬",
+          "race_class": "新馬",
           "race_class_source": "race_name",
           "surface": "芝",
-          "distance": 1400.0,
-          "finish_raw": "7",
-          "finish": 7,
-          "last3f": 35.7,
-          "passing_raw": "8-7",
-          "margin_raw": "0.5",
-          "field": {
-            "matched": true,
-            "classified_finish_count": 18,
-            "last3f_observed_count": 18,
-            "last3f_rank": 6,
-            "winner_time_gap_seconds": 0.5,
-            "passing_4c": 7,
-            "passing_4c_evidence": {
-              "value": 7,
-              "status": "history_within_group_range",
-              "source": "runner_history.passing",
-              "history_value": 7,
-              "database_flat_value": 7,
-              "past_horse_number": "7",
-              "corner_order_raw": "(*1,4)10(2,8)13(7,15,18)12(5,11,17)(16,6)3,9-14",
-              "group": {
-                "horse_numbers": [
-                  7,
-                  15,
-                  18
-                ],
-                "rank_min": 7,
-                "rank_max": 9,
-                "leader_horse_number": null
-              },
-              "database_difference": false,
-              "unknown_reason": ""
-            },
-            "current_opponents": [],
-            "comparison_conflicts": [],
-            "pace_label": null,
-            "pace_unknown_reason": "ラップ接続済み。ペース判定・展開有利不利は未判定",
-            "race_lap_key": "202604040302",
-            "source_pace_code": "M",
-            "race_lap_unknown_reason": ""
-          },
-          "opponent_strength": null,
-          "pace_advantage": null,
-          "trouble": null,
-          "issue_resolution": null,
-          "unknowns": [
-            "相手の実力",
-            "展開の有利不利",
-            "不利の有無",
-            "課題克服"
-          ],
-          "flags": []
-        },
-        {
-          "race_id": "202604030207",
-          "date": "2026-08-23",
-          "race_name": "新潟2歳S(GIII)",
-          "race_class": "G3",
-          "race_class_source": "race_name",
-          "surface": "芝",
-          "distance": 1600.0,
-          "finish_raw": "8",
-          "finish": 8,
-          "last3f": 34.5,
-          "passing_raw": "9-9",
-          "margin_raw": "2.3",
-          "field": {
-            "matched": true,
-            "classified_finish_count": 10,
-            "last3f_observed_count": 10,
-            "last3f_rank": 8,
-            "winner_time_gap_seconds": 2.3,
-            "passing_4c": 9,
-            "passing_4c_evidence": {
-              "value": 9,
-              "status": "history_within_group_range",
-              "source": "runner_history.passing",
-              "history_value": 9,
-              "database_flat_value": 9,
-              "past_horse_number": "4",
-              "corner_order_raw": "10-8,5(2,7)3,1,9(4,6)",
-              "group": {
-                "horse_numbers": [
-                  4,
-                  6
-                ],
-                "rank_min": 9,
-                "rank_max": 10,
-                "leader_horse_number": null
-              },
-              "database_difference": false,
-              "unknown_reason": ""
-            },
-            "current_opponents": [],
-            "comparison_conflicts": [],
-            "pace_label": null,
-            "pace_unknown_reason": "ラップ接続済み。ペース判定・展開有利不利は未判定",
-            "race_lap_key": "202604030207",
-            "source_pace_code": "S",
-            "race_lap_unknown_reason": ""
-          },
-          "opponent_strength": null,
-          "pace_advantage": null,
-          "trouble": null,
-          "issue_resolution": null,
-          "unknowns": [
-            "相手の実力",
-            "展開の有利不利",
-            "不利の有無",
-            "課題克服"
-          ],
-          "flags": []
-        },
-        {
-          "race_id": "202603020701",
-          "date": "2026-07-18",
-          "race_name": "2歳未勝利",
-          "race_class": "未勝利",
-          "race_class_source": "race_name",
-          "surface": "芝",
-          "distance": 1200.0,
-          "finish_raw": "5",
-          "finish": 5,
-          "last3f": 35.6,
-          "passing_raw": "7-6",
-          "margin_raw": "0.6",
+          "distance": 2000.0,
+          "finish_raw": "9",
+          "finish": 9,
+          "last3f": 35.5,
+          "passing_raw": "11-11-10-11",
+          "margin_raw": "1.1",
           "field": {
             "matched": true,
             "classified_finish_count": 12,
             "last3f_observed_count": 12,
-            "last3f_rank": 4,
-            "winner_time_gap_seconds": 0.6,
-            "passing_4c": 6,
-            "passing_4c_evidence": {
-              "value": 6,
-              "status": "history_within_group_range",
-              "source": "runner_history.passing",
-              "history_value": 6,
-              "database_flat_value": 6,
-              "past_horse_number": "9",
-              "corner_order_raw": "(*4,11)(5,12)8,9(3,6,13)-2-(1,10)   7",
-              "group": {
-                "horse_numbers": [
-                  9
-                ],
-                "rank_min": 6,
-                "rank_max": 6,
-                "leader_horse_number": null
-              },
-              "database_difference": false,
-              "unknown_reason": ""
-            },
-            "current_opponents": [],
-            "comparison_conflicts": [],
-            "pace_label": null,
-            "pace_unknown_reason": "ラップ接続済み。ペース判定・展開有利不利は未判定",
-            "race_lap_key": "202603020701",
-            "source_pace_code": "H",
-            "race_lap_unknown_reason": ""
-          },
-          "opponent_strength": null,
-          "pace_advantage": null,
-          "trouble": null,
-          "issue_resolution": null,
-          "unknowns": [
-            "相手の実力",
-            "展開の有利不利",
-            "不利の有無",
-            "課題克服"
-          ],
-          "flags": []
-        },
-        {
-          "race_id": "202603020105",
-          "date": "2026-06-27",
-          "race_name": "2歳新馬",
-          "race_class": "新馬",
-          "race_class_source": "race_name",
-          "surface": "芝",
-          "distance": 1200.0,
-          "finish_raw": "7",
-          "finish": 7,
-          "last3f": 35.8,
-          "passing_raw": "4-4",
-          "margin_raw": "1.4",
-          "field": {
-            "matched": true,
-            "classified_finish_count": 11,
-            "last3f_observed_count": 11,
-            "last3f_rank": 9,
-            "winner_time_gap_seconds": 1.4,
-            "passing_4c": 4,
-            "passing_4c_evidence": {
-              "value": 4,
-              "status": "history_within_group_range",
-              "source": "runner_history.passing",
-              "history_value": 4,
-              "database_flat_value": 4,
-              "past_horse_number": "4",
-              "corner_order_raw": "3(5,9)(4,6)(1,11,7)-8,10=2",
-              "group": {
-                "horse_numbers": [
-                  4,
-                  6
-                ],
-                "rank_min": 4,
-                "rank_max": 5,
-                "leader_horse_number": null
-              },
-              "database_difference": false,
-              "unknown_reason": ""
-            },
-            "current_opponents": [],
-            "comparison_conflicts": [],
-            "pace_label": null,
-            "pace_unknown_reason": "ラップ接続済み。ペース判定・展開有利不利は未判定",
-            "race_lap_key": "202603020105",
-            "source_pace_code": "M",
-            "race_lap_unknown_reason": ""
-          },
-          "opponent_strength": null,
-          "pace_advantage": null,
-          "trouble": null,
-          "issue_resolution": null,
-          "unknowns": [
-            "相手の実力",
-            "展開の有利不利",
-            "不利の有無",
-            "課題克服"
-          ],
-          "flags": []
-        }
-      ]
-    },
-    {
-      "horse_id": "2024104142",
-      "horse_number": "14",
-      "horse_name": "デスタンドレ",
-      "class_counts": {
-        "未勝利": 1,
-        "新馬": 1
-      },
-      "past_races": [
-        {
-          "race_id": "202605050302",
-          "date": "2026-11-14",
-          "race_name": "2歳未勝利",
-          "race_class": "未勝利",
-          "race_class_source": "race_name",
-          "surface": "芝",
-          "distance": 1600.0,
-          "finish_raw": "15",
-          "finish": 15,
-          "last3f": 36.1,
-          "passing_raw": "10-9",
-          "margin_raw": "1.1",
-          "field": {
-            "matched": true,
-            "classified_finish_count": 18,
-            "last3f_observed_count": 18,
-            "last3f_rank": 13,
+            "last3f_rank": 5,
             "winner_time_gap_seconds": 1.1,
-            "passing_4c": 9,
-            "passing_4c_evidence": {
-              "value": 9,
-              "status": "history_within_group_range",
-              "source": "runner_history.passing",
-              "history_value": 9,
-              "database_flat_value": 9,
-              "past_horse_number": "1",
-              "corner_order_raw": "2(6,10)(4,9)(3,16)11(1,8,14,17)(7,13)15(5,12)-18",
-              "group": {
-                "horse_numbers": [
-                  1,
-                  8,
-                  14,
-                  17
-                ],
-                "rank_min": 9,
-                "rank_max": 12,
-                "leader_horse_number": null
-              },
-              "database_difference": false,
-              "unknown_reason": ""
-            },
-            "current_opponents": [],
-            "comparison_conflicts": [],
-            "pace_label": null,
-            "pace_unknown_reason": "ラップ接続済み。ペース判定・展開有利不利は未判定",
-            "race_lap_key": "202605050302",
-            "source_pace_code": "M",
-            "race_lap_unknown_reason": ""
-          },
-          "opponent_strength": null,
-          "pace_advantage": null,
-          "trouble": null,
-          "issue_resolution": null,
-          "unknowns": [
-            "相手の実力",
-            "展開の有利不利",
-            "不利の有無",
-            "課題克服"
-          ],
-          "flags": []
-        },
-        {
-          "race_id": "202605040805",
-          "date": "2026-10-24",
-          "race_name": "2歳新馬",
-          "race_class": "新馬",
-          "race_class_source": "race_name",
-          "surface": "芝",
-          "distance": 1600.0,
-          "finish_raw": "13",
-          "finish": 13,
-          "last3f": 34.8,
-          "passing_raw": "17-14",
-          "margin_raw": "1.1",
-          "field": {
-            "matched": true,
-            "classified_finish_count": 18,
-            "last3f_observed_count": 18,
-            "last3f_rank": 6,
-            "winner_time_gap_seconds": 1.1,
-            "passing_4c": 14,
-            "passing_4c_evidence": {
-              "value": 14,
-              "status": "history_within_group_range",
-              "source": "runner_history.passing",
-              "history_value": 14,
-              "database_flat_value": 16,
-              "past_horse_number": "13",
-              "corner_order_raw": "7(9,10)11,8,14(6,12)(2,18)16,15,17(3,4,13)1-5",
-              "group": {
-                "horse_numbers": [
-                  3,
-                  4,
-                  13
-                ],
-                "rank_min": 14,
-                "rank_max": 16,
-                "leader_horse_number": null
-              },
-              "database_difference": true,
-              "unknown_reason": ""
-            },
-            "current_opponents": [],
-            "comparison_conflicts": [],
-            "pace_label": null,
-            "pace_unknown_reason": "ラップ接続済み。ペース判定・展開有利不利は未判定",
-            "race_lap_key": "202605040805",
-            "source_pace_code": "S",
-            "race_lap_unknown_reason": ""
-          },
-          "opponent_strength": null,
-          "pace_advantage": null,
-          "trouble": null,
-          "issue_resolution": null,
-          "unknowns": [
-            "相手の実力",
-            "展開の有利不利",
-            "不利の有無",
-            "課題克服"
-          ],
-          "flags": []
-        }
-      ]
-    },
-    {
-      "horse_id": "2024107382",
-      "horse_number": "15",
-      "horse_name": "コペルニクス",
-      "class_counts": {
-        "未勝利": 2,
-        "新馬": 1
-      },
-      "past_races": [
-        {
-          "race_id": "202605050303",
-          "date": "2026-11-14",
-          "race_name": "2歳未勝利",
-          "race_class": "未勝利",
-          "race_class_source": "race_name",
-          "surface": "ダート",
-          "distance": 1600.0,
-          "finish_raw": "4",
-          "finish": 4,
-          "last3f": 37.3,
-          "passing_raw": "8-6",
-          "margin_raw": "0.7",
-          "field": {
-            "matched": true,
-            "classified_finish_count": 14,
-            "last3f_observed_count": 14,
-            "last3f_rank": 4,
-            "winner_time_gap_seconds": 0.7,
-            "passing_4c": 6,
-            "passing_4c_evidence": {
-              "value": 6,
-              "status": "history_within_group_range",
-              "source": "runner_history.passing",
-              "history_value": 6,
-              "database_flat_value": 8,
-              "past_horse_number": "12",
-              "corner_order_raw": "(*1,4,6)(7,10)(11,9,12)14(3,2,13)(8,5)",
-              "group": {
-                "horse_numbers": [
-                  11,
-                  9,
-                  12
-                ],
-                "rank_min": 6,
-                "rank_max": 8,
-                "leader_horse_number": null
-              },
-              "database_difference": true,
-              "unknown_reason": ""
-            },
-            "current_opponents": [],
-            "comparison_conflicts": [],
-            "pace_label": null,
-            "pace_unknown_reason": "ラップ接続済み。ペース判定・展開有利不利は未判定",
-            "race_lap_key": "202605050303",
-            "source_pace_code": "M",
-            "race_lap_unknown_reason": ""
-          },
-          "opponent_strength": null,
-          "pace_advantage": null,
-          "trouble": null,
-          "issue_resolution": null,
-          "unknowns": [
-            "相手の実力",
-            "展開の有利不利",
-            "不利の有無",
-            "課題克服"
-          ],
-          "flags": []
-        },
-        {
-          "race_id": "202605040901",
-          "date": "2026-10-25",
-          "race_name": "2歳未勝利",
-          "race_class": "未勝利",
-          "race_class_source": "race_name",
-          "surface": "ダート",
-          "distance": 1600.0,
-          "finish_raw": "4",
-          "finish": 4,
-          "last3f": 38.8,
-          "passing_raw": "5-5",
-          "margin_raw": "1.2",
-          "field": {
-            "matched": true,
-            "classified_finish_count": 16,
-            "last3f_observed_count": 16,
-            "last3f_rank": 6,
-            "winner_time_gap_seconds": 1.2,
-            "passing_4c": 5,
-            "passing_4c_evidence": {
-              "value": 5,
-              "status": "history_within_group_range",
-              "source": "runner_history.passing",
-              "history_value": 5,
-              "database_flat_value": 6,
-              "past_horse_number": "4",
-              "corner_order_raw": "5(7,13,12)(2,4)16(10,8,11)9,6(3,14)1,15",
-              "group": {
-                "horse_numbers": [
-                  2,
-                  4
-                ],
-                "rank_min": 5,
-                "rank_max": 6,
-                "leader_horse_number": null
-              },
-              "database_difference": true,
-              "unknown_reason": ""
-            },
-            "current_opponents": [],
-            "comparison_conflicts": [],
-            "pace_label": null,
-            "pace_unknown_reason": "ラップ接続済み。ペース判定・展開有利不利は未判定",
-            "race_lap_key": "202605040901",
-            "source_pace_code": "M",
-            "race_lap_unknown_reason": ""
-          },
-          "opponent_strength": null,
-          "pace_advantage": null,
-          "trouble": null,
-          "issue_resolution": null,
-          "unknowns": [
-            "相手の実力",
-            "展開の有利不利",
-            "不利の有無",
-            "課題克服"
-          ],
-          "flags": []
-        },
-        {
-          "race_id": "202605040304",
-          "date": "2026-10-10",
-          "race_name": "2歳新馬",
-          "race_class": "新馬",
-          "race_class_source": "race_name",
-          "surface": "ダート",
-          "distance": 1400.0,
-          "finish_raw": "9",
-          "finish": 9,
-          "last3f": 38.4,
-          "passing_raw": "6-6",
-          "margin_raw": "1.9",
-          "field": {
-            "matched": true,
-            "classified_finish_count": 16,
-            "last3f_observed_count": 16,
-            "last3f_rank": 11,
-            "winner_time_gap_seconds": 1.9,
-            "passing_4c": 6,
-            "passing_4c_evidence": {
-              "value": 6,
-              "status": "history_within_group_range",
-              "source": "runner_history.passing",
-              "history_value": 6,
-              "database_flat_value": 8,
-              "past_horse_number": "12",
-              "corner_order_raw": "(*2,9)(4,11)16(6,14,12)(7,15)3(10,8)1(5,13)",
-              "group": {
-                "horse_numbers": [
-                  6,
-                  14,
-                  12
-                ],
-                "rank_min": 6,
-                "rank_max": 8,
-                "leader_horse_number": null
-              },
-              "database_difference": true,
-              "unknown_reason": ""
-            },
-            "current_opponents": [],
-            "comparison_conflicts": [],
-            "pace_label": null,
-            "pace_unknown_reason": "ラップ接続済み。ペース判定・展開有利不利は未判定",
-            "race_lap_key": "202605040304",
-            "source_pace_code": "M",
-            "race_lap_unknown_reason": ""
-          },
-          "opponent_strength": null,
-          "pace_advantage": null,
-          "trouble": null,
-          "issue_resolution": null,
-          "unknowns": [
-            "相手の実力",
-            "展開の有利不利",
-            "不利の有無",
-            "課題克服"
-          ],
-          "flags": []
-        }
-      ]
-    },
-    {
-      "horse_id": "2024108140",
-      "horse_number": "16",
-      "horse_name": "アイファーエリース",
-      "class_counts": {
-        "未勝利": 2,
-        "新馬": 1
-      },
-      "past_races": [
-        {
-          "race_id": "202605050101",
-          "date": "2026-11-07",
-          "race_name": "2歳未勝利",
-          "race_class": "未勝利",
-          "race_class_source": "race_name",
-          "surface": "ダート",
-          "distance": 1600.0,
-          "finish_raw": "5",
-          "finish": 5,
-          "last3f": 37.6,
-          "passing_raw": "5-5",
-          "margin_raw": "1.7",
-          "field": {
-            "matched": true,
-            "classified_finish_count": 11,
-            "last3f_observed_count": 11,
-            "last3f_rank": 4,
-            "winner_time_gap_seconds": 1.7,
-            "passing_4c": 5,
-            "passing_4c_evidence": {
-              "value": 5,
-              "status": "history_within_group_range",
-              "source": "runner_history.passing",
-              "history_value": 5,
-              "database_flat_value": 5,
-              "past_horse_number": "8",
-              "corner_order_raw": "5,10(4,9)8,7,6(1,2)(11,3)",
-              "group": {
-                "horse_numbers": [
-                  8
-                ],
-                "rank_min": 5,
-                "rank_max": 5,
-                "leader_horse_number": null
-              },
-              "database_difference": false,
-              "unknown_reason": ""
-            },
-            "current_opponents": [],
-            "comparison_conflicts": [],
-            "pace_label": null,
-            "pace_unknown_reason": "ラップ接続済み。ペース判定・展開有利不利は未判定",
-            "race_lap_key": "202605050101",
-            "source_pace_code": "M",
-            "race_lap_unknown_reason": ""
-          },
-          "opponent_strength": null,
-          "pace_advantage": null,
-          "trouble": null,
-          "issue_resolution": null,
-          "unknowns": [
-            "相手の実力",
-            "展開の有利不利",
-            "不利の有無",
-            "課題克服"
-          ],
-          "flags": []
-        },
-        {
-          "race_id": "202605040401",
-          "date": "2026-10-11",
-          "race_name": "2歳未勝利",
-          "race_class": "未勝利",
-          "race_class_source": "race_name",
-          "surface": "ダート",
-          "distance": 1600.0,
-          "finish_raw": "4",
-          "finish": 4,
-          "last3f": 36.9,
-          "passing_raw": "9-7",
-          "margin_raw": "1.0",
-          "field": {
-            "matched": true,
-            "classified_finish_count": 15,
-            "last3f_observed_count": 15,
-            "last3f_rank": 4,
-            "winner_time_gap_seconds": 1.0,
-            "passing_4c": 7,
-            "passing_4c_evidence": {
-              "value": 7,
-              "status": "history_within_group_range",
-              "source": "runner_history.passing",
-              "history_value": 7,
-              "database_flat_value": 9,
-              "past_horse_number": "11",
-              "corner_order_raw": "6,7(2,13,14)3(1,4,11)(9,8)-(5,15,10)-12",
-              "group": {
-                "horse_numbers": [
-                  1,
-                  4,
-                  11
-                ],
-                "rank_min": 7,
-                "rank_max": 9,
-                "leader_horse_number": null
-              },
-              "database_difference": true,
-              "unknown_reason": ""
-            },
-            "current_opponents": [],
-            "comparison_conflicts": [],
-            "pace_label": null,
-            "pace_unknown_reason": "ラップ接続済み。ペース判定・展開有利不利は未判定",
-            "race_lap_key": "202605040401",
-            "source_pace_code": "S",
-            "race_lap_unknown_reason": ""
-          },
-          "opponent_strength": null,
-          "pace_advantage": null,
-          "trouble": null,
-          "issue_resolution": null,
-          "unknowns": [
-            "相手の実力",
-            "展開の有利不利",
-            "不利の有無",
-            "課題克服"
-          ],
-          "flags": []
-        },
-        {
-          "race_id": "202606040705",
-          "date": "2026-09-22",
-          "race_name": "2歳新馬",
-          "race_class": "新馬",
-          "race_class_source": "race_name",
-          "surface": "芝",
-          "distance": 1600.0,
-          "finish_raw": "9",
-          "finish": 9,
-          "last3f": 36.6,
-          "passing_raw": "14-12-11",
-          "margin_raw": "1.3",
-          "field": {
-            "matched": true,
-            "classified_finish_count": 15,
-            "last3f_observed_count": 15,
-            "last3f_rank": 3,
-            "winner_time_gap_seconds": 1.3,
             "passing_4c": 11,
             "passing_4c_evidence": {
               "value": 11,
               "status": "history_within_group_range",
               "source": "runner_history.passing",
               "history_value": 11,
-              "database_flat_value": 11,
-              "past_horse_number": "3",
-              "corner_order_raw": "(*5,6)(7,9,15)(8,10,13)-2-1(3,4)12-11=14",
+              "database_flat_value": 12,
+              "past_horse_number": "4",
+              "corner_order_raw": "11(12,3,6)1(10,7)(8,9)2(5,4)",
               "group": {
                 "horse_numbers": [
-                  3,
+                  5,
                   4
                 ],
                 "rank_min": 11,
                 "rank_max": 12,
                 "leader_horse_number": null
               },
-              "database_difference": false,
+              "database_difference": true,
               "unknown_reason": ""
             },
             "current_opponents": [],
             "comparison_conflicts": [],
             "pace_label": null,
             "pace_unknown_reason": "ラップ接続済み。ペース判定・展開有利不利は未判定",
-            "race_lap_key": "202606040705",
-            "source_pace_code": "H",
+            "race_lap_key": "202608040205",
+            "source_pace_code": "S",
             "race_lap_unknown_reason": ""
           },
           "opponent_strength": null,
@@ -2642,127 +1325,72 @@
     "invalid_races": {}
   },
   "race_laps": {
-    "202601020305": {
-      "race_id": "202601020305",
-      "race_date": "2026-08-29",
-      "distance": 1700,
-      "surface": "ダート",
-      "segments": [
-        {
-          "distance_m": 100,
-          "segment_distance_m": 100,
-          "cumulative_seconds": 7.1,
-          "lap_seconds": 7.1
-        },
-        {
-          "distance_m": 300,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 18.5,
-          "lap_seconds": 11.4
-        },
-        {
-          "distance_m": 500,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 31.3,
-          "lap_seconds": 12.8
-        },
-        {
-          "distance_m": 700,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 44.3,
-          "lap_seconds": 13.0
-        },
-        {
-          "distance_m": 900,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 56.8,
-          "lap_seconds": 12.5
-        },
-        {
-          "distance_m": 1100,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 68.9,
-          "lap_seconds": 12.1
-        },
-        {
-          "distance_m": 1300,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 81.7,
-          "lap_seconds": 12.8
-        },
-        {
-          "distance_m": 1500,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 94.7,
-          "lap_seconds": 13.0
-        },
-        {
-          "distance_m": 1700,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 108.1,
-          "lap_seconds": 13.4
-        }
-      ],
-      "winner_time_seconds": 108.1,
-      "source_pace_code": "H",
-      "source_url": "https://race.sp.netkeiba.com/?pid=race_result&race_id=202601020305",
-      "fetched_at": "2026-11-10T22:37:58.440372+09:00",
-      "html_sha256": "40fb1cf9eaf9d47bcf4734a74976a3522137f19ad4a471e028e19cca3a26d338"
-    },
-    "202603020105": {
-      "race_id": "202603020105",
-      "race_date": "2026-06-27",
-      "distance": 1200,
+    "202604040205": {
+      "race_id": "202604040205",
+      "race_date": "2026-10-18",
+      "distance": 1600,
       "surface": "芝",
       "segments": [
         {
           "distance_m": 200,
           "segment_distance_m": 200,
-          "cumulative_seconds": 12.4,
-          "lap_seconds": 12.4
+          "cumulative_seconds": 13.2,
+          "lap_seconds": 13.2
         },
         {
           "distance_m": 400,
           "segment_distance_m": 200,
-          "cumulative_seconds": 23.3,
-          "lap_seconds": 10.9
+          "cumulative_seconds": 24.9,
+          "lap_seconds": 11.7
         },
         {
           "distance_m": 600,
           "segment_distance_m": 200,
-          "cumulative_seconds": 34.6,
-          "lap_seconds": 11.3
+          "cumulative_seconds": 37.3,
+          "lap_seconds": 12.4
         },
         {
           "distance_m": 800,
           "segment_distance_m": 200,
-          "cumulative_seconds": 46.3,
-          "lap_seconds": 11.7
+          "cumulative_seconds": 50.0,
+          "lap_seconds": 12.7
         },
         {
           "distance_m": 1000,
           "segment_distance_m": 200,
-          "cumulative_seconds": 57.7,
-          "lap_seconds": 11.4
+          "cumulative_seconds": 62.3,
+          "lap_seconds": 12.3
         },
         {
           "distance_m": 1200,
           "segment_distance_m": 200,
-          "cumulative_seconds": 69.3,
-          "lap_seconds": 11.6
+          "cumulative_seconds": 73.7,
+          "lap_seconds": 11.4
+        },
+        {
+          "distance_m": 1400,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 84.7,
+          "lap_seconds": 11.0
+        },
+        {
+          "distance_m": 1600,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 95.9,
+          "lap_seconds": 11.2
         }
       ],
-      "winner_time_seconds": 69.3,
-      "source_pace_code": "M",
-      "source_url": "https://race.sp.netkeiba.com/?pid=race_result&race_id=202603020105",
-      "fetched_at": "2026-11-11T21:59:17.184498+09:00",
-      "html_sha256": "31529757389d7fd5bd861c7bd803bbdbc4c0a789b6f1ddc471bbcfd7c33465d8"
+      "winner_time_seconds": 95.9,
+      "source_pace_code": "S",
+      "source_url": "https://race.sp.netkeiba.com/?pid=race_result&race_id=202604040205",
+      "fetched_at": "2026-11-17T21:33:14.500522+09:00",
+      "html_sha256": "31204dee1d35af74ca2a81687d9462d6b77e0eb0378c09e2952f8afd9a6d242b"
     },
-    "202603020701": {
-      "race_id": "202603020701",
-      "race_date": "2026-07-18",
-      "distance": 1200,
-      "surface": "芝",
+    "202605050601": {
+      "race_id": "202605050601",
+      "race_date": "2026-11-23",
+      "distance": 1600,
+      "surface": "ダート",
       "segments": [
         {
           "distance_m": 200,
@@ -2773,1460 +1401,20 @@
         {
           "distance_m": 400,
           "segment_distance_m": 200,
-          "cumulative_seconds": 22.7,
-          "lap_seconds": 10.5
-        },
-        {
-          "distance_m": 600,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 33.9,
-          "lap_seconds": 11.2
-        },
-        {
-          "distance_m": 800,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 45.8,
-          "lap_seconds": 11.9
-        },
-        {
-          "distance_m": 1000,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 57.7,
-          "lap_seconds": 11.9
-        },
-        {
-          "distance_m": 1200,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 69.6,
-          "lap_seconds": 11.9
-        }
-      ],
-      "winner_time_seconds": 69.6,
-      "source_pace_code": "H",
-      "source_url": "https://race.sp.netkeiba.com/?pid=race_result&race_id=202603020701",
-      "fetched_at": "2026-11-11T00:26:19.761591+09:00",
-      "html_sha256": "d7a64e0bd256ff28a5a1121ffceafd4e8d82fbd4c86b6fceded70255ac1d9cf9"
-    },
-    "202603030103": {
-      "race_id": "202603030103",
-      "race_date": "2026-11-07",
-      "distance": 1700,
-      "surface": "ダート",
-      "segments": [
-        {
-          "distance_m": 100,
-          "segment_distance_m": 100,
-          "cumulative_seconds": 7.2,
-          "lap_seconds": 7.2
-        },
-        {
-          "distance_m": 300,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 18.2,
-          "lap_seconds": 11.0
-        },
-        {
-          "distance_m": 500,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 29.9,
-          "lap_seconds": 11.7
-        },
-        {
-          "distance_m": 700,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 41.9,
-          "lap_seconds": 12.0
-        },
-        {
-          "distance_m": 900,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 54.7,
-          "lap_seconds": 12.8
-        },
-        {
-          "distance_m": 1100,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 67.3,
-          "lap_seconds": 12.6
-        },
-        {
-          "distance_m": 1300,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 80.5,
-          "lap_seconds": 13.2
-        },
-        {
-          "distance_m": 1500,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 93.4,
-          "lap_seconds": 12.9
-        },
-        {
-          "distance_m": 1700,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 105.7,
-          "lap_seconds": 12.3
-        }
-      ],
-      "winner_time_seconds": 105.7,
-      "source_pace_code": "H",
-      "source_url": "https://race.sp.netkeiba.com/?pid=race_result&race_id=202603030103",
-      "fetched_at": "2026-11-20T21:58:21.381523+09:00",
-      "html_sha256": "52e6bef39f2500d9585eb63b7d1b0b84da478cf5bffe80432f3819de092b792e"
-    },
-    "202604020402": {
-      "race_id": "202604020402",
-      "race_date": "2026-08-02",
-      "distance": 1800,
-      "surface": "ダート",
-      "segments": [
-        {
-          "distance_m": 200,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 13.0,
-          "lap_seconds": 13.0
-        },
-        {
-          "distance_m": 400,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 24.0,
-          "lap_seconds": 11.0
-        },
-        {
-          "distance_m": 600,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 37.2,
-          "lap_seconds": 13.2
-        },
-        {
-          "distance_m": 800,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 51.3,
-          "lap_seconds": 14.1
-        },
-        {
-          "distance_m": 1000,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 64.2,
-          "lap_seconds": 12.9
-        },
-        {
-          "distance_m": 1200,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 76.6,
-          "lap_seconds": 12.4
-        },
-        {
-          "distance_m": 1400,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 89.9,
-          "lap_seconds": 13.3
-        },
-        {
-          "distance_m": 1600,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 102.8,
-          "lap_seconds": 12.9
-        },
-        {
-          "distance_m": 1800,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 115.9,
-          "lap_seconds": 13.1
-        }
-      ],
-      "winner_time_seconds": 115.9,
-      "source_pace_code": "M",
-      "source_url": "https://race.sp.netkeiba.com/?pid=race_result&race_id=202604020402",
-      "fetched_at": "2026-11-10T02:14:55.012099+09:00",
-      "html_sha256": "b6d4f23e8037e10d663047cb93c893ff2ddc8934b4effa2bc0246ccf6597b261"
-    },
-    "202604020701": {
-      "race_id": "202604020701",
-      "race_date": "2026-08-15",
-      "distance": 1800,
-      "surface": "芝",
-      "segments": [
-        {
-          "distance_m": 200,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 12.7,
-          "lap_seconds": 12.7
-        },
-        {
-          "distance_m": 400,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 23.4,
-          "lap_seconds": 10.7
-        },
-        {
-          "distance_m": 600,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 35.1,
-          "lap_seconds": 11.7
-        },
-        {
-          "distance_m": 800,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 47.6,
-          "lap_seconds": 12.5
-        },
-        {
-          "distance_m": 1000,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 60.6,
-          "lap_seconds": 13.0
-        },
-        {
-          "distance_m": 1200,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 73.1,
-          "lap_seconds": 12.5
-        },
-        {
-          "distance_m": 1400,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 84.4,
+          "cumulative_seconds": 23.5,
           "lap_seconds": 11.3
-        },
-        {
-          "distance_m": 1600,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 95.1,
-          "lap_seconds": 10.7
-        },
-        {
-          "distance_m": 1800,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 106.6,
-          "lap_seconds": 11.5
-        }
-      ],
-      "winner_time_seconds": 106.6,
-      "source_pace_code": "S",
-      "source_url": "https://race.sp.netkeiba.com/?pid=race_result&race_id=202604020701",
-      "fetched_at": "2026-11-14T10:09:10.086717+09:00",
-      "html_sha256": "597bdbf2b5bb431b6dfc138d019d281c391fb3532bdaed3f7bb0ce80bb33a679"
-    },
-    "202604030202": {
-      "race_id": "202604030202",
-      "race_date": "2026-08-23",
-      "distance": 2000,
-      "surface": "芝",
-      "segments": [
-        {
-          "distance_m": 200,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 13.1,
-          "lap_seconds": 13.1
-        },
-        {
-          "distance_m": 400,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 25.4,
-          "lap_seconds": 12.3
-        },
-        {
-          "distance_m": 600,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 39.2,
-          "lap_seconds": 13.8
-        },
-        {
-          "distance_m": 800,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 54.0,
-          "lap_seconds": 14.8
-        },
-        {
-          "distance_m": 1000,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 68.0,
-          "lap_seconds": 14.0
-        },
-        {
-          "distance_m": 1200,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 80.7,
-          "lap_seconds": 12.7
-        },
-        {
-          "distance_m": 1400,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 92.9,
-          "lap_seconds": 12.2
-        },
-        {
-          "distance_m": 1600,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 104.9,
-          "lap_seconds": 12.0
-        },
-        {
-          "distance_m": 1800,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 116.2,
-          "lap_seconds": 11.3
-        },
-        {
-          "distance_m": 2000,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 127.5,
-          "lap_seconds": 11.3
-        }
-      ],
-      "winner_time_seconds": 127.5,
-      "source_pace_code": "S",
-      "source_url": "https://race.sp.netkeiba.com/?pid=race_result&race_id=202604030202",
-      "fetched_at": "2026-11-11T22:02:35.410681+09:00",
-      "html_sha256": "7029b7a3a6a22aedaae3ab1114f2f843bd7fd7047ab7fd431ba9166ffb25dcd1"
-    },
-    "202604030207": {
-      "race_id": "202604030207",
-      "race_date": "2026-08-23",
-      "distance": 1600,
-      "surface": "芝",
-      "segments": [
-        {
-          "distance_m": 200,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 12.6,
-          "lap_seconds": 12.6
-        },
-        {
-          "distance_m": 400,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 23.6,
-          "lap_seconds": 11.0
         },
         {
           "distance_m": 600,
           "segment_distance_m": 200,
           "cumulative_seconds": 35.5,
-          "lap_seconds": 11.9
-        },
-        {
-          "distance_m": 800,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 48.6,
-          "lap_seconds": 13.1
-        },
-        {
-          "distance_m": 1000,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 61.7,
-          "lap_seconds": 13.1
-        },
-        {
-          "distance_m": 1200,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 72.9,
-          "lap_seconds": 11.2
-        },
-        {
-          "distance_m": 1400,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 83.6,
-          "lap_seconds": 10.7
-        },
-        {
-          "distance_m": 1600,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 94.7,
-          "lap_seconds": 11.1
-        }
-      ],
-      "winner_time_seconds": 94.7,
-      "source_pace_code": "S",
-      "source_url": "https://race.sp.netkeiba.com/?pid=race_result&race_id=202604030207",
-      "fetched_at": "2026-11-12T01:42:10.474422+09:00",
-      "html_sha256": "baca60ad073214be4820eff7f9ecaa7d9e0f0837b8266a13c2eccaed8303daa8"
-    },
-    "202604040302": {
-      "race_id": "202604040302",
-      "race_date": "2026-10-24",
-      "distance": 1400,
-      "surface": "芝",
-      "segments": [
-        {
-          "distance_m": 200,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 12.4,
-          "lap_seconds": 12.4
-        },
-        {
-          "distance_m": 400,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 22.8,
-          "lap_seconds": 10.4
-        },
-        {
-          "distance_m": 600,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 34.2,
-          "lap_seconds": 11.4
-        },
-        {
-          "distance_m": 800,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 46.4,
-          "lap_seconds": 12.2
-        },
-        {
-          "distance_m": 1000,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 58.6,
-          "lap_seconds": 12.2
-        },
-        {
-          "distance_m": 1200,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 70.2,
-          "lap_seconds": 11.6
-        },
-        {
-          "distance_m": 1400,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 82.3,
-          "lap_seconds": 12.1
-        }
-      ],
-      "winner_time_seconds": 82.3,
-      "source_pace_code": "M",
-      "source_url": "https://race.sp.netkeiba.com/?pid=race_result&race_id=202604040302",
-      "fetched_at": "2026-11-10T21:24:08.367737+09:00",
-      "html_sha256": "b49d16404181411df1f1eb9478b6227e1cbb22cd89351596b1daff56aa2505cc"
-    },
-    "202604040303": {
-      "race_id": "202604040303",
-      "race_date": "2026-10-24",
-      "distance": 1200,
-      "surface": "ダート",
-      "segments": [
-        {
-          "distance_m": 200,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 12.2,
-          "lap_seconds": 12.2
-        },
-        {
-          "distance_m": 400,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 23.6,
-          "lap_seconds": 11.4
-        },
-        {
-          "distance_m": 600,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 35.5,
-          "lap_seconds": 11.9
-        },
-        {
-          "distance_m": 800,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 48.0,
-          "lap_seconds": 12.5
-        },
-        {
-          "distance_m": 1000,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 60.2,
-          "lap_seconds": 12.2
-        },
-        {
-          "distance_m": 1200,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 73.1,
-          "lap_seconds": 12.9
-        }
-      ],
-      "winner_time_seconds": 73.1,
-      "source_pace_code": "H",
-      "source_url": "https://race.sp.netkeiba.com/?pid=race_result&race_id=202604040303",
-      "fetched_at": "2026-11-10T21:17:28.008152+09:00",
-      "html_sha256": "dd15463d53312bf7a8929ce1cf938be9bd81d02f8d5bb316b884126d26c76a8a"
-    },
-    "202605030604": {
-      "race_id": "202605030604",
-      "race_date": "2026-06-21",
-      "distance": 1400,
-      "surface": "芝",
-      "segments": [
-        {
-          "distance_m": 200,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 13.3,
-          "lap_seconds": 13.3
-        },
-        {
-          "distance_m": 400,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 26.2,
-          "lap_seconds": 12.9
-        },
-        {
-          "distance_m": 600,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 39.2,
-          "lap_seconds": 13.0
-        },
-        {
-          "distance_m": 800,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 51.8,
-          "lap_seconds": 12.6
-        },
-        {
-          "distance_m": 1000,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 63.7,
-          "lap_seconds": 11.9
-        },
-        {
-          "distance_m": 1200,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 74.6,
-          "lap_seconds": 10.9
-        },
-        {
-          "distance_m": 1400,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 85.4,
-          "lap_seconds": 10.8
-        }
-      ],
-      "winner_time_seconds": 85.4,
-      "source_pace_code": "S",
-      "source_url": "https://race.sp.netkeiba.com/?pid=race_result&race_id=202605030604",
-      "fetched_at": "2026-11-14T10:13:10.983764+09:00",
-      "html_sha256": "67bd4f831a828dbc2bb2bc86a8350bbe91d5925b2954ab2ec04a3d895ccc438e"
-    },
-    "202605040105": {
-      "race_id": "202605040105",
-      "race_date": "2026-10-03",
-      "distance": 1800,
-      "surface": "芝",
-      "segments": [
-        {
-          "distance_m": 200,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 12.9,
-          "lap_seconds": 12.9
-        },
-        {
-          "distance_m": 400,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 24.6,
-          "lap_seconds": 11.7
-        },
-        {
-          "distance_m": 600,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 36.6,
           "lap_seconds": 12.0
-        },
-        {
-          "distance_m": 800,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 49.1,
-          "lap_seconds": 12.5
-        },
-        {
-          "distance_m": 1000,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 61.0,
-          "lap_seconds": 11.9
-        },
-        {
-          "distance_m": 1200,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 72.7,
-          "lap_seconds": 11.7
-        },
-        {
-          "distance_m": 1400,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 84.1,
-          "lap_seconds": 11.4
-        },
-        {
-          "distance_m": 1600,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 95.2,
-          "lap_seconds": 11.1
-        },
-        {
-          "distance_m": 1800,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 106.5,
-          "lap_seconds": 11.3
-        }
-      ],
-      "winner_time_seconds": 106.5,
-      "source_pace_code": "S",
-      "source_url": "https://race.sp.netkeiba.com/?pid=race_result&race_id=202605040105",
-      "fetched_at": "2026-11-11T22:02:36.695906+09:00",
-      "html_sha256": "20a025e95d12883810024864b0610cf00d21f1314cc77cf69dd352b115d9b8dd"
-    },
-    "202605040304": {
-      "race_id": "202605040304",
-      "race_date": "2026-10-10",
-      "distance": 1400,
-      "surface": "ダート",
-      "segments": [
-        {
-          "distance_m": 200,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 12.5,
-          "lap_seconds": 12.5
-        },
-        {
-          "distance_m": 400,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 23.7,
-          "lap_seconds": 11.2
-        },
-        {
-          "distance_m": 600,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 36.1,
-          "lap_seconds": 12.4
-        },
-        {
-          "distance_m": 800,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 49.2,
-          "lap_seconds": 13.1
-        },
-        {
-          "distance_m": 1000,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 62.0,
-          "lap_seconds": 12.8
-        },
-        {
-          "distance_m": 1200,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 74.4,
-          "lap_seconds": 12.4
-        },
-        {
-          "distance_m": 1400,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 86.5,
-          "lap_seconds": 12.1
-        }
-      ],
-      "winner_time_seconds": 86.5,
-      "source_pace_code": "M",
-      "source_url": "https://race.sp.netkeiba.com/?pid=race_result&race_id=202605040304",
-      "fetched_at": "2026-11-10T02:15:04.902173+09:00",
-      "html_sha256": "d2bc6c62d436417c635f13cf28fdb983aa67aa23f6335944684e29a76bbba468"
-    },
-    "202605040401": {
-      "race_id": "202605040401",
-      "race_date": "2026-10-11",
-      "distance": 1600,
-      "surface": "ダート",
-      "segments": [
-        {
-          "distance_m": 200,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 12.2,
-          "lap_seconds": 12.2
-        },
-        {
-          "distance_m": 400,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 23.8,
-          "lap_seconds": 11.6
-        },
-        {
-          "distance_m": 600,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 36.5,
-          "lap_seconds": 12.7
-        },
-        {
-          "distance_m": 800,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 49.8,
-          "lap_seconds": 13.3
-        },
-        {
-          "distance_m": 1000,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 63.5,
-          "lap_seconds": 13.7
-        },
-        {
-          "distance_m": 1200,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 76.5,
-          "lap_seconds": 13.0
-        },
-        {
-          "distance_m": 1400,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 88.3,
-          "lap_seconds": 11.8
-        },
-        {
-          "distance_m": 1600,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 100.0,
-          "lap_seconds": 11.7
-        }
-      ],
-      "winner_time_seconds": 100.0,
-      "source_pace_code": "S",
-      "source_url": "https://race.sp.netkeiba.com/?pid=race_result&race_id=202605040401",
-      "fetched_at": "2026-11-11T07:13:57.701791+09:00",
-      "html_sha256": "d4e5188bb70945dfd72de852e8ebcfc5d337f650e761a480bd766776a1ed212b"
-    },
-    "202605040402": {
-      "race_id": "202605040402",
-      "race_date": "2026-10-11",
-      "distance": 1600,
-      "surface": "芝",
-      "segments": [
-        {
-          "distance_m": 200,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 12.4,
-          "lap_seconds": 12.4
-        },
-        {
-          "distance_m": 400,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 23.5,
-          "lap_seconds": 11.1
-        },
-        {
-          "distance_m": 600,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 35.1,
-          "lap_seconds": 11.6
-        },
-        {
-          "distance_m": 800,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 47.2,
-          "lap_seconds": 12.1
-        },
-        {
-          "distance_m": 1000,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 59.4,
-          "lap_seconds": 12.2
-        },
-        {
-          "distance_m": 1200,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 71.3,
-          "lap_seconds": 11.9
-        },
-        {
-          "distance_m": 1400,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 82.8,
-          "lap_seconds": 11.5
-        },
-        {
-          "distance_m": 1600,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 94.3,
-          "lap_seconds": 11.5
-        }
-      ],
-      "winner_time_seconds": 94.3,
-      "source_pace_code": "M",
-      "source_url": "https://race.sp.netkeiba.com/?pid=race_result&race_id=202605040402",
-      "fetched_at": "2026-11-20T21:34:02.857599+09:00",
-      "html_sha256": "29bf2963d463643e780f5da5b1b00c9073a1e1079a9676920e5b6adf72907c42"
-    },
-    "202605040404": {
-      "race_id": "202605040404",
-      "race_date": "2026-10-11",
-      "distance": 1600,
-      "surface": "ダート",
-      "segments": [
-        {
-          "distance_m": 200,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 12.8,
-          "lap_seconds": 12.8
-        },
-        {
-          "distance_m": 400,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 23.8,
-          "lap_seconds": 11.0
-        },
-        {
-          "distance_m": 600,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 35.7,
-          "lap_seconds": 11.9
-        },
-        {
-          "distance_m": 800,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 48.3,
-          "lap_seconds": 12.6
-        },
-        {
-          "distance_m": 1000,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 61.3,
-          "lap_seconds": 13.0
-        },
-        {
-          "distance_m": 1200,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 74.1,
-          "lap_seconds": 12.8
-        },
-        {
-          "distance_m": 1400,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 86.1,
-          "lap_seconds": 12.0
-        },
-        {
-          "distance_m": 1600,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 98.7,
-          "lap_seconds": 12.6
-        }
-      ],
-      "winner_time_seconds": 98.7,
-      "source_pace_code": "M",
-      "source_url": "https://race.sp.netkeiba.com/?pid=race_result&race_id=202605040404",
-      "fetched_at": "2026-11-10T02:15:06.775611+09:00",
-      "html_sha256": "3a09bf64cf4465d774e4edb5d0b77b758eb5b249d919203b733f4efee8e021e0"
-    },
-    "202605040501": {
-      "race_id": "202605040501",
-      "race_date": "2026-10-12",
-      "distance": 1400,
-      "surface": "ダート",
-      "segments": [
-        {
-          "distance_m": 200,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 12.5,
-          "lap_seconds": 12.5
-        },
-        {
-          "distance_m": 400,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 23.5,
-          "lap_seconds": 11.0
-        },
-        {
-          "distance_m": 600,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 35.6,
-          "lap_seconds": 12.1
-        },
-        {
-          "distance_m": 800,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 48.8,
-          "lap_seconds": 13.2
-        },
-        {
-          "distance_m": 1000,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 61.6,
-          "lap_seconds": 12.8
-        },
-        {
-          "distance_m": 1200,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 73.4,
-          "lap_seconds": 11.8
-        },
-        {
-          "distance_m": 1400,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 85.5,
-          "lap_seconds": 12.1
-        }
-      ],
-      "winner_time_seconds": 85.5,
-      "source_pace_code": "M",
-      "source_url": "https://race.sp.netkeiba.com/?pid=race_result&race_id=202605040501",
-      "fetched_at": "2026-11-15T00:29:47.222327+09:00",
-      "html_sha256": "61069facc97a225317d5850aa05d45a6a4934e8be737c20831fad0dba5af9334"
-    },
-    "202605040805": {
-      "race_id": "202605040805",
-      "race_date": "2026-10-24",
-      "distance": 1600,
-      "surface": "芝",
-      "segments": [
-        {
-          "distance_m": 200,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 12.5,
-          "lap_seconds": 12.5
-        },
-        {
-          "distance_m": 400,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 23.6,
-          "lap_seconds": 11.1
-        },
-        {
-          "distance_m": 600,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 35.7,
-          "lap_seconds": 12.1
-        },
-        {
-          "distance_m": 800,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 48.4,
-          "lap_seconds": 12.7
-        },
-        {
-          "distance_m": 1000,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 61.3,
-          "lap_seconds": 12.9
-        },
-        {
-          "distance_m": 1200,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 73.6,
-          "lap_seconds": 12.3
-        },
-        {
-          "distance_m": 1400,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 85.2,
-          "lap_seconds": 11.6
-        },
-        {
-          "distance_m": 1600,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 96.8,
-          "lap_seconds": 11.6
-        }
-      ],
-      "winner_time_seconds": 96.8,
-      "source_pace_code": "S",
-      "source_url": "https://race.sp.netkeiba.com/?pid=race_result&race_id=202605040805",
-      "fetched_at": "2026-11-14T09:53:30.706520+09:00",
-      "html_sha256": "9e29c87a73f73ae370602d2e48c16d412b023d7dcc628d188fbee2c8c2372265"
-    },
-    "202605040806": {
-      "race_id": "202605040806",
-      "race_date": "2026-10-24",
-      "distance": 1400,
-      "surface": "ダート",
-      "segments": [
-        {
-          "distance_m": 200,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 12.5,
-          "lap_seconds": 12.5
-        },
-        {
-          "distance_m": 400,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 23.8,
-          "lap_seconds": 11.3
-        },
-        {
-          "distance_m": 600,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 35.6,
-          "lap_seconds": 11.8
-        },
-        {
-          "distance_m": 800,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 47.9,
-          "lap_seconds": 12.3
-        },
-        {
-          "distance_m": 1000,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 60.1,
-          "lap_seconds": 12.2
-        },
-        {
-          "distance_m": 1200,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 72.4,
-          "lap_seconds": 12.3
-        },
-        {
-          "distance_m": 1400,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 85.2,
-          "lap_seconds": 12.8
-        }
-      ],
-      "winner_time_seconds": 85.2,
-      "source_pace_code": "H",
-      "source_url": "https://race.sp.netkeiba.com/?pid=race_result&race_id=202605040806",
-      "fetched_at": "2026-11-11T21:49:25.760102+09:00",
-      "html_sha256": "dfc266ee62f11f7194c9558ab56a5166e4dfa2a4f2597e8610e7b95465034f36"
-    },
-    "202605040901": {
-      "race_id": "202605040901",
-      "race_date": "2026-10-25",
-      "distance": 1600,
-      "surface": "ダート",
-      "segments": [
-        {
-          "distance_m": 200,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 12.4,
-          "lap_seconds": 12.4
-        },
-        {
-          "distance_m": 400,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 23.4,
-          "lap_seconds": 11.0
-        },
-        {
-          "distance_m": 600,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 35.3,
-          "lap_seconds": 11.9
         },
         {
           "distance_m": 800,
           "segment_distance_m": 200,
           "cumulative_seconds": 48.2,
-          "lap_seconds": 12.9
-        },
-        {
-          "distance_m": 1000,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 61.2,
-          "lap_seconds": 13.0
-        },
-        {
-          "distance_m": 1200,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 74.2,
-          "lap_seconds": 13.0
-        },
-        {
-          "distance_m": 1400,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 86.4,
-          "lap_seconds": 12.2
-        },
-        {
-          "distance_m": 1600,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 99.2,
-          "lap_seconds": 12.8
-        }
-      ],
-      "winner_time_seconds": 99.2,
-      "source_pace_code": "M",
-      "source_url": "https://race.sp.netkeiba.com/?pid=race_result&race_id=202605040901",
-      "fetched_at": "2026-11-11T07:13:59.560257+09:00",
-      "html_sha256": "36fb493d0aa7b9f46af0f3201bb1e68d5a918c45a35b64924d604887ef50b7a5"
-    },
-    "202605040905": {
-      "race_id": "202605040905",
-      "race_date": "2026-10-25",
-      "distance": 1800,
-      "surface": "芝",
-      "segments": [
-        {
-          "distance_m": 200,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 13.1,
-          "lap_seconds": 13.1
-        },
-        {
-          "distance_m": 400,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 24.4,
-          "lap_seconds": 11.3
-        },
-        {
-          "distance_m": 600,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 36.7,
-          "lap_seconds": 12.3
-        },
-        {
-          "distance_m": 800,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 49.7,
-          "lap_seconds": 13.0
-        },
-        {
-          "distance_m": 1000,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 63.0,
-          "lap_seconds": 13.3
-        },
-        {
-          "distance_m": 1200,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 76.3,
-          "lap_seconds": 13.3
-        },
-        {
-          "distance_m": 1400,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 88.3,
-          "lap_seconds": 12.0
-        },
-        {
-          "distance_m": 1600,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 99.8,
-          "lap_seconds": 11.5
-        },
-        {
-          "distance_m": 1800,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 111.1,
-          "lap_seconds": 11.3
-        }
-      ],
-      "winner_time_seconds": 111.1,
-      "source_pace_code": "S",
-      "source_url": "https://race.sp.netkeiba.com/?pid=race_result&race_id=202605040905",
-      "fetched_at": "2026-11-11T21:49:26.233008+09:00",
-      "html_sha256": "7ad38474c898bab716db7aca7968b145ad83754f61dbe0d4ad44fdc7f296eea4"
-    },
-    "202605041102": {
-      "race_id": "202605041102",
-      "race_date": "2026-11-01",
-      "distance": 1400,
-      "surface": "ダート",
-      "segments": [
-        {
-          "distance_m": 200,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 12.5,
-          "lap_seconds": 12.5
-        },
-        {
-          "distance_m": 400,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 23.2,
-          "lap_seconds": 10.7
-        },
-        {
-          "distance_m": 600,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 35.3,
-          "lap_seconds": 12.1
-        },
-        {
-          "distance_m": 800,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 47.9,
-          "lap_seconds": 12.6
-        },
-        {
-          "distance_m": 1000,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 60.4,
-          "lap_seconds": 12.5
-        },
-        {
-          "distance_m": 1200,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 72.7,
-          "lap_seconds": 12.3
-        },
-        {
-          "distance_m": 1400,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 85.9,
-          "lap_seconds": 13.2
-        }
-      ],
-      "winner_time_seconds": 85.9,
-      "source_pace_code": "H",
-      "source_url": "https://race.sp.netkeiba.com/?pid=race_result&race_id=202605041102",
-      "fetched_at": "2026-11-14T09:53:31.981836+09:00",
-      "html_sha256": "b1c34bd1ada21041a074b3c0a314755b23769d9a768cd8f05a50106d9954e886"
-    },
-    "202605050101": {
-      "race_id": "202605050101",
-      "race_date": "2026-11-07",
-      "distance": 1600,
-      "surface": "ダート",
-      "segments": [
-        {
-          "distance_m": 200,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 12.5,
-          "lap_seconds": 12.5
-        },
-        {
-          "distance_m": 400,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 23.8,
-          "lap_seconds": 11.3
-        },
-        {
-          "distance_m": 600,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 35.7,
-          "lap_seconds": 11.9
-        },
-        {
-          "distance_m": 800,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 48.0,
-          "lap_seconds": 12.3
-        },
-        {
-          "distance_m": 1000,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 60.7,
           "lap_seconds": 12.7
-        },
-        {
-          "distance_m": 1200,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 73.2,
-          "lap_seconds": 12.5
-        },
-        {
-          "distance_m": 1400,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 85.1,
-          "lap_seconds": 11.9
-        },
-        {
-          "distance_m": 1600,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 97.2,
-          "lap_seconds": 12.1
-        }
-      ],
-      "winner_time_seconds": 97.2,
-      "source_pace_code": "M",
-      "source_url": "https://race.sp.netkeiba.com/?pid=race_result&race_id=202605050101",
-      "fetched_at": "2026-11-29T08:19:33.231657+09:00",
-      "html_sha256": "08022ca7b41b2781bba448d5d0ba2d63631d37358e7c61f7cf5725c3a10c6edc"
-    },
-    "202605050102": {
-      "race_id": "202605050102",
-      "race_date": "2026-11-07",
-      "distance": 1300,
-      "surface": "ダート",
-      "segments": [
-        {
-          "distance_m": 100,
-          "segment_distance_m": 100,
-          "cumulative_seconds": 7.2,
-          "lap_seconds": 7.2
-        },
-        {
-          "distance_m": 300,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 18.1,
-          "lap_seconds": 10.9
-        },
-        {
-          "distance_m": 500,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 29.4,
-          "lap_seconds": 11.3
-        },
-        {
-          "distance_m": 700,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 41.6,
-          "lap_seconds": 12.2
-        },
-        {
-          "distance_m": 900,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 54.2,
-          "lap_seconds": 12.6
-        },
-        {
-          "distance_m": 1100,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 66.7,
-          "lap_seconds": 12.5
-        },
-        {
-          "distance_m": 1300,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 78.7,
-          "lap_seconds": 12.0
-        }
-      ],
-      "winner_time_seconds": 78.7,
-      "source_pace_code": "H",
-      "source_url": "https://race.sp.netkeiba.com/?pid=race_result&race_id=202605050102",
-      "fetched_at": "2026-11-21T22:56:36.917097+09:00",
-      "html_sha256": "7e8beb091b05216d2c0458de7e0b1c2a3277428d0ca8d3c4cbf418728184ec85"
-    },
-    "202605050201": {
-      "race_id": "202605050201",
-      "race_date": "2026-11-08",
-      "distance": 1600,
-      "surface": "ダート",
-      "segments": [
-        {
-          "distance_m": 200,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 12.4,
-          "lap_seconds": 12.4
-        },
-        {
-          "distance_m": 400,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 23.2,
-          "lap_seconds": 10.8
-        },
-        {
-          "distance_m": 600,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 34.7,
-          "lap_seconds": 11.5
-        },
-        {
-          "distance_m": 800,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 47.0,
-          "lap_seconds": 12.3
-        },
-        {
-          "distance_m": 1000,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 59.6,
-          "lap_seconds": 12.6
-        },
-        {
-          "distance_m": 1200,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 72.6,
-          "lap_seconds": 13.0
-        },
-        {
-          "distance_m": 1400,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 85.9,
-          "lap_seconds": 13.3
-        },
-        {
-          "distance_m": 1600,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 99.0,
-          "lap_seconds": 13.1
-        }
-      ],
-      "winner_time_seconds": 99.0,
-      "source_pace_code": "H",
-      "source_url": "https://race.sp.netkeiba.com/?pid=race_result&race_id=202605050201",
-      "fetched_at": "2026-11-21T23:12:24.401325+09:00",
-      "html_sha256": "e2ec4e16fdd429bc047ec9c4995568d6d7a71bc216e6fdb5962f71d72cf073b2"
-    },
-    "202605050302": {
-      "race_id": "202605050302",
-      "race_date": "2026-11-14",
-      "distance": 1600,
-      "surface": "芝",
-      "segments": [
-        {
-          "distance_m": 200,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 12.4,
-          "lap_seconds": 12.4
-        },
-        {
-          "distance_m": 400,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 23.6,
-          "lap_seconds": 11.2
-        },
-        {
-          "distance_m": 600,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 35.4,
-          "lap_seconds": 11.8
-        },
-        {
-          "distance_m": 800,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 47.3,
-          "lap_seconds": 11.9
-        },
-        {
-          "distance_m": 1000,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 59.4,
-          "lap_seconds": 12.1
-        },
-        {
-          "distance_m": 1200,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 71.2,
-          "lap_seconds": 11.8
-        },
-        {
-          "distance_m": 1400,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 82.9,
-          "lap_seconds": 11.7
-        },
-        {
-          "distance_m": 1600,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 95.1,
-          "lap_seconds": 12.2
-        }
-      ],
-      "winner_time_seconds": 95.1,
-      "source_pace_code": "M",
-      "source_url": "https://race.sp.netkeiba.com/?pid=race_result&race_id=202605050302",
-      "fetched_at": "2026-11-29T08:19:33.615223+09:00",
-      "html_sha256": "626e278dd1a43fbf7633187501a9acbd93a8a6aced40b430c79f00068fcf022e"
-    },
-    "202605050303": {
-      "race_id": "202605050303",
-      "race_date": "2026-11-14",
-      "distance": 1600,
-      "surface": "ダート",
-      "segments": [
-        {
-          "distance_m": 200,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 12.4,
-          "lap_seconds": 12.4
-        },
-        {
-          "distance_m": 400,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 23.5,
-          "lap_seconds": 11.1
-        },
-        {
-          "distance_m": 600,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 35.4,
-          "lap_seconds": 11.9
-        },
-        {
-          "distance_m": 800,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 48.2,
-          "lap_seconds": 12.8
         },
         {
           "distance_m": 1000,
@@ -4243,27 +1431,320 @@
         {
           "distance_m": 1400,
           "segment_distance_m": 200,
-          "cumulative_seconds": 85.8,
-          "lap_seconds": 12.1
+          "cumulative_seconds": 86.0,
+          "lap_seconds": 12.3
         },
         {
           "distance_m": 1600,
           "segment_distance_m": 200,
-          "cumulative_seconds": 98.4,
-          "lap_seconds": 12.6
+          "cumulative_seconds": 98.7,
+          "lap_seconds": 12.7
         }
       ],
-      "winner_time_seconds": 98.4,
+      "winner_time_seconds": 98.7,
       "source_pace_code": "M",
-      "source_url": "https://race.sp.netkeiba.com/?pid=race_result&race_id=202605050303",
-      "fetched_at": "2026-11-27T23:20:03.166418+09:00",
-      "html_sha256": "3ea54412bc327c7682eb359a8595894429d3dfc6d400cc1d4dd9e071fbb919d0"
+      "source_url": "https://race.sp.netkeiba.com/?pid=race_result&race_id=202605050601",
+      "fetched_at": "2026-11-27T23:20:04.559936+09:00",
+      "html_sha256": "2e98d1231221f6441bd69d822efc39f4e0a8162217ad197d591df715eee14e9b"
     },
-    "202605050401": {
-      "race_id": "202605050401",
-      "race_date": "2026-11-15",
+    "202607020302": {
+      "race_id": "202607020302",
+      "race_date": "2026-08-01",
       "distance": 1400,
-      "surface": "ダート",
+      "surface": "芝",
+      "segments": [
+        {
+          "distance_m": 200,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 12.3,
+          "lap_seconds": 12.3
+        },
+        {
+          "distance_m": 400,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 23.2,
+          "lap_seconds": 10.9
+        },
+        {
+          "distance_m": 600,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 34.4,
+          "lap_seconds": 11.2
+        },
+        {
+          "distance_m": 800,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 46.0,
+          "lap_seconds": 11.6
+        },
+        {
+          "distance_m": 1000,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 57.3,
+          "lap_seconds": 11.3
+        },
+        {
+          "distance_m": 1200,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 68.3,
+          "lap_seconds": 11.0
+        },
+        {
+          "distance_m": 1400,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 80.0,
+          "lap_seconds": 11.7
+        }
+      ],
+      "winner_time_seconds": 80.0,
+      "source_pace_code": "M",
+      "source_url": "https://race.sp.netkeiba.com/?pid=race_result&race_id=202607020302",
+      "fetched_at": "2026-11-10T01:46:47.102964+09:00",
+      "html_sha256": "d1a911979f215d2d0c3dce0c29986854b0de62625f89f9e071fb59a4df153784"
+    },
+    "202607020403": {
+      "race_id": "202607020403",
+      "race_date": "2026-08-02",
+      "distance": 1600,
+      "surface": "芝",
+      "segments": [
+        {
+          "distance_m": 200,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 13.1,
+          "lap_seconds": 13.1
+        },
+        {
+          "distance_m": 400,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 24.6,
+          "lap_seconds": 11.5
+        },
+        {
+          "distance_m": 600,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 36.2,
+          "lap_seconds": 11.6
+        },
+        {
+          "distance_m": 800,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 48.1,
+          "lap_seconds": 11.9
+        },
+        {
+          "distance_m": 1000,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 60.0,
+          "lap_seconds": 11.9
+        },
+        {
+          "distance_m": 1200,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 71.4,
+          "lap_seconds": 11.4
+        },
+        {
+          "distance_m": 1400,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 82.7,
+          "lap_seconds": 11.3
+        },
+        {
+          "distance_m": 1600,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 94.2,
+          "lap_seconds": 11.5
+        }
+      ],
+      "winner_time_seconds": 94.2,
+      "source_pace_code": "S",
+      "source_url": "https://race.sp.netkeiba.com/?pid=race_result&race_id=202607020403",
+      "fetched_at": "2026-11-14T11:13:10.486363+09:00",
+      "html_sha256": "a4378c12245a06400622f09b2ed2b46f0fe062f5423a5dcd52929716ff3f89b2"
+    },
+    "202607030101": {
+      "race_id": "202607030101",
+      "race_date": "2026-08-22",
+      "distance": 1600,
+      "surface": "芝",
+      "segments": [
+        {
+          "distance_m": 200,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 12.9,
+          "lap_seconds": 12.9
+        },
+        {
+          "distance_m": 400,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 24.1,
+          "lap_seconds": 11.2
+        },
+        {
+          "distance_m": 600,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 35.5,
+          "lap_seconds": 11.4
+        },
+        {
+          "distance_m": 800,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 46.9,
+          "lap_seconds": 11.4
+        },
+        {
+          "distance_m": 1000,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 58.2,
+          "lap_seconds": 11.3
+        },
+        {
+          "distance_m": 1200,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 69.5,
+          "lap_seconds": 11.3
+        },
+        {
+          "distance_m": 1400,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 80.6,
+          "lap_seconds": 11.1
+        },
+        {
+          "distance_m": 1600,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 92.6,
+          "lap_seconds": 12.0
+        }
+      ],
+      "winner_time_seconds": 92.6,
+      "source_pace_code": "M",
+      "source_url": "https://race.sp.netkeiba.com/?pid=race_result&race_id=202607030101",
+      "fetched_at": "2026-11-14T10:44:07.233266+09:00",
+      "html_sha256": "a567c62b3edfb12b9ff19cd4eb9eb6cd08e104c2f8d8ed3ec0da038599dfbed7"
+    },
+    "202607030303": {
+      "race_id": "202607030303",
+      "race_date": "2026-08-29",
+      "distance": 1400,
+      "surface": "芝",
+      "segments": [
+        {
+          "distance_m": 200,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 12.9,
+          "lap_seconds": 12.9
+        },
+        {
+          "distance_m": 400,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 24.3,
+          "lap_seconds": 11.4
+        },
+        {
+          "distance_m": 600,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 36.3,
+          "lap_seconds": 12.0
+        },
+        {
+          "distance_m": 800,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 48.9,
+          "lap_seconds": 12.6
+        },
+        {
+          "distance_m": 1000,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 61.0,
+          "lap_seconds": 12.1
+        },
+        {
+          "distance_m": 1200,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 72.2,
+          "lap_seconds": 11.2
+        },
+        {
+          "distance_m": 1400,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 83.4,
+          "lap_seconds": 11.2
+        }
+      ],
+      "winner_time_seconds": 83.4,
+      "source_pace_code": "S",
+      "source_url": "https://race.sp.netkeiba.com/?pid=race_result&race_id=202607030303",
+      "fetched_at": "2026-11-14T09:30:15.553683+09:00",
+      "html_sha256": "be85d1e9008de0b1db487b3ce41a0a4ae225b924c049eea82e4888e36e724f56"
+    },
+    "202608040105": {
+      "race_id": "202608040105",
+      "race_date": "2026-10-03",
+      "distance": 1600,
+      "surface": "芝",
+      "segments": [
+        {
+          "distance_m": 200,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 12.6,
+          "lap_seconds": 12.6
+        },
+        {
+          "distance_m": 400,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 23.3,
+          "lap_seconds": 10.7
+        },
+        {
+          "distance_m": 600,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 34.5,
+          "lap_seconds": 11.2
+        },
+        {
+          "distance_m": 800,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 46.7,
+          "lap_seconds": 12.2
+        },
+        {
+          "distance_m": 1000,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 59.1,
+          "lap_seconds": 12.4
+        },
+        {
+          "distance_m": 1200,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 71.3,
+          "lap_seconds": 12.2
+        },
+        {
+          "distance_m": 1400,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 82.7,
+          "lap_seconds": 11.4
+        },
+        {
+          "distance_m": 1600,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 93.9,
+          "lap_seconds": 11.2
+        }
+      ],
+      "winner_time_seconds": 93.9,
+      "source_pace_code": "M",
+      "source_url": "https://race.sp.netkeiba.com/?pid=race_result&race_id=202608040105",
+      "fetched_at": "2026-11-15T10:13:30.670534+09:00",
+      "html_sha256": "ad2dd54dc3451d3dd66afcf0e9201f95f38bb24e78fa32081ca42d56d117978c"
+    },
+    "202608040205": {
+      "race_id": "202608040205",
+      "race_date": "2026-10-04",
+      "distance": 2000,
+      "surface": "芝",
       "segments": [
         {
           "distance_m": 200,
@@ -4280,110 +1761,299 @@
         {
           "distance_m": 600,
           "segment_distance_m": 200,
-          "cumulative_seconds": 36.7,
-          "lap_seconds": 12.8
+          "cumulative_seconds": 36.0,
+          "lap_seconds": 12.1
         },
         {
           "distance_m": 800,
           "segment_distance_m": 200,
-          "cumulative_seconds": 49.7,
-          "lap_seconds": 13.0
-        },
-        {
-          "distance_m": 1000,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 62.4,
-          "lap_seconds": 12.7
-        },
-        {
-          "distance_m": 1200,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 74.6,
-          "lap_seconds": 12.2
-        },
-        {
-          "distance_m": 1400,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 86.3,
-          "lap_seconds": 11.7
-        }
-      ],
-      "winner_time_seconds": 86.3,
-      "source_pace_code": "M",
-      "source_url": "https://race.sp.netkeiba.com/?pid=race_result&race_id=202605050401",
-      "fetched_at": "2026-11-27T23:20:03.723141+09:00",
-      "html_sha256": "8104ab644bc970728fd3705170e769ec8a3017c9935c032bb9bc685800fd2fe0"
-    },
-    "202605050402": {
-      "race_id": "202605050402",
-      "race_date": "2026-11-15",
-      "distance": 1800,
-      "surface": "芝",
-      "segments": [
-        {
-          "distance_m": 200,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 12.5,
-          "lap_seconds": 12.5
-        },
-        {
-          "distance_m": 400,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 24.3,
-          "lap_seconds": 11.8
-        },
-        {
-          "distance_m": 600,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 36.5,
-          "lap_seconds": 12.2
-        },
-        {
-          "distance_m": 800,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 48.4,
-          "lap_seconds": 11.9
+          "cumulative_seconds": 48.1,
+          "lap_seconds": 12.1
         },
         {
           "distance_m": 1000,
           "segment_distance_m": 200,
           "cumulative_seconds": 60.5,
-          "lap_seconds": 12.1
+          "lap_seconds": 12.4
         },
         {
           "distance_m": 1200,
           "segment_distance_m": 200,
-          "cumulative_seconds": 73.1,
-          "lap_seconds": 12.6
+          "cumulative_seconds": 73.8,
+          "lap_seconds": 13.3
         },
         {
           "distance_m": 1400,
           "segment_distance_m": 200,
-          "cumulative_seconds": 85.2,
-          "lap_seconds": 12.1
+          "cumulative_seconds": 86.5,
+          "lap_seconds": 12.7
         },
         {
           "distance_m": 1600,
           "segment_distance_m": 200,
-          "cumulative_seconds": 96.4,
-          "lap_seconds": 11.2
+          "cumulative_seconds": 98.9,
+          "lap_seconds": 12.4
         },
         {
           "distance_m": 1800,
           "segment_distance_m": 200,
-          "cumulative_seconds": 108.0,
+          "cumulative_seconds": 110.5,
+          "lap_seconds": 11.6
+        },
+        {
+          "distance_m": 2000,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 121.8,
+          "lap_seconds": 11.3
+        }
+      ],
+      "winner_time_seconds": 121.8,
+      "source_pace_code": "S",
+      "source_url": "https://race.sp.netkeiba.com/?pid=race_result&race_id=202608040205",
+      "fetched_at": "2026-11-29T09:06:20.313600+09:00",
+      "html_sha256": "14567d7a964f2a73659d4eff436e58aa49a29e2d5c7be2222632344de6c2a619"
+    },
+    "202608040602": {
+      "race_id": "202608040602",
+      "race_date": "2026-10-17",
+      "distance": 1200,
+      "surface": "芝",
+      "segments": [
+        {
+          "distance_m": 200,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 12.3,
+          "lap_seconds": 12.3
+        },
+        {
+          "distance_m": 400,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 23.3,
+          "lap_seconds": 11.0
+        },
+        {
+          "distance_m": 600,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 34.4,
+          "lap_seconds": 11.1
+        },
+        {
+          "distance_m": 800,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 45.8,
+          "lap_seconds": 11.4
+        },
+        {
+          "distance_m": 1000,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 57.1,
+          "lap_seconds": 11.3
+        },
+        {
+          "distance_m": 1200,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 68.5,
+          "lap_seconds": 11.4
+        }
+      ],
+      "winner_time_seconds": 68.5,
+      "source_pace_code": "M",
+      "source_url": "https://race.sp.netkeiba.com/?pid=race_result&race_id=202608040602",
+      "fetched_at": "2026-11-10T21:24:10.742795+09:00",
+      "html_sha256": "fba5dbafc5c1ab98fd60a8765554009e6bcea051ddce6681084eb7d1bbac1362"
+    },
+    "202608040803": {
+      "race_id": "202608040803",
+      "race_date": "2026-10-24",
+      "distance": 1800,
+      "surface": "ダート",
+      "segments": [
+        {
+          "distance_m": 200,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 12.4,
+          "lap_seconds": 12.4
+        },
+        {
+          "distance_m": 400,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 24.3,
+          "lap_seconds": 11.9
+        },
+        {
+          "distance_m": 600,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 37.2,
+          "lap_seconds": 12.9
+        },
+        {
+          "distance_m": 800,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 50.2,
+          "lap_seconds": 13.0
+        },
+        {
+          "distance_m": 1000,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 62.9,
+          "lap_seconds": 12.7
+        },
+        {
+          "distance_m": 1200,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 75.2,
+          "lap_seconds": 12.3
+        },
+        {
+          "distance_m": 1400,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 87.4,
+          "lap_seconds": 12.2
+        },
+        {
+          "distance_m": 1600,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 99.6,
+          "lap_seconds": 12.2
+        },
+        {
+          "distance_m": 1800,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 112.0,
+          "lap_seconds": 12.4
+        }
+      ],
+      "winner_time_seconds": 112.0,
+      "source_pace_code": "M",
+      "source_url": "https://race.sp.netkeiba.com/?pid=race_result&race_id=202608040803",
+      "fetched_at": "2026-11-10T22:38:03.585188+09:00",
+      "html_sha256": "751ff5fe4d7591d126de0090f772b84db98655f87bae5d3ef01b045590ebe192"
+    },
+    "202608041002": {
+      "race_id": "202608041002",
+      "race_date": "2026-10-31",
+      "distance": 1600,
+      "surface": "芝",
+      "segments": [
+        {
+          "distance_m": 200,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 12.4,
+          "lap_seconds": 12.4
+        },
+        {
+          "distance_m": 400,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 23.4,
+          "lap_seconds": 11.0
+        },
+        {
+          "distance_m": 600,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 35.2,
+          "lap_seconds": 11.8
+        },
+        {
+          "distance_m": 800,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 47.5,
+          "lap_seconds": 12.3
+        },
+        {
+          "distance_m": 1000,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 59.2,
+          "lap_seconds": 11.7
+        },
+        {
+          "distance_m": 1200,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 70.9,
+          "lap_seconds": 11.7
+        },
+        {
+          "distance_m": 1400,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 82.5,
+          "lap_seconds": 11.6
+        },
+        {
+          "distance_m": 1600,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 94.1,
           "lap_seconds": 11.6
         }
       ],
-      "winner_time_seconds": 108.0,
-      "source_pace_code": "S",
-      "source_url": "https://race.sp.netkeiba.com/?pid=race_result&race_id=202605050402",
-      "fetched_at": "2026-11-27T21:33:58.161030+09:00",
-      "html_sha256": "ce2ec5447197ce62b1d2db37e7353d48ef80cb44b7fef39a965f76c15bac0879"
+      "winner_time_seconds": 94.1,
+      "source_pace_code": "M",
+      "source_url": "https://race.sp.netkeiba.com/?pid=race_result&race_id=202608041002",
+      "fetched_at": "2026-11-14T11:13:11.535584+09:00",
+      "html_sha256": "3721f4f04caeba02026027427672e389e5c6aded8a4becbd5ca8785256acd1e0"
     },
-    "202606040104": {
-      "race_id": "202606040104",
-      "race_date": "2026-09-05",
+    "202608041105": {
+      "race_id": "202608041105",
+      "race_date": "2026-11-01",
+      "distance": 1600,
+      "surface": "芝",
+      "segments": [
+        {
+          "distance_m": 200,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 12.3,
+          "lap_seconds": 12.3
+        },
+        {
+          "distance_m": 400,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 23.8,
+          "lap_seconds": 11.5
+        },
+        {
+          "distance_m": 600,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 36.3,
+          "lap_seconds": 12.5
+        },
+        {
+          "distance_m": 800,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 49.1,
+          "lap_seconds": 12.8
+        },
+        {
+          "distance_m": 1000,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 61.5,
+          "lap_seconds": 12.4
+        },
+        {
+          "distance_m": 1200,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 73.2,
+          "lap_seconds": 11.7
+        },
+        {
+          "distance_m": 1400,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 84.2,
+          "lap_seconds": 11.0
+        },
+        {
+          "distance_m": 1600,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 95.4,
+          "lap_seconds": 11.2
+        }
+      ],
+      "winner_time_seconds": 95.4,
+      "source_pace_code": "S",
+      "source_url": "https://race.sp.netkeiba.com/?pid=race_result&race_id=202608041105",
+      "fetched_at": "2026-11-14T09:39:05.263983+09:00",
+      "html_sha256": "66d8ba9f856a7dfa39d9504f8ceed312ee39665b955dbf1fca05ac72f3654ff9"
+    },
+    "202608050105": {
+      "race_id": "202608050105",
+      "race_date": "2026-11-07",
       "distance": 1800,
       "surface": "芝",
       "segments": [
@@ -4402,362 +2072,57 @@
         {
           "distance_m": 600,
           "segment_distance_m": 200,
-          "cumulative_seconds": 36.7,
-          "lap_seconds": 12.0
-        },
-        {
-          "distance_m": 800,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 48.7,
-          "lap_seconds": 12.0
-        },
-        {
-          "distance_m": 1000,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 60.9,
+          "cumulative_seconds": 36.9,
           "lap_seconds": 12.2
-        },
-        {
-          "distance_m": 1200,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 73.1,
-          "lap_seconds": 12.2
-        },
-        {
-          "distance_m": 1400,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 85.3,
-          "lap_seconds": 12.2
-        },
-        {
-          "distance_m": 1600,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 96.8,
-          "lap_seconds": 11.5
-        },
-        {
-          "distance_m": 1800,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 108.4,
-          "lap_seconds": 11.6
-        }
-      ],
-      "winner_time_seconds": 108.4,
-      "source_pace_code": "S",
-      "source_url": "https://race.sp.netkeiba.com/?pid=race_result&race_id=202606040104",
-      "fetched_at": "2026-11-14T09:53:32.922334+09:00",
-      "html_sha256": "4d14aa1da939d661dfb51daa2a8e30104c329a063161678dab2f38e7d85598fa"
-    },
-    "202606040106": {
-      "race_id": "202606040106",
-      "race_date": "2026-09-05",
-      "distance": 1200,
-      "surface": "ダート",
-      "segments": [
-        {
-          "distance_m": 200,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 11.9,
-          "lap_seconds": 11.9
-        },
-        {
-          "distance_m": 400,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 22.5,
-          "lap_seconds": 10.6
-        },
-        {
-          "distance_m": 600,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 33.5,
-          "lap_seconds": 11.0
-        },
-        {
-          "distance_m": 800,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 45.0,
-          "lap_seconds": 11.5
-        },
-        {
-          "distance_m": 1000,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 57.5,
-          "lap_seconds": 12.5
-        },
-        {
-          "distance_m": 1200,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 71.3,
-          "lap_seconds": 13.8
-        }
-      ],
-      "winner_time_seconds": 71.3,
-      "source_pace_code": "H",
-      "source_url": "https://race.sp.netkeiba.com/?pid=race_result&race_id=202606040106",
-      "fetched_at": "2026-11-29T08:19:33.965136+09:00",
-      "html_sha256": "2d391db7f9cbc7caad874cf3ab505ea077d5f93ccaa33efa8016991a8ae3d9e7"
-    },
-    "202606040402": {
-      "race_id": "202606040402",
-      "race_date": "2026-09-13",
-      "distance": 2000,
-      "surface": "芝",
-      "segments": [
-        {
-          "distance_m": 200,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 13.0,
-          "lap_seconds": 13.0
-        },
-        {
-          "distance_m": 400,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 24.9,
-          "lap_seconds": 11.9
-        },
-        {
-          "distance_m": 600,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 37.6,
-          "lap_seconds": 12.7
         },
         {
           "distance_m": 800,
           "segment_distance_m": 200,
           "cumulative_seconds": 50.1,
-          "lap_seconds": 12.5
+          "lap_seconds": 13.2
         },
         {
           "distance_m": 1000,
           "segment_distance_m": 200,
-          "cumulative_seconds": 62.6,
-          "lap_seconds": 12.5
+          "cumulative_seconds": 63.6,
+          "lap_seconds": 13.5
         },
         {
           "distance_m": 1200,
           "segment_distance_m": 200,
-          "cumulative_seconds": 74.5,
-          "lap_seconds": 11.9
-        },
-        {
-          "distance_m": 1400,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 86.3,
-          "lap_seconds": 11.8
-        },
-        {
-          "distance_m": 1600,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 98.2,
-          "lap_seconds": 11.9
-        },
-        {
-          "distance_m": 1800,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 110.0,
-          "lap_seconds": 11.8
-        },
-        {
-          "distance_m": 2000,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 122.3,
-          "lap_seconds": 12.3
-        }
-      ],
-      "winner_time_seconds": 122.3,
-      "source_pace_code": "S",
-      "source_url": "https://race.sp.netkeiba.com/?pid=race_result&race_id=202606040402",
-      "fetched_at": "2026-11-10T01:46:43.971985+09:00",
-      "html_sha256": "36024d366bc12d393410ab8ad9a15b77e7e381034827fe019c82b11fa156ada5"
-    },
-    "202606040703": {
-      "race_id": "202606040703",
-      "race_date": "2026-09-22",
-      "distance": 1200,
-      "surface": "ダート",
-      "segments": [
-        {
-          "distance_m": 200,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 12.2,
-          "lap_seconds": 12.2
-        },
-        {
-          "distance_m": 400,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 22.8,
-          "lap_seconds": 10.6
-        },
-        {
-          "distance_m": 600,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 34.3,
-          "lap_seconds": 11.5
-        },
-        {
-          "distance_m": 800,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 46.7,
-          "lap_seconds": 12.4
-        },
-        {
-          "distance_m": 1000,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 59.0,
-          "lap_seconds": 12.3
-        },
-        {
-          "distance_m": 1200,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 72.1,
+          "cumulative_seconds": 76.7,
           "lap_seconds": 13.1
-        }
-      ],
-      "winner_time_seconds": 72.1,
-      "source_pace_code": "H",
-      "source_url": "https://race.sp.netkeiba.com/?pid=race_result&race_id=202606040703",
-      "fetched_at": "2026-11-29T08:19:35.275140+09:00",
-      "html_sha256": "af06e0882d9d4e789c4d3d7276efc0a4b911fdf8c0c5afcc2b225f082c3570f5"
-    },
-    "202606040705": {
-      "race_id": "202606040705",
-      "race_date": "2026-09-22",
-      "distance": 1600,
-      "surface": "芝",
-      "segments": [
-        {
-          "distance_m": 200,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 12.5,
-          "lap_seconds": 12.5
-        },
-        {
-          "distance_m": 400,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 24.1,
-          "lap_seconds": 11.6
-        },
-        {
-          "distance_m": 600,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 35.9,
-          "lap_seconds": 11.8
-        },
-        {
-          "distance_m": 800,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 47.7,
-          "lap_seconds": 11.8
-        },
-        {
-          "distance_m": 1000,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 59.8,
-          "lap_seconds": 12.1
-        },
-        {
-          "distance_m": 1200,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 72.2,
-          "lap_seconds": 12.4
         },
         {
           "distance_m": 1400,
           "segment_distance_m": 200,
-          "cumulative_seconds": 84.6,
-          "lap_seconds": 12.4
-        },
-        {
-          "distance_m": 1600,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 97.3,
-          "lap_seconds": 12.7
-        }
-      ],
-      "winner_time_seconds": 97.3,
-      "source_pace_code": "H",
-      "source_url": "https://race.sp.netkeiba.com/?pid=race_result&race_id=202606040705",
-      "fetched_at": "2026-11-11T07:14:01.083211+09:00",
-      "html_sha256": "362cc18dedfb7d603369ad96e016a4ed4b6d9c95d8226c091dbbd347fee727cf"
-    },
-    "202607020301": {
-      "race_id": "202607020301",
-      "race_date": "2026-08-01",
-      "distance": 2000,
-      "surface": "芝",
-      "segments": [
-        {
-          "distance_m": 200,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 12.8,
-          "lap_seconds": 12.8
-        },
-        {
-          "distance_m": 400,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 23.1,
-          "lap_seconds": 10.3
-        },
-        {
-          "distance_m": 600,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 35.7,
-          "lap_seconds": 12.6
-        },
-        {
-          "distance_m": 800,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 49.4,
-          "lap_seconds": 13.7
-        },
-        {
-          "distance_m": 1000,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 61.4,
+          "cumulative_seconds": 88.7,
           "lap_seconds": 12.0
         },
         {
-          "distance_m": 1200,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 73.5,
-          "lap_seconds": 12.1
-        },
-        {
-          "distance_m": 1400,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 85.9,
-          "lap_seconds": 12.4
-        },
-        {
           "distance_m": 1600,
           "segment_distance_m": 200,
-          "cumulative_seconds": 97.7,
-          "lap_seconds": 11.8
+          "cumulative_seconds": 99.7,
+          "lap_seconds": 11.0
         },
         {
           "distance_m": 1800,
           "segment_distance_m": 200,
-          "cumulative_seconds": 109.5,
-          "lap_seconds": 11.8
-        },
-        {
-          "distance_m": 2000,
-          "segment_distance_m": 200,
-          "cumulative_seconds": 120.8,
-          "lap_seconds": 11.3
+          "cumulative_seconds": 110.6,
+          "lap_seconds": 10.9
         }
       ],
-      "winner_time_seconds": 120.8,
+      "winner_time_seconds": 110.6,
       "source_pace_code": "S",
-      "source_url": "https://race.sp.netkeiba.com/?pid=race_result&race_id=202607020301",
-      "fetched_at": "2026-11-15T00:29:48.596931+09:00",
-      "html_sha256": "9ad3f31750f76a8d9e08adf040d7991b5ae6c9f47d6a1a2b2c3c5bd76aa093d5"
+      "source_url": "https://race.sp.netkeiba.com/?pid=race_result&race_id=202608050105",
+      "fetched_at": "2026-11-29T09:06:20.697275+09:00",
+      "html_sha256": "0f3a8a60b98fb28d36ca38200e529fc98e669aed623a0c07913b692bf3c26953"
     },
-    "202609030306": {
-      "race_id": "202609030306",
-      "race_date": "2026-06-13",
-      "distance": 1400,
-      "surface": "ダート",
+    "202608050304": {
+      "race_id": "202608050304",
+      "race_date": "2026-11-14",
+      "distance": 1800,
+      "surface": "芝",
       "segments": [
         {
           "distance_m": 200,
@@ -4768,45 +2133,179 @@
         {
           "distance_m": 400,
           "segment_distance_m": 200,
-          "cumulative_seconds": 23.9,
+          "cumulative_seconds": 23.7,
+          "lap_seconds": 11.0
+        },
+        {
+          "distance_m": 600,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 35.4,
+          "lap_seconds": 11.7
+        },
+        {
+          "distance_m": 800,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 48.1,
+          "lap_seconds": 12.7
+        },
+        {
+          "distance_m": 1000,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 60.6,
+          "lap_seconds": 12.5
+        },
+        {
+          "distance_m": 1200,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 72.8,
+          "lap_seconds": 12.2
+        },
+        {
+          "distance_m": 1400,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 84.6,
+          "lap_seconds": 11.8
+        },
+        {
+          "distance_m": 1600,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 95.6,
+          "lap_seconds": 11.0
+        },
+        {
+          "distance_m": 1800,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 107.0,
+          "lap_seconds": 11.4
+        }
+      ],
+      "winner_time_seconds": 107.0,
+      "source_pace_code": "S",
+      "source_url": "https://race.sp.netkeiba.com/?pid=race_result&race_id=202608050304",
+      "fetched_at": "2026-11-29T09:06:21.189361+09:00",
+      "html_sha256": "0bad6e819d1d2a75d253f72eedbdaeecceb0bf4150e6cdfacae7723301cb4096"
+    },
+    "202608050401": {
+      "race_id": "202608050401",
+      "race_date": "2026-11-15",
+      "distance": 1800,
+      "surface": "ダート",
+      "segments": [
+        {
+          "distance_m": 200,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 12.6,
+          "lap_seconds": 12.6
+        },
+        {
+          "distance_m": 400,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 24.3,
+          "lap_seconds": 11.7
+        },
+        {
+          "distance_m": 600,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 36.7,
+          "lap_seconds": 12.4
+        },
+        {
+          "distance_m": 800,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 49.2,
+          "lap_seconds": 12.5
+        },
+        {
+          "distance_m": 1000,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 62.0,
+          "lap_seconds": 12.8
+        },
+        {
+          "distance_m": 1200,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 74.7,
+          "lap_seconds": 12.7
+        },
+        {
+          "distance_m": 1400,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 87.4,
+          "lap_seconds": 12.7
+        },
+        {
+          "distance_m": 1600,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 100.5,
+          "lap_seconds": 13.1
+        },
+        {
+          "distance_m": 1800,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 114.0,
+          "lap_seconds": 13.5
+        }
+      ],
+      "winner_time_seconds": 114.0,
+      "source_pace_code": "H",
+      "source_url": "https://race.sp.netkeiba.com/?pid=race_result&race_id=202608050401",
+      "fetched_at": "2026-11-29T09:06:22.166759+09:00",
+      "html_sha256": "dee9a4588684c814e49c58a3ed1e831255b1a8f05bf6ca3ff985c1a3bbe8024a"
+    },
+    "202609040503": {
+      "race_id": "202609040503",
+      "race_date": "2026-09-19",
+      "distance": 1400,
+      "surface": "ダート",
+      "segments": [
+        {
+          "distance_m": 200,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 12.3,
+          "lap_seconds": 12.3
+        },
+        {
+          "distance_m": 400,
+          "segment_distance_m": 200,
+          "cumulative_seconds": 23.5,
           "lap_seconds": 11.2
         },
         {
           "distance_m": 600,
           "segment_distance_m": 200,
-          "cumulative_seconds": 35.9,
-          "lap_seconds": 12.0
+          "cumulative_seconds": 35.3,
+          "lap_seconds": 11.8
         },
         {
           "distance_m": 800,
           "segment_distance_m": 200,
-          "cumulative_seconds": 48.3,
-          "lap_seconds": 12.4
+          "cumulative_seconds": 47.6,
+          "lap_seconds": 12.3
         },
         {
           "distance_m": 1000,
           "segment_distance_m": 200,
-          "cumulative_seconds": 61.2,
-          "lap_seconds": 12.9
+          "cumulative_seconds": 60.2,
+          "lap_seconds": 12.6
         },
         {
           "distance_m": 1200,
           "segment_distance_m": 200,
-          "cumulative_seconds": 73.8,
-          "lap_seconds": 12.6
+          "cumulative_seconds": 73.4,
+          "lap_seconds": 13.2
         },
         {
           "distance_m": 1400,
           "segment_distance_m": 200,
-          "cumulative_seconds": 86.9,
-          "lap_seconds": 13.1
+          "cumulative_seconds": 86.4,
+          "lap_seconds": 13.0
         }
       ],
-      "winner_time_seconds": 86.9,
+      "winner_time_seconds": 86.4,
       "source_pace_code": "H",
-      "source_url": "https://race.sp.netkeiba.com/?pid=race_result&race_id=202609030306",
-      "fetched_at": "2026-11-14T09:30:15.889336+09:00",
-      "html_sha256": "484b9ec4f560813aef158658cd1ea644640b7d3f1c4e559ff7ec02f6aa8b9003"
+      "source_url": "https://race.sp.netkeiba.com/?pid=race_result&race_id=202609040503",
+      "fetched_at": "2026-11-20T19:26:37.888989+09:00",
+      "html_sha256": "cb04d447ecbd8454d7ee3dd16185d392963150baa47372fa887e30ba318def61"
     }
   }
 }

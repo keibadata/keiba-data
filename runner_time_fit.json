@@ -1,31 +1,31 @@
 {
-  "updated_at": "2026-11-29T08:19:36+09:00",
-  "target_race_id": "202605050801",
+  "updated_at": "2026-11-29T09:06:23+09:00",
+  "target_race_id": "202608050802",
   "target_date": "2026-11-29",
   "current_time_bias": "",
   "future_race_usage": false,
   "leak_check_passed": true,
   "method": "中央競馬のみを対象。runner_historyの過去走race_idをrunner_race_dbの同一レースへ接続し、馬自身の着順や走破時計ではなく当該レースの勝ち時計から時計環境を診断する。基準時計はhistory_dbとrunner_race_dbの対象日前レースを統合し、同一レース自身を除外したうえで、競馬場・芝ダート・距離・クラス・年齢の完全一致から開始。サンプル不足時のみ年齢、クラス群の順に段階的に緩和し、最終的に競馬場・芝ダート・距離一致まで使用する。緩和レベルは各レースに明示する。時計適性は診断補助のみで能力順位を直接作らず、未知数は減点しない。対象レース当日以降は使用しない。",
-  "target_horse_count": 16,
-  "connected_horse_count": 11,
-  "connected_past_race_count": 15,
-  "runner_race_db_race_count": 36,
-  "reference_race_count": 141,
-  "baseline_condition_count": 15,
+  "target_horse_count": 10,
+  "connected_horse_count": 1,
+  "connected_past_race_count": 1,
+  "runner_race_db_race_count": 16,
+  "reference_race_count": 123,
+  "baseline_condition_count": 1,
   "baseline_level_counts": {
-    "EXACT": 8,
+    "EXACT": 0,
     "CLASS_MATCH": 0,
     "CLASS_GROUP": 0,
-    "COURSE_DISTANCE": 7
+    "COURSE_DISTANCE": 1
   },
   "missing_race_id_count": 0,
-  "race_not_in_runner_race_db_count": 0,
-  "race_not_in_history_db_count": 0,
-  "baseline_missing_count": 24,
+  "race_not_in_runner_race_db_count": 1,
+  "race_not_in_history_db_count": 1,
+  "baseline_missing_count": 17,
   "horses": [
     {
-      "horse_id": "2024102970",
-      "horse_name": "ロジグローリー",
+      "horse_id": "2024107261",
+      "horse_name": "エスヴェドラ",
       "horse_number": "1",
       "current_time_bias": "",
       "evaluated_past_race_count": 0,
@@ -37,28 +37,10 @@
       "evaluated_races": [],
       "skipped_races": [
         {
-          "race_id": "202605050402",
-          "racecourse": "東京",
+          "race_id": "202608041105",
+          "racecourse": "京都",
           "surface": "芝",
-          "distance": 1800,
-          "race_class": "未勝利",
-          "age_condition": "2歳",
-          "reason": "段階緩和後も基準時計サンプル不足"
-        },
-        {
-          "race_id": "202606040104",
-          "racecourse": "中山",
-          "surface": "芝",
-          "distance": 1800,
-          "race_class": "未勝利",
-          "age_condition": "2歳",
-          "reason": "段階緩和後も基準時計サンプル不足"
-        },
-        {
-          "race_id": "202604030202",
-          "racecourse": "新潟",
-          "surface": "芝",
-          "distance": 2000,
+          "distance": 1600,
           "race_class": "新馬",
           "age_condition": "2歳",
           "reason": "段階緩和後も基準時計サンプル不足"
@@ -67,52 +49,42 @@
       "unknown": true
     },
     {
-      "horse_id": "2024101391",
-      "horse_name": "フェスティヴガッツ",
+      "horse_id": "2024101071",
+      "horse_name": "サウンドファイト",
       "horse_number": "2",
       "current_time_bias": "",
-      "evaluated_past_race_count": 1,
+      "evaluated_past_race_count": 0,
       "matching_count": 0,
       "middle_count": 0,
       "mismatch_count": 0,
       "median_current_bias_fit": null,
       "time_fit_label": "未知数",
-      "evaluated_races": [
-        {
-          "race_id": "202605040404",
-          "date": "2026-10-11",
-          "race_name": "2歳新馬",
-          "racecourse": "東京",
-          "surface": "ダート",
-          "distance": 1600,
-          "race_class": "新馬",
-          "age_condition": "2歳",
-          "track_condition": "良",
-          "race_winner_time_seconds": 98.7,
-          "baseline_level": "COURSE_DISTANCE",
-          "baseline_description": "競馬場・芝ダ・距離一致",
-          "baseline_sample_count": 24,
-          "baseline_source_counts": {
-            "history_db": 19,
-            "runner_race_db": 5
-          },
-          "baseline_median_seconds": 97.6,
-          "baseline_mad_seconds": 0.9,
-          "time_delta_seconds": 1.1,
-          "robust_z": 0.824,
-          "historical_time_environment": "やや低速",
-          "current_time_bias": "",
-          "current_bias_fit": null,
-          "horse_rank": "5"
-        }
-      ],
+      "evaluated_races": [],
       "skipped_races": [
         {
-          "race_id": "202603030103",
-          "racecourse": "福島",
-          "surface": "ダート",
-          "distance": 1700,
+          "race_id": "202608050304",
+          "racecourse": "京都",
+          "surface": "芝",
+          "distance": 1800,
           "race_class": "未勝利",
+          "age_condition": "2歳",
+          "reason": "段階緩和後も基準時計サンプル不足"
+        },
+        {
+          "race_id": "202607030101",
+          "racecourse": "中京",
+          "surface": "芝",
+          "distance": 1600,
+          "race_class": "未勝利",
+          "age_condition": "2歳",
+          "reason": "段階緩和後も基準時計サンプル不足"
+        },
+        {
+          "race_id": "202607020403",
+          "racecourse": "中京",
+          "surface": "芝",
+          "distance": 1600,
+          "race_class": "新馬",
           "age_condition": "2歳",
           "reason": "段階緩和後も基準時計サンプル不足"
         }
@@ -120,60 +92,37 @@
       "unknown": true
     },
     {
-      "horse_id": "2024102784",
-      "horse_name": "ヤマニンスペッキオ",
+      "horse_id": "2024101904",
+      "horse_name": "マイフレダ",
       "horse_number": "3",
       "current_time_bias": "",
-      "evaluated_past_race_count": 1,
+      "evaluated_past_race_count": 0,
       "matching_count": 0,
       "middle_count": 0,
       "mismatch_count": 0,
       "median_current_bias_fit": null,
       "time_fit_label": "未知数",
-      "evaluated_races": [
-        {
-          "race_id": "202605040501",
-          "date": "2026-10-12",
-          "race_name": "2歳未勝利",
-          "racecourse": "東京",
-          "surface": "ダート",
-          "distance": 1400,
-          "race_class": "未勝利",
-          "age_condition": "2歳",
-          "track_condition": "良",
-          "race_winner_time_seconds": 85.5,
-          "baseline_level": "COURSE_DISTANCE",
-          "baseline_description": "競馬場・芝ダ・距離一致",
-          "baseline_sample_count": 23,
-          "baseline_source_counts": {
-            "history_db": 19,
-            "runner_race_db": 4
-          },
-          "baseline_median_seconds": 84.9,
-          "baseline_mad_seconds": 1.0,
-          "time_delta_seconds": 0.6,
-          "robust_z": 0.405,
-          "historical_time_environment": "標準",
-          "current_time_bias": "",
-          "current_bias_fit": null,
-          "horse_rank": "4"
-        }
-      ],
+      "evaluated_races": [],
       "skipped_races": [
         {
-          "race_id": "202606040703",
-          "racecourse": "中山",
+          "race_id": "202650111810",
+          "date": "2026-11-18",
+          "reason": "地方過去走は現在対象外"
+        },
+        {
+          "race_id": "202609040503",
+          "racecourse": "阪神",
           "surface": "ダート",
-          "distance": 1200,
+          "distance": 1400,
           "race_class": "未勝利",
           "age_condition": "2歳",
           "reason": "段階緩和後も基準時計サンプル不足"
         },
         {
-          "race_id": "202606040106",
-          "racecourse": "中山",
-          "surface": "ダート",
-          "distance": 1200,
+          "race_id": "202607030303",
+          "racecourse": "中京",
+          "surface": "芝",
+          "distance": 1400,
           "race_class": "新馬",
           "age_condition": "2歳",
           "reason": "段階緩和後も基準時計サンプル不足"
@@ -182,130 +131,85 @@
       "unknown": true
     },
     {
-      "horse_id": "2024104505",
-      "horse_name": "グラスリズム",
+      "horse_id": "2024101594",
+      "horse_name": "エイシンジュゲム",
       "horse_number": "4",
       "current_time_bias": "",
-      "evaluated_past_race_count": 1,
+      "evaluated_past_race_count": 0,
       "matching_count": 0,
       "middle_count": 0,
       "mismatch_count": 0,
       "median_current_bias_fit": null,
       "time_fit_label": "未知数",
-      "evaluated_races": [
+      "evaluated_races": [],
+      "skipped_races": [
         {
-          "race_id": "202605050201",
-          "date": "2026-11-08",
-          "race_name": "2歳未勝利",
-          "racecourse": "東京",
-          "surface": "ダート",
+          "race_id": "202608050105",
+          "racecourse": "京都",
+          "surface": "芝",
+          "distance": 1800,
+          "race_class": "新馬",
+          "age_condition": "2歳",
+          "reason": "段階緩和後も基準時計サンプル不足"
+        }
+      ],
+      "unknown": true
+    },
+    {
+      "horse_id": "2024104848",
+      "horse_name": "ナムラサフラン",
+      "horse_number": "5",
+      "current_time_bias": "",
+      "evaluated_past_race_count": 0,
+      "matching_count": 0,
+      "middle_count": 0,
+      "mismatch_count": 0,
+      "median_current_bias_fit": null,
+      "time_fit_label": "未知数",
+      "evaluated_races": [],
+      "skipped_races": [
+        {
+          "race_id": "202608050304",
+          "racecourse": "京都",
+          "surface": "芝",
+          "distance": 1800,
+          "race_class": "未勝利",
+          "age_condition": "2歳",
+          "reason": "段階緩和後も基準時計サンプル不足"
+        },
+        {
+          "race_id": "202608041002",
+          "racecourse": "京都",
+          "surface": "芝",
           "distance": 1600,
           "race_class": "未勝利",
           "age_condition": "2歳",
-          "track_condition": "良",
-          "race_winner_time_seconds": 99.0,
-          "baseline_level": "EXACT",
-          "baseline_description": "競馬場・芝ダ・距離・クラス・年齢一致",
-          "baseline_sample_count": 4,
-          "baseline_source_counts": {
-            "runner_race_db": 4
-          },
-          "baseline_median_seconds": 98.8,
-          "baseline_mad_seconds": 0.8,
-          "time_delta_seconds": 0.2,
-          "robust_z": 0.169,
-          "historical_time_environment": "標準",
-          "current_time_bias": "",
-          "current_bias_fit": null,
-          "horse_rank": "8"
-        }
-      ],
-      "skipped_races": [
+          "reason": "段階緩和後も基準時計サンプル不足"
+        },
         {
-          "race_id": "202605040905",
-          "racecourse": "東京",
+          "race_id": "202608040602",
+          "racecourse": "京都",
           "surface": "芝",
-          "distance": 1800,
-          "race_class": "新馬",
+          "distance": 1200,
+          "race_class": "未勝利",
           "age_condition": "2歳",
           "reason": "段階緩和後も基準時計サンプル不足"
-        }
-      ],
-      "unknown": true
-    },
-    {
-      "horse_id": "2024107076",
-      "horse_name": "シュートザワークス",
-      "horse_number": "5",
-      "current_time_bias": "",
-      "evaluated_past_race_count": 1,
-      "matching_count": 0,
-      "middle_count": 0,
-      "mismatch_count": 0,
-      "median_current_bias_fit": null,
-      "time_fit_label": "未知数",
-      "evaluated_races": [
+        },
         {
-          "race_id": "202605030604",
-          "date": "2026-06-21",
-          "race_name": "2歳新馬",
-          "racecourse": "東京",
+          "race_id": "202607020302",
+          "racecourse": "中京",
           "surface": "芝",
           "distance": 1400,
           "race_class": "新馬",
           "age_condition": "2歳",
-          "track_condition": "",
-          "race_winner_time_seconds": 85.4,
-          "baseline_level": "COURSE_DISTANCE",
-          "baseline_description": "競馬場・芝ダ・距離一致",
-          "baseline_sample_count": 11,
-          "baseline_source_counts": {
-            "history_db": 11
-          },
-          "baseline_median_seconds": 80.8,
-          "baseline_mad_seconds": 0.9,
-          "time_delta_seconds": 4.6,
-          "robust_z": 3.447,
-          "historical_time_environment": "低速",
-          "current_time_bias": "",
-          "current_bias_fit": null,
-          "horse_rank": "3"
-        }
-      ],
-      "skipped_races": [
-        {
-          "race_id": "202605050402",
-          "racecourse": "東京",
-          "surface": "芝",
-          "distance": 1800,
-          "race_class": "未勝利",
-          "age_condition": "2歳",
-          "reason": "段階緩和後も基準時計サンプル不足"
-        },
-        {
-          "race_id": "202606040402",
-          "racecourse": "中山",
-          "surface": "芝",
-          "distance": 2000,
-          "race_class": "未勝利",
-          "age_condition": "2歳",
-          "reason": "段階緩和後も基準時計サンプル不足"
-        },
-        {
-          "race_id": "202604020701",
-          "racecourse": "新潟",
-          "surface": "芝",
-          "distance": 1800,
-          "race_class": "未勝利",
-          "age_condition": "2歳",
           "reason": "段階緩和後も基準時計サンプル不足"
         }
       ],
       "unknown": true
     },
     {
-      "horse_id": "2024101318",
-      "horse_name": "アイアンマン",
+      "horse_id": "2024100483",
+      "horse_name": "ケーリュケイオン",
       "horse_number": "6",
       "current_time_bias": "",
       "evaluated_past_race_count": 0,
@@ -317,9 +221,18 @@
       "evaluated_races": [],
       "skipped_races": [
         {
-          "race_id": "202605040105",
-          "racecourse": "東京",
-          "surface": "芝",
+          "race_id": "202608050401",
+          "racecourse": "京都",
+          "surface": "ダート",
+          "distance": 1800,
+          "race_class": "未勝利",
+          "age_condition": "2歳",
+          "reason": "段階緩和後も基準時計サンプル不足"
+        },
+        {
+          "race_id": "202608040803",
+          "racecourse": "京都",
+          "surface": "ダート",
           "distance": 1800,
           "race_class": "新馬",
           "age_condition": "2歳",
@@ -329,9 +242,61 @@
       "unknown": true
     },
     {
-      "horse_id": "2024104310",
-      "horse_name": "イチザサンダー",
+      "horse_id": "2024103729",
+      "horse_name": "アルファマロン",
       "horse_number": "7",
+      "current_time_bias": "",
+      "evaluated_past_race_count": 1,
+      "matching_count": 0,
+      "middle_count": 0,
+      "mismatch_count": 0,
+      "median_current_bias_fit": null,
+      "time_fit_label": "未知数",
+      "evaluated_races": [
+        {
+          "race_id": "202605050601",
+          "date": "2026-11-23",
+          "race_name": "2歳未勝利",
+          "racecourse": "東京",
+          "surface": "ダート",
+          "distance": 1600,
+          "race_class": "未勝利",
+          "age_condition": "2歳",
+          "track_condition": "良",
+          "race_winner_time_seconds": 98.7,
+          "baseline_level": "COURSE_DISTANCE",
+          "baseline_description": "競馬場・芝ダ・距離一致",
+          "baseline_sample_count": 20,
+          "baseline_source_counts": {
+            "history_db": 20
+          },
+          "baseline_median_seconds": 97.45,
+          "baseline_mad_seconds": 0.75,
+          "time_delta_seconds": 1.25,
+          "robust_z": 1.124,
+          "historical_time_environment": "やや低速",
+          "current_time_bias": "",
+          "current_bias_fit": null,
+          "horse_rank": "13"
+        }
+      ],
+      "skipped_races": [
+        {
+          "race_id": "202604040205",
+          "racecourse": "新潟",
+          "surface": "芝",
+          "distance": 1600,
+          "race_class": "新馬",
+          "age_condition": "2歳",
+          "reason": "段階緩和後も基準時計サンプル不足"
+        }
+      ],
+      "unknown": true
+    },
+    {
+      "horse_id": "2024101154",
+      "horse_name": "アルフレッド",
+      "horse_number": "8",
       "current_time_bias": "",
       "evaluated_past_race_count": 0,
       "matching_count": 0,
@@ -342,27 +307,9 @@
       "evaluated_races": [],
       "skipped_races": [
         {
-          "race_id": "202605050102",
-          "racecourse": "東京",
-          "surface": "ダート",
-          "distance": 1300,
-          "race_class": "未勝利",
-          "age_condition": "2歳",
-          "reason": "段階緩和後も基準時計サンプル不足"
-        },
-        {
-          "race_id": "202604040303",
-          "racecourse": "新潟",
-          "surface": "ダート",
-          "distance": 1200,
-          "race_class": "未勝利",
-          "age_condition": "2歳",
-          "reason": "段階緩和後も基準時計サンプル不足"
-        },
-        {
-          "race_id": "202604020402",
-          "racecourse": "新潟",
-          "surface": "ダート",
+          "race_id": "202608050105",
+          "racecourse": "京都",
+          "surface": "芝",
           "distance": 1800,
           "race_class": "新馬",
           "age_condition": "2歳",
@@ -372,51 +319,8 @@
       "unknown": true
     },
     {
-      "horse_id": "2024108330",
-      "horse_name": "ダノンアイコニック",
-      "horse_number": "8",
-      "current_time_bias": "",
-      "evaluated_past_race_count": 1,
-      "matching_count": 0,
-      "middle_count": 0,
-      "mismatch_count": 0,
-      "median_current_bias_fit": null,
-      "time_fit_label": "未知数",
-      "evaluated_races": [
-        {
-          "race_id": "202605040806",
-          "date": "2026-10-24",
-          "race_name": "2歳新馬",
-          "racecourse": "東京",
-          "surface": "ダート",
-          "distance": 1400,
-          "race_class": "新馬",
-          "age_condition": "2歳",
-          "track_condition": "",
-          "race_winner_time_seconds": 85.2,
-          "baseline_level": "COURSE_DISTANCE",
-          "baseline_description": "競馬場・芝ダ・距離一致",
-          "baseline_sample_count": 23,
-          "baseline_source_counts": {
-            "history_db": 19,
-            "runner_race_db": 4
-          },
-          "baseline_median_seconds": 84.9,
-          "baseline_mad_seconds": 1.0,
-          "time_delta_seconds": 0.3,
-          "robust_z": 0.202,
-          "historical_time_environment": "標準",
-          "current_time_bias": "",
-          "current_bias_fit": null,
-          "horse_rank": "2"
-        }
-      ],
-      "skipped_races": [],
-      "unknown": true
-    },
-    {
-      "horse_id": "2024100211",
-      "horse_name": "フクノブロッサム",
+      "horse_id": "2024106238",
+      "horse_name": "ガランテリア",
       "horse_number": "9",
       "current_time_bias": "",
       "evaluated_past_race_count": 0,
@@ -428,72 +332,10 @@
       "evaluated_races": [],
       "skipped_races": [
         {
-          "race_id": "202601020305",
-          "racecourse": "札幌",
-          "surface": "ダート",
-          "distance": 1700,
-          "race_class": "新馬",
-          "age_condition": "2歳",
-          "reason": "段階緩和後も基準時計サンプル不足"
-        }
-      ],
-      "unknown": true
-    },
-    {
-      "horse_id": "2024106350",
-      "horse_name": "ディーヴァレギオン",
-      "horse_number": "10",
-      "current_time_bias": "",
-      "evaluated_past_race_count": 1,
-      "matching_count": 0,
-      "middle_count": 0,
-      "mismatch_count": 0,
-      "median_current_bias_fit": null,
-      "time_fit_label": "未知数",
-      "evaluated_races": [
-        {
-          "race_id": "202605050401",
-          "date": "2026-11-15",
-          "race_name": "2歳未勝利",
-          "racecourse": "東京",
-          "surface": "ダート",
-          "distance": 1400,
-          "race_class": "未勝利",
-          "age_condition": "2歳",
-          "track_condition": "良",
-          "race_winner_time_seconds": 86.3,
-          "baseline_level": "COURSE_DISTANCE",
-          "baseline_description": "競馬場・芝ダ・距離一致",
-          "baseline_sample_count": 23,
-          "baseline_source_counts": {
-            "history_db": 19,
-            "runner_race_db": 4
-          },
-          "baseline_median_seconds": 84.9,
-          "baseline_mad_seconds": 0.8,
-          "time_delta_seconds": 1.4,
-          "robust_z": 1.18,
-          "historical_time_environment": "やや低速",
-          "current_time_bias": "",
-          "current_bias_fit": null,
-          "horse_rank": "8"
-        }
-      ],
-      "skipped_races": [
-        {
-          "race_id": "202607020301",
-          "racecourse": "中京",
+          "race_id": "202608040105",
+          "racecourse": "京都",
           "surface": "芝",
-          "distance": 2000,
-          "race_class": "未勝利",
-          "age_condition": "2歳",
-          "reason": "段階緩和後も基準時計サンプル不足"
-        },
-        {
-          "race_id": "202609030306",
-          "racecourse": "阪神",
-          "surface": "ダート",
-          "distance": 1400,
+          "distance": 1600,
           "race_class": "新馬",
           "age_condition": "2歳",
           "reason": "段階緩和後も基準時計サンプル不足"
@@ -502,9 +344,9 @@
       "unknown": true
     },
     {
-      "horse_id": "2024105699",
-      "horse_name": "ゴーストミステリー",
-      "horse_number": "11",
+      "horse_id": "2024105657",
+      "horse_name": "オミゴト",
+      "horse_number": "10",
       "current_time_bias": "",
       "evaluated_past_race_count": 0,
       "matching_count": 0,
@@ -515,385 +357,10 @@
       "evaluated_races": [],
       "skipped_races": [
         {
-          "race_id": "202601020305",
-          "racecourse": "札幌",
-          "surface": "ダート",
-          "distance": 1700,
-          "race_class": "新馬",
-          "age_condition": "2歳",
-          "reason": "段階緩和後も基準時計サンプル不足"
-        }
-      ],
-      "unknown": true
-    },
-    {
-      "horse_id": "2024102104",
-      "horse_name": "セイウンウェルス",
-      "horse_number": "12",
-      "current_time_bias": "",
-      "evaluated_past_race_count": 1,
-      "matching_count": 0,
-      "middle_count": 0,
-      "mismatch_count": 0,
-      "median_current_bias_fit": null,
-      "time_fit_label": "未知数",
-      "evaluated_races": [
-        {
-          "race_id": "202605040402",
-          "date": "2026-10-11",
-          "race_name": "2歳未勝利",
-          "racecourse": "東京",
+          "race_id": "202608040205",
+          "racecourse": "京都",
           "surface": "芝",
-          "distance": 1600,
-          "race_class": "未勝利",
-          "age_condition": "2歳",
-          "track_condition": "良",
-          "race_winner_time_seconds": 94.3,
-          "baseline_level": "EXACT",
-          "baseline_description": "競馬場・芝ダ・距離・クラス・年齢一致",
-          "baseline_sample_count": 4,
-          "baseline_source_counts": {
-            "history_db": 3,
-            "runner_race_db": 1
-          },
-          "baseline_median_seconds": 93.55,
-          "baseline_mad_seconds": 1.05,
-          "time_delta_seconds": 0.75,
-          "robust_z": 0.482,
-          "historical_time_environment": "標準",
-          "current_time_bias": "",
-          "current_bias_fit": null,
-          "horse_rank": "7"
-        }
-      ],
-      "skipped_races": [
-        {
-          "race_id": "202605040105",
-          "racecourse": "東京",
-          "surface": "芝",
-          "distance": 1800,
-          "race_class": "新馬",
-          "age_condition": "2歳",
-          "reason": "段階緩和後も基準時計サンプル不足"
-        }
-      ],
-      "unknown": true
-    },
-    {
-      "horse_id": "2024102830",
-      "horse_name": "アイデアルカット",
-      "horse_number": "13",
-      "current_time_bias": "",
-      "evaluated_past_race_count": 1,
-      "matching_count": 0,
-      "middle_count": 0,
-      "mismatch_count": 0,
-      "median_current_bias_fit": null,
-      "time_fit_label": "未知数",
-      "evaluated_races": [
-        {
-          "race_id": "202605041102",
-          "date": "2026-11-01",
-          "race_name": "2歳未勝利",
-          "racecourse": "東京",
-          "surface": "ダート",
-          "distance": 1400,
-          "race_class": "未勝利",
-          "age_condition": "2歳",
-          "track_condition": "良",
-          "race_winner_time_seconds": 85.9,
-          "baseline_level": "COURSE_DISTANCE",
-          "baseline_description": "競馬場・芝ダ・距離一致",
-          "baseline_sample_count": 23,
-          "baseline_source_counts": {
-            "history_db": 19,
-            "runner_race_db": 4
-          },
-          "baseline_median_seconds": 84.9,
-          "baseline_mad_seconds": 0.8,
-          "time_delta_seconds": 1.0,
-          "robust_z": 0.843,
-          "historical_time_environment": "やや低速",
-          "current_time_bias": "",
-          "current_bias_fit": null,
-          "horse_rank": "6"
-        }
-      ],
-      "skipped_races": [
-        {
-          "race_id": "202604040302",
-          "racecourse": "新潟",
-          "surface": "芝",
-          "distance": 1400,
-          "race_class": "未勝利",
-          "age_condition": "2歳",
-          "reason": "段階緩和後も基準時計サンプル不足"
-        },
-        {
-          "race_id": "202604030207",
-          "racecourse": "新潟",
-          "surface": "芝",
-          "distance": 1600,
-          "race_class": "G3",
-          "age_condition": "2歳",
-          "reason": "段階緩和後も基準時計サンプル不足"
-        },
-        {
-          "race_id": "202603020701",
-          "racecourse": "福島",
-          "surface": "芝",
-          "distance": 1200,
-          "race_class": "未勝利",
-          "age_condition": "2歳",
-          "reason": "段階緩和後も基準時計サンプル不足"
-        },
-        {
-          "race_id": "202603020105",
-          "racecourse": "福島",
-          "surface": "芝",
-          "distance": 1200,
-          "race_class": "新馬",
-          "age_condition": "2歳",
-          "reason": "段階緩和後も基準時計サンプル不足"
-        }
-      ],
-      "unknown": true
-    },
-    {
-      "horse_id": "2024104142",
-      "horse_name": "デスタンドレ",
-      "horse_number": "14",
-      "current_time_bias": "",
-      "evaluated_past_race_count": 2,
-      "matching_count": 0,
-      "middle_count": 0,
-      "mismatch_count": 0,
-      "median_current_bias_fit": null,
-      "time_fit_label": "未知数",
-      "evaluated_races": [
-        {
-          "race_id": "202605050302",
-          "date": "2026-11-14",
-          "race_name": "2歳未勝利",
-          "racecourse": "東京",
-          "surface": "芝",
-          "distance": 1600,
-          "race_class": "未勝利",
-          "age_condition": "2歳",
-          "track_condition": "良",
-          "race_winner_time_seconds": 95.1,
-          "baseline_level": "EXACT",
-          "baseline_description": "競馬場・芝ダ・距離・クラス・年齢一致",
-          "baseline_sample_count": 4,
-          "baseline_source_counts": {
-            "history_db": 3,
-            "runner_race_db": 1
-          },
-          "baseline_median_seconds": 93.55,
-          "baseline_mad_seconds": 0.7,
-          "time_delta_seconds": 1.55,
-          "robust_z": 1.494,
-          "historical_time_environment": "やや低速",
-          "current_time_bias": "",
-          "current_bias_fit": null,
-          "horse_rank": "15"
-        },
-        {
-          "race_id": "202605040805",
-          "date": "2026-10-24",
-          "race_name": "2歳新馬",
-          "racecourse": "東京",
-          "surface": "芝",
-          "distance": 1600,
-          "race_class": "新馬",
-          "age_condition": "2歳",
-          "track_condition": "良",
-          "race_winner_time_seconds": 96.8,
-          "baseline_level": "EXACT",
-          "baseline_description": "競馬場・芝ダ・距離・クラス・年齢一致",
-          "baseline_sample_count": 6,
-          "baseline_source_counts": {
-            "history_db": 6
-          },
-          "baseline_median_seconds": 94.95,
-          "baseline_mad_seconds": 1.15,
-          "time_delta_seconds": 1.85,
-          "robust_z": 1.085,
-          "historical_time_environment": "やや低速",
-          "current_time_bias": "",
-          "current_bias_fit": null,
-          "horse_rank": "13"
-        }
-      ],
-      "skipped_races": [],
-      "unknown": true
-    },
-    {
-      "horse_id": "2024107382",
-      "horse_name": "コペルニクス",
-      "horse_number": "15",
-      "current_time_bias": "",
-      "evaluated_past_race_count": 3,
-      "matching_count": 0,
-      "middle_count": 0,
-      "mismatch_count": 0,
-      "median_current_bias_fit": null,
-      "time_fit_label": "未知数",
-      "evaluated_races": [
-        {
-          "race_id": "202605050303",
-          "date": "2026-11-14",
-          "race_name": "2歳未勝利",
-          "racecourse": "東京",
-          "surface": "ダート",
-          "distance": 1600,
-          "race_class": "未勝利",
-          "age_condition": "2歳",
-          "track_condition": "良",
-          "race_winner_time_seconds": 98.4,
-          "baseline_level": "EXACT",
-          "baseline_description": "競馬場・芝ダ・距離・クラス・年齢一致",
-          "baseline_sample_count": 4,
-          "baseline_source_counts": {
-            "runner_race_db": 4
-          },
-          "baseline_median_seconds": 99.1,
-          "baseline_mad_seconds": 0.5,
-          "time_delta_seconds": -0.7,
-          "robust_z": -0.944,
-          "historical_time_environment": "やや高速",
-          "current_time_bias": "",
-          "current_bias_fit": null,
-          "horse_rank": "4"
-        },
-        {
-          "race_id": "202605040901",
-          "date": "2026-10-25",
-          "race_name": "2歳未勝利",
-          "racecourse": "東京",
-          "surface": "ダート",
-          "distance": 1600,
-          "race_class": "未勝利",
-          "age_condition": "2歳",
-          "track_condition": "",
-          "race_winner_time_seconds": 99.2,
-          "baseline_level": "EXACT",
-          "baseline_description": "競馬場・芝ダ・距離・クラス・年齢一致",
-          "baseline_sample_count": 4,
-          "baseline_source_counts": {
-            "runner_race_db": 4
-          },
-          "baseline_median_seconds": 98.7,
-          "baseline_mad_seconds": 0.8,
-          "time_delta_seconds": 0.5,
-          "robust_z": 0.422,
-          "historical_time_environment": "標準",
-          "current_time_bias": "",
-          "current_bias_fit": null,
-          "horse_rank": "4"
-        },
-        {
-          "race_id": "202605040304",
-          "date": "2026-10-10",
-          "race_name": "2歳新馬",
-          "racecourse": "東京",
-          "surface": "ダート",
-          "distance": 1400,
-          "race_class": "新馬",
-          "age_condition": "2歳",
-          "track_condition": "良",
-          "race_winner_time_seconds": 86.5,
-          "baseline_level": "COURSE_DISTANCE",
-          "baseline_description": "競馬場・芝ダ・距離一致",
-          "baseline_sample_count": 23,
-          "baseline_source_counts": {
-            "history_db": 19,
-            "runner_race_db": 4
-          },
-          "baseline_median_seconds": 84.9,
-          "baseline_mad_seconds": 0.8,
-          "time_delta_seconds": 1.6,
-          "robust_z": 1.349,
-          "historical_time_environment": "やや低速",
-          "current_time_bias": "",
-          "current_bias_fit": null,
-          "horse_rank": "9"
-        }
-      ],
-      "skipped_races": [],
-      "unknown": true
-    },
-    {
-      "horse_id": "2024108140",
-      "horse_name": "アイファーエリース",
-      "horse_number": "16",
-      "current_time_bias": "",
-      "evaluated_past_race_count": 2,
-      "matching_count": 0,
-      "middle_count": 0,
-      "mismatch_count": 0,
-      "median_current_bias_fit": null,
-      "time_fit_label": "未知数",
-      "evaluated_races": [
-        {
-          "race_id": "202605050101",
-          "date": "2026-11-07",
-          "race_name": "2歳未勝利",
-          "racecourse": "東京",
-          "surface": "ダート",
-          "distance": 1600,
-          "race_class": "未勝利",
-          "age_condition": "2歳",
-          "track_condition": "",
-          "race_winner_time_seconds": 97.2,
-          "baseline_level": "EXACT",
-          "baseline_description": "競馬場・芝ダ・距離・クラス・年齢一致",
-          "baseline_sample_count": 4,
-          "baseline_source_counts": {
-            "runner_race_db": 4
-          },
-          "baseline_median_seconds": 99.1,
-          "baseline_mad_seconds": 0.4,
-          "time_delta_seconds": -1.9,
-          "robust_z": -3.204,
-          "historical_time_environment": "高速",
-          "current_time_bias": "",
-          "current_bias_fit": null,
-          "horse_rank": "5"
-        },
-        {
-          "race_id": "202605040401",
-          "date": "2026-10-11",
-          "race_name": "2歳未勝利",
-          "racecourse": "東京",
-          "surface": "ダート",
-          "distance": 1600,
-          "race_class": "未勝利",
-          "age_condition": "2歳",
-          "track_condition": "良",
-          "race_winner_time_seconds": 100.0,
-          "baseline_level": "EXACT",
-          "baseline_description": "競馬場・芝ダ・距離・クラス・年齢一致",
-          "baseline_sample_count": 4,
-          "baseline_source_counts": {
-            "runner_race_db": 4
-          },
-          "baseline_median_seconds": 98.7,
-          "baseline_mad_seconds": 0.4,
-          "time_delta_seconds": 1.3,
-          "robust_z": 2.192,
-          "historical_time_environment": "低速",
-          "current_time_bias": "",
-          "current_bias_fit": null,
-          "horse_rank": "4"
-        }
-      ],
-      "skipped_races": [
-        {
-          "race_id": "202606040705",
-          "racecourse": "中山",
-          "surface": "芝",
-          "distance": 1600,
+          "distance": 2000,
           "race_class": "新馬",
           "age_condition": "2歳",
           "reason": "段階緩和後も基準時計サンプル不足"
