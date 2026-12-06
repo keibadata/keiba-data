@@ -238,7 +238,8 @@ def classify_running_style(
 
 def calculate_time_bias(
     day_time_history,
-    target_race_id
+    target_race_id,
+    reference_race_ids,
 ):
     result = {
         "connected": False,
@@ -306,6 +307,8 @@ def calculate_time_bias(
         race_id = clean_text(
             ref.get("race_id")
         )
+        if race_id not in reference_race_ids:
+            continue
 
         race_number = safe_int(
             ref.get("race_number")
@@ -478,6 +481,11 @@ distance = safe_int(
     race.get("distance")
 )
 
+known_track_conditions = {"良", "稍重", "重", "不良"}
+target_track_condition = clean_text(race.get("track_condition"))
+if target_track_condition not in known_track_conditions:
+    target_track_condition = ""
+
 race_no = get_race_number(
     race_id
 )
@@ -560,6 +568,7 @@ confidence = 0.0
 reason = ""
 
 reference_races = []
+last_different_track_condition_race_number = None
 
 style_counts = {
     "逃げ": 0,
@@ -671,51 +680,44 @@ else:
             "対象レース以降のデータが混入しています"
         )
 
-    # --------------------------------------------------------
-    # 同一馬場だけ
-    # --------------------------------------------------------
-
+    # 同じ芝・ダートで、対象と異なる馬場状態が最後に確認されたRより後を使う。
+    same_surface_races = []
     for item in collected_races:
-        item_race_no = safe_int(
-            item.get("race_number")
+        item_race_no = safe_int(item.get("race_number"))
+        if item_race_no is None or item_race_no < 1:
+            continue
+        if normalize_surface(item.get("surface")) != surface:
+            continue
+
+        item_race_id = clean_text(item.get("race_id"))
+        if item_race_id and item_race_id != f"{race_id[:-2]}{item_race_no:02d}":
+            continue
+
+        valid_result = (
+            item.get("status") in ("ok", "condition_parse_incomplete")
+            and bool(item.get("results"))
         )
-
-        if item_race_no is None:
+        if item.get("finished") is False or not (item.get("finished") or valid_result):
             continue
 
-        if item_race_no >= race_no:
-            continue
+        prior_condition = clean_text(item.get("track_condition"))
+        same_surface_races.append((item_race_no, prior_condition, valid_result, item))
 
-        item_surface = normalize_surface(
-            item.get("surface")
+    if target_track_condition:
+        last_different_track_condition_race_number = max(
+            (
+                number
+                for number, condition, _, _ in same_surface_races
+                if condition in known_track_conditions and condition != target_track_condition
+            ),
+            default=None,
         )
-
-        if item_surface != surface:
-            continue
-
-        if (
-            item.get("status")
-            not in [
-                "ok",
-                "condition_parse_incomplete",
-            ]
-        ):
-            continue
-
-        results = (
-            item.get(
-                "results",
-                []
-            )
-            or []
-        )
-
-        if not results:
-            continue
-
-        reference_races.append(
+        start_after = last_different_track_condition_race_number or 0
+        reference_races = [
             item
-        )
+            for number, condition, valid_result, item in same_surface_races
+            if number > start_after and condition == target_track_condition and valid_result
+        ]
 
     reference_race_count = len(
         reference_races
@@ -956,9 +958,15 @@ else:
     # 時計バイアス
     # --------------------------------------------------------
 
+    reference_race_ids = {
+        clean_text(item.get("race_id"))
+        for item in reference_races
+        if clean_text(item.get("race_id"))
+    }
     time_analysis = calculate_time_bias(
         day_time_history,
-        race_id
+        race_id,
+        reference_race_ids,
     )
 
     time_bias = time_analysis[
@@ -994,17 +1002,21 @@ else:
     # status
     # --------------------------------------------------------
 
-    if reference_race_count == 0:
-        status = (
-            "no_same_surface_reference"
-        )
+    if not target_track_condition:
+        status = "target_track_condition_unknown"
+        reason = "対象レースの馬場状態が不明のため、当日バイアス判定を保留する。"
 
-        reason = (
-            "対象レース以前の同日レースは"
-            "収集済みだが、対象と同じ馬場の"
-            "有効な参考レースが存在しない。"
-            "推測によるバイアス判定は行わない。"
-        )
+    elif not reference_races:
+        if same_surface_races:
+            status = "no_same_track_condition_reference"
+            reason = (
+                f"現在の馬場状態（{target_track_condition}）で"
+                "使える参考レースがなく、当日バイアス判定を保留する。"
+            )
+        else:
+            status = "no_same_surface_reference"
+            reason = "対象レースより前に、同じ芝・ダートの参考レースが存在しない。"
+
 
     else:
         status = "analyzed"
@@ -1027,7 +1039,7 @@ else:
 
         reason = (
             f"対象レース以前の同日・同競馬場・"
-            f"同馬場の実レース"
+            f"同じ芝・ダート・馬場状態（{target_track_condition}）の実レース"
             f"{reference_race_count}件を使用。"
             f"対象レース以降のデータは使用していない。"
             f"通過順位接続"
@@ -1074,6 +1086,9 @@ output = {
     "surface": surface,
     "distance": distance,
     "race_number": race_no,
+    "target_track_condition": target_track_condition,
+    "last_different_track_condition_race_number":
+        last_different_track_condition_race_number,
 
     "eligible_previous_race_numbers":
         previous_race_numbers,
