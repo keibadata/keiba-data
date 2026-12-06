@@ -936,6 +936,10 @@ def build_snapshot(
             )
         ),
 
+        "track_condition_fetched_at": normalize_text(
+            race.get("track_condition_fetched_at")
+        ),
+
         "horse_count": int(
             race.get(
                 "horse_count",
