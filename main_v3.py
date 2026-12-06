@@ -204,7 +204,7 @@ def extract_track_condition(soup_obj, surface, distance):
     headers = [
         normalize_text(clean_text(element))
         for element in soup_obj.select(
-            ".RaceData01, .RaceData02, .RaceData"
+            ".RaceData01, .RaceData02, .RaceData, .Race_Data"
         )
     ]
     condition = r"(良|稍重|稍|重|不良|不)(?=$|[\s/|(),、])"
