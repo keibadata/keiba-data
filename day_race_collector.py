@@ -428,6 +428,7 @@ def extract_race_name(soup):
 def extract_race_data_text(soup):
     selectors = [
         ".Race_Data",
+        ".RaceData01",
         ".RaceData",
         ".RaceList_Item02",
         ".RaceList_NameBox_inner",
@@ -485,70 +486,49 @@ def extract_surface_and_distance(text):
     return "", None
 
 
-def extract_track_condition(
-    race_data_text,
-    surface,
-):
-    text = clean_text(
-        race_data_text
-    )
+TRACK_CONDITION_NAMES = {
+    "良": "良",
+    "稍": "稍重",
+    "稍重": "稍重",
+    "重": "重",
+    "不": "不良",
+    "不良": "不良",
+}
 
-    # スマホ版例:
-    # 16:30 ダ 1400m (右) 12頭 曇 重
-    match = re.search(
-        r"(?:芝|ダ(?:ート)?)"
-        r"\s*"
-        r"\d{3,4}"
-        r"\s*m"
-        r".*?"
-        r"(良|稍重|重|不良)"
-        r"(?:\s|$)",
-        text,
-    )
 
-    if match:
-        return match.group(1)
+def extract_track_condition(soup, race_data_text, surface):
+    # 出馬表と同様、結果ヘッダーの専用欄を優先する。
+    markers = soup.select(".Race_Data .Item04, .RaceData01 .Item04, .RaceData .Item04")
+    if markers:
+        known = {
+            TRACK_CONDITION_NAMES.get(clean_text(element.get_text(" ", strip=True)), "")
+            for element in markers
+        } - {""}
+        return next(iter(known)) if len(known) == 1 else ""
 
-    if surface == "芝":
-        patterns = [
-            r"芝\s*[:：]?\s*"
-            r"(良|稍重|重|不良)",
-        ]
+    text = clean_text(race_data_text)
+    surface_label = {"芝": "芝", "ダート": r"ダ(?:ート)?"}.get(surface)
+    if not surface_label:
+        return ""
 
-    elif surface == "ダート":
-        patterns = [
-            r"ダ(?:ート)?\s*[:：]?\s*"
-            r"(良|稍重|重|不良)",
-        ]
+    condition = r"(良|稍重|稍|重|不良|不)(?=$|[\s/|(),、])"
+    for label in (surface_label, r"馬場(?:状態)?"):
+        values = {
+            TRACK_CONDITION_NAMES[match.group(1)]
+            for match in re.finditer(rf"(?:^|[\s/|]){label}\s*:?\s*{condition}", text)
+        }
+        if values:
+            return next(iter(values)) if len(values) == 1 else ""
 
-    else:
-        patterns = []
-
-    patterns.append(
-        r"馬場\s*[:：]?\s*"
-        r"(良|稍重|重|不良)"
-    )
-
-    for pattern in patterns:
-        match = re.search(
-            pattern,
-            text,
+    course = re.search(rf"{surface_label}\s*\d{{3,4}}\s*m", text, re.IGNORECASE)
+    if course:
+        layout = r"(?:左|右|直線|直|内|外|[A-D]|\d{1,2}頭|晴|曇|雨|小雨|雪|小雪)"
+        standalone = re.match(
+            rf"^[\s/|()]*(?:{layout}[\s/|()]+)*{condition}",
+            text[course.end():],
         )
-
-        if match:
-            return match.group(1)
-
-    # Race_Dataの末尾付近
-    tokens = text.split()
-
-    for token in reversed(tokens):
-        if token in [
-            "良",
-            "稍重",
-            "重",
-            "不良",
-        ]:
-            return token
+        if standalone:
+            return TRACK_CONDITION_NAMES[standalone.group(1)]
 
     return ""
 
@@ -1274,6 +1254,7 @@ def extract_race_info(
 
     track_condition = (
         extract_track_condition(
+            soup,
             race_data_text,
             surface,
         )
