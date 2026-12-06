@@ -87,6 +87,7 @@ response = requests.get(
 )
 
 response.raise_for_status()
+race_page_fetched_at = datetime.now(timezone(timedelta(hours=9))).isoformat()
 response.encoding = response.apparent_encoding
 
 soup = BeautifulSoup(
@@ -174,6 +175,78 @@ def meta_content(
             ""
         )
     )
+
+
+# =========================================================
+# 馬場状態
+# =========================================================
+
+TRACK_CONDITION_NAMES = {
+    "良": "良",
+    "稍": "稍重",
+    "稍重": "稍重",
+    "重": "重",
+    "不": "不良",
+    "不良": "不良",
+}
+
+
+def extract_track_condition(soup_obj, surface, distance):
+    surface_labels = {
+        "芝": "芝",
+        "ダート": r"ダ(?:ート)?",
+        "障害": r"障(?:害)?",
+    }
+    surface_label = surface_labels.get(surface)
+    if not surface_label:
+        return ""
+
+    headers = [
+        normalize_text(clean_text(element))
+        for element in soup_obj.select(
+            ".RaceData01, .RaceData02, .RaceData"
+        )
+    ]
+    condition = r"(良|稍重|稍|重|不良|不)(?=$|[\s/|(),、])"
+    named_field = re.compile(
+        rf"(?:^|[\s/|]){surface_label}\s*:?\s*{condition}"
+    )
+    current_course = re.compile(
+        rf"{surface_label}\s*{distance}(?:\s*m)?(?!\d)", re.IGNORECASE
+    )
+    any_course = re.compile(r"(?:芝|ダ(?:ート)?|障(?:害)?)\s*\d{3,4}")
+    generic_field = re.compile(rf"馬場(?:状態)?\s*:\s*{condition}")
+    layout = r"(?:左|右|直線|直|内|外|[A-D]|\d{1,2}頭)"
+    standalone_field = re.compile(
+        rf"^[\s/|()]*(?:{layout}[\s/|()]+)*{condition}"
+    )
+
+    # 馬場種別が明記された値を、汎用の馬場状態より優先する。
+    named_conditions = {
+        TRACK_CONDITION_NAMES[match.group(1)]
+        for header in headers
+        for match in named_field.finditer(header)
+    }
+    if named_conditions:
+        return next(iter(named_conditions)) if len(named_conditions) == 1 else ""
+
+    conditions = set()
+    for header in headers:
+        course = current_course.search(header) if distance else None
+        if not course and any_course.search(header):
+            continue
+        labeled_conditions = {
+            TRACK_CONDITION_NAMES[match.group(1)]
+            for match in generic_field.finditer(header)
+        }
+        if labeled_conditions:
+            conditions.update(labeled_conditions)
+        elif course:
+            match = standalone_field.match(header[course.end():])
+            if match:
+                conditions.add(TRACK_CONDITION_NAMES[match.group(1)])
+
+    return next(iter(conditions)) if len(conditions) == 1 else ""
 
 
 # =========================================================
@@ -630,35 +703,7 @@ def extract_race_condition(
     # 馬場状態
     # -----------------------------------------------------
 
-    track_condition = ""
-
-    condition_patterns = [
-        (
-            r"馬場\s*[:：]\s*"
-            r"(良|稍重|重|不良)"
-        ),
-        (
-            r"芝\s*[:：]\s*"
-            r"(良|稍重|重|不良)"
-        ),
-        (
-            r"ダート?\s*[:：]\s*"
-            r"(良|稍重|重|不良)"
-        ),
-    ]
-
-    for pattern in condition_patterns:
-        match = re.search(
-            pattern,
-            page_text
-        )
-
-        if match:
-            track_condition = (
-                match.group(1)
-            )
-
-            break
+    track_condition = extract_track_condition(soup_obj, surface, distance)
 
     return {
         "race_date":
@@ -1517,6 +1562,10 @@ output = {
             "track_condition",
             ""
         ),
+
+    "track_condition_fetched_at": (
+        race_page_fetched_at if race_condition["track_condition"] else ""
+    ),
 
     "horse_count":
         len(
