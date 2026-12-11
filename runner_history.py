@@ -3,6 +3,7 @@ import os
 import re
 import time
 from datetime import datetime, timezone, timedelta
+from urllib.parse import parse_qs, urlsplit
 
 import requests
 from bs4 import BeautifulSoup
@@ -12,6 +13,15 @@ RACE_FILE = "race.json"
 OUTPUT_FILE = "runner_history.json"
 
 BASE_URL = "https://db.netkeiba.com/horse/result/{horse_id}/"
+CARD_FORM_URL = "https://race.netkeiba.com/race/shutuba_past.html"
+JRA_TRACKS = {
+    "01": "札幌", "02": "函館", "03": "福島", "04": "新潟", "05": "東京",
+    "06": "中山", "07": "中京", "08": "京都", "09": "阪神", "10": "小倉",
+}
+
+
+class RunnerHistoryForbidden(RuntimeError):
+    pass
 
 REQUEST_INTERVAL = 1.5
 TIMEOUT = 25
@@ -154,10 +164,14 @@ def get_html(url):
 
                 return response.text
 
+            if response.status_code == 403:
+                raise RunnerHistoryForbidden("HTTP 403")
             last_error = (
                 f"HTTP {response.status_code}"
             )
 
+        except RunnerHistoryForbidden:
+            raise
         except Exception as e:
             last_error = str(e)
 
@@ -811,6 +825,118 @@ def filter_past_races(
     }
 
 
+def node_text(node, selector):
+    found = node.select_one(selector)
+    return clean_text(found.get_text(" ", strip=True)) if found else ""
+
+
+def parse_card_form_cell(cell):
+    date_line = node_text(cell, ".Data01 > span:first-child")
+    date_match = re.match(r"^(\d{4}\.\d{1,2}\.\d{1,2})\s+(.+)$", date_line)
+    link = cell.select_one(".Data02 a[href]")
+    race_id_match = re.fullmatch(
+        r"/race/(\d{12})/?", urlsplit(link["href"]).path if link else ""
+    )
+    rank = node_text(cell, ".Data01 .Num")
+    if not date_match or parse_date(date_match[1]) is None or not race_id_match or not rank:
+        raise ValueError("5走馬柱の過去走を日付・レースID・着順で照合できません。")
+
+    detail = node_text(cell, ".Data05")
+    distance_match = re.match(r"((?:芝|ダ|障)\d{3,4})(?:\([^)]*\))?(?:\s|$)", detail)
+    distance_raw = distance_match[1] if distance_match else ""
+    surface, distance = parse_distance_surface(distance_raw)
+    condition = node_text(cell, ".Data05 strong")
+    rider_line = node_text(cell, ".Data03")
+    rider = re.fullmatch(r"\d+頭\s+\d+番\s+(?:(\d+)人\s+)?(.+?)\s+(\d+(?:\.\d+)?)", rider_line)
+    form = node_text(cell, ".Data06")
+    corners = re.match(r"(\d+(?:-\d+)*)(?=\s*\()", form)
+    last3f = re.search(r"\((\d{2}\.\d)\)", form)
+    horse_weight = re.search(r"(\d{3}\([+-]?\d+\))$", form)
+    clock = re.search(r"(?<!\d)(\d+:\d{2}\.\d)(?!\d)", detail)
+    margin = re.search(r"\((-?\d+(?:\.\d+)?)\)$", node_text(cell, ".Data07"))
+    return {
+        "race_id": race_id_match[1],
+        "date": parse_date(date_match[1]).isoformat(),
+        "meeting": date_match[2],
+        "race_name": node_text(cell, ".Data02 a"),
+        "rank": rank,
+        "jockey": rider[2] if rider else "",
+        "carried_weight": rider[3] if rider else "",
+        "surface": surface,
+        "distance": distance,
+        "distance_raw": distance_raw,
+        "track_condition": {"稍": "稍重", "不": "不良"}.get(condition, condition),
+        "time": clock[1] if clock else "",
+        "margin": margin[1] if margin else "",
+        "passing": corners[1] if corners else "",
+        "last3f": last3f[1] if last3f else "",
+        "horse_weight": horse_weight[1] if horse_weight else "",
+        "odds": "",
+        "popularity": (rider[1] or "") if rider else "",
+    }
+
+
+def load_card_form(runners, target_date, race_id):
+    if not re.fullmatch(r"\d{12}", race_id) or race_id[4:6] not in JRA_TRACKS:
+        raise ValueError("中央競馬の対象レースIDを確認できません。")
+    url = f"{CARD_FORM_URL}?race_id={race_id}"
+    soup = BeautifulSoup(get_html(url), "html.parser")
+    canonical = soup.select_one('link[rel="canonical"][href]')
+    address = urlsplit(canonical["href"] if canonical else "")
+    title = soup.select_one('meta[property="og:title"]')
+    title_text = title.get("content", "") if title else ""
+    date_label = f"{target_date.year}年{target_date.month}月{target_date.day}日"
+    race_label = f"{JRA_TRACKS[race_id[4:6]]}{int(race_id[-2:])}R"
+    if (
+        (address.scheme, address.netloc, address.path) != ("https", "race.netkeiba.com", "/race/shutuba_past.html")
+        or parse_qs(address.query).get("race_id") != [race_id]
+        or date_label not in title_text
+        or not re.search(rf"(?<!\d){re.escape(race_label)}(?!\w)", title_text)
+    ):
+        raise ValueError("5走馬柱のレースID・開催日・競馬場を照合できません。")
+
+    by_number = {int(h["horse_number"]): h for h in runners}
+    if len(by_number) != len(runners):
+        raise ValueError("出馬表の馬番が重複しています。")
+    histories = {}
+    for row in soup.select("table#sort_table tr.HorseList"):
+        number_text = node_text(row, "td.Waku")
+        if not number_text.isdecimal() or int(number_text) not in by_number:
+            continue
+        horse = by_number[int(number_text)]
+        link = row.select_one(".Horse02 a[href]")
+        horse_path = urlsplit(link["href"]).path if link else ""
+        slots = row.select("td.Past, td.Rest")
+        if (
+            not re.fullmatch(rf"/horse/{re.escape(horse['horse_id'])}/?", horse_path)
+            or horse["horse_id"] in histories
+            or len(slots) != 5
+        ):
+            raise ValueError(f"{horse['horse_name']}: 5走馬柱の馬ID・馬番・欄数を確認できません。")
+        histories[horse["horse_id"]] = [
+            parse_card_form_cell(cell) for cell in slots if "Past" in cell.get("class", [])
+        ]
+    if len(histories) != len(runners):
+        raise ValueError(f"5走馬柱と出馬表の照合が不足: {len(histories)}/{len(runners)}頭")
+    return url, histories
+
+
+def card_form_horse(horse, raw, url, target_date, race_id):
+    filtered = filter_past_races(raw, target_date, race_id)
+    results = filtered.pop("valid")
+    return {
+        **horse,
+        **{f"{key}_count": count for key, count in filtered.items()},
+        "source_url": url,
+        "history_source": "race_card_last_5",
+        "candidate_table_count": 1,
+        "parsed_table_count": 1,
+        "raw_race_count": len(raw),
+        "past_race_count": len(results),
+        "past_races": results,
+    }
+
+
 def collect_horse_history(
     horse,
     target_date,
@@ -952,7 +1078,7 @@ def build_same_day_cache(
         if not isinstance(
             horse,
             dict
-        ):
+        ) or horse.get("history_source") == "race_card_last_5":
             continue
 
         horse_id = clean_text(
@@ -1317,6 +1443,8 @@ def main():
 
     print("")
 
+    card_form = None
+    card_form_error = None
     for index, horse in enumerate(
         runners,
         start=1
@@ -1357,15 +1485,24 @@ def main():
                 )
 
             else:
-                data = (
-                    collect_horse_history(
-                        horse,
-                        target_date,
-                        target_race_id
-                    )
-                )
-
-                fetched = True
+                if card_form is None and card_form_error is None:
+                    try:
+                        data = collect_horse_history(horse, target_date, target_race_id)
+                        fetched = True
+                    except RunnerHistoryForbidden:
+                        try:
+                            card_form = load_card_form(runners, target_date, target_race_id)
+                        except (ValueError, RuntimeError) as error:
+                            card_form_error = f"個別過去走がHTTP 403。5走馬柱の取得・照合も失敗: {error}"
+                        else:
+                            print("::warning::個別過去走がHTTP 403。出馬表と照合した5走馬柱を使用します。")
+                            output["supplemental_history_source"] = "race_card_last_5"
+                            output["history_source_note"] = "取得できなかった個別過去走は、出馬表の直近最大5走を使用"
+                if card_form_error is not None:
+                    raise RuntimeError(card_form_error)
+                if card_form is not None:
+                    url, histories = card_form
+                    data = card_form_horse(horse, histories[horse_id], url, target_date, target_race_id)
 
                 output[
                     "fetched_horse_count"
