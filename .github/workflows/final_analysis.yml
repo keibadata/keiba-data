@@ -384,13 +384,70 @@ jobs:
         run: python day_bias.py
       - name: Collect pedigree
         if: ${{ steps.daily_check.outputs.skip != 'true' }}
-        run: python pedigree.py
+        run: |
+          started="$(mktemp)"
+          if python pedigree.py; then
+            exit 0
+          fi
+          if [ ! "pedigree.json" -nt "$started" ]; then
+            exit 1
+          fi
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          from newcomer_final_analysis import is_debut_race
+
+          race = json.loads(Path("race.json").read_text(encoding="utf-8"))
+          pedigree = json.loads(Path("pedigree.json").read_text(encoding="utf-8"))
+          errors = pedigree.get("errors", [])
+          if (
+              is_debut_race(race)
+              or not race.get("race_id")
+              or pedigree.get("race_id") != race["race_id"]
+              or not errors
+              or not all("403 Client Error" in error.get("error", "") for error in errors)
+              or pedigree.get("success_count", 0) + len(errors) != len(race["horses"])
+          ):
+              raise SystemExit("血統取得に失敗しました。通常戦のHTTP 403限定の代替処理は適用できません。")
+
+          print("::warning::出走馬の血統取得先がHTTP 403を返したため、通常戦は全頭の血統補正を保留します。")
+          with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as env:
+              print("BLOODLINE_HTTP_403=entries", file=env)
+          PY
       - name: Normalize pedigree
         if: ${{ steps.daily_check.outputs.skip != 'true' }}
         run: python normalize_pedigree.py
       - name: Collect history pedigree
-        if: ${{ steps.daily_check.outputs.skip != 'true' }}
-        run: python history_pedigree.py
+        if: ${{ steps.daily_check.outputs.skip != 'true' && env.BLOODLINE_HTTP_403 == '' }}
+        run: |
+          started="$(mktemp)"
+          if python history_pedigree.py; then
+            exit 0
+          fi
+          if [ ! "history_pedigree.json" -nt "$started" ]; then
+            exit 1
+          fi
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          from newcomer_final_analysis import is_debut_race
+
+          race = json.loads(Path("race.json").read_text(encoding="utf-8"))
+          pedigree = json.loads(Path("history_pedigree.json").read_text(encoding="utf-8"))
+          errors = pedigree.get("latest_update", {}).get("errors", [])
+          if is_debut_race(race) or not errors or not all(
+              "403 Client Error" in error.get("error", "") for error in errors
+          ):
+              raise SystemExit("履歴血統の取得に失敗しました。通常戦のHTTP 403限定の代替処理は適用できません。")
+
+          print("::warning::履歴血統の取得先がHTTP 403を返したため、通常戦は全頭の血統補正を保留します。")
+          with open(os.environ["GITHUB_ENV"], "a", encoding="utf-8") as env:
+              print("BLOODLINE_HTTP_403=history", file=env)
+          PY
       - name: Collect runner history
         if: ${{ steps.daily_check.outputs.skip != 'true' }}
         run: python runner_history.py
@@ -431,17 +488,92 @@ jobs:
         if: ${{ steps.daily_check.outputs.skip != 'true' }}
         run: python runner_performance_evidence.py
       - name: Build bloodline statistics
-        if: ${{ steps.daily_check.outputs.skip != 'true' }}
+        if: ${{ steps.daily_check.outputs.skip != 'true' && env.BLOODLINE_HTTP_403 == '' }}
         run: python bloodline_stats.py
       - name: Score race bloodlines
         if: ${{ steps.daily_check.outputs.skip != 'true' }}
-        run: python race_bloodline_score.py
+        run: |
+          if [ -z "$BLOODLINE_HTTP_403" ]; then
+            python race_bloodline_score.py
+            exit
+          fi
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+
+          from bloodline_stats import save_normal_neutral
+          from newcomer_final_analysis import is_debut_race
+          from race_bloodline_score import extract_runners
+
+          race = json.loads(Path("race.json").read_text(encoding="utf-8"))
+          origin = os.environ["BLOODLINE_HTTP_403"]
+          if is_debut_race(race) or origin not in {"entries", "history"}:
+              raise SystemExit("通常戦の血統保留条件を確認できません。")
+          runners = extract_runners(race)
+          if not runners or len(runners) != len(race["horses"]):
+              raise SystemExit("出走馬を全頭照合できません。")
+
+          reason = "血統取得先がHTTP 403を返したため、全頭の血統補正は不明・適用なし"
+          condition = {key: race[key] for key in ("track", "surface", "distance")}
+          save_normal_neutral(
+              target_condition=condition,
+              is_debut=False,
+              selection_mode="http_403_unavailable",
+              selection_rule={},
+              pedigree_map={},
+              race_count=0,
+              total_starts=0,
+              matched_starts=0,
+              total_wins=0,
+              total_top3=0,
+              unmatched_starts=[],
+              reason=reason,
+          )
+          output = {
+              "race_id": race["race_id"],
+              "condition": condition,
+              "bloodline_available": False,
+              "neutral_reason": reason,
+              "summary": {"runner_count": len(runners), "scored_runner_count": 0},
+              # 全頭の識別情報を渡し、既存の接続検査を維持する。
+              # 血統評価点や血統順位は作らない。
+              "ranking": [{**runner, "bloodline_status": "unknown_http_403"} for runner in runners],
+          }
+          Path("race_bloodline_score.json").write_text(
+              json.dumps(output, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+          )
+          PY
       - name: Run final analysis
         if: ${{ steps.daily_check.outputs.skip != 'true' }}
         run: python final_analysis.py
       - name: Apply newcomer pedigree-only analysis
         if: ${{ steps.daily_check.outputs.skip != 'true' }}
         run: python newcomer_final_analysis.py
+      - name: Record unavailable bloodline data
+        if: ${{ steps.daily_check.outputs.skip != 'true' && env.BLOODLINE_HTTP_403 != '' }}
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          path = Path("final_analysis.json")
+          final = json.loads(path.read_text(encoding="utf-8"))
+          bloodline = json.loads(Path("race_bloodline_score.json").read_text(encoding="utf-8"))
+          if final["race_id"] != bloodline["race_id"]:
+              raise SystemExit("血統と最終解析のレースIDが一致しません。")
+          final["summary"]["bloodline_status"] = "unknown_http_403"
+          for horse in final["ranking"]:
+              if horse["bloodline_adjustment"] != 0 or horse["bloodline_support_applied"]:
+                  raise SystemExit("取得できなかった血統データが採点に使われています。")
+              horse["bloodline_score"] = None
+              horse["bloodline_status"] = "unknown_http_403"
+              horse["reasons"] = [bloodline["neutral_reason"]] + [
+                  reason for reason in horse["reasons"]
+                  if not reason.startswith(("血統", "該当祖先", "条件適性UNKNOWNのため血統"))
+              ]
+          path.write_text(json.dumps(final, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          PY
       - name: Add JRA previous-race interference notes
         if: ${{ steps.daily_check.outputs.skip != 'true' }}
         run: python previous_race_jra_notes.py
