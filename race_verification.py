@@ -1705,6 +1705,9 @@ def build_verification():
                 )
             ),
 
+        "actual_turf_course":
+            normalize_text(target_result.get("turf_course")),
+
         "actual_pace":
             normalize_text(
                 target_result.get(
