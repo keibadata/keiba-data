@@ -11,6 +11,7 @@ from history import detect_race_class
 from netkeiba_track_condition import (
     TRACK_CONDITION_NAMES,
     extract_track_condition_field,
+    extract_turf_course,
 )
 
 
@@ -737,6 +738,9 @@ def extract_race_condition(
 
         "track_condition":
             track_condition,
+
+        "turf_course":
+            extract_turf_course(soup_obj, distance) if surface == "芝" else "",
     }
 
 
@@ -1571,6 +1575,8 @@ output = {
     "track_condition_fetched_at": (
         race_page_fetched_at if race_condition["track_condition"] else ""
     ),
+
+    "turf_course": race_condition["turf_course"],
 
     "horse_count":
         len(
