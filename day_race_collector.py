@@ -10,6 +10,7 @@ from bs4 import BeautifulSoup
 from netkeiba_track_condition import (
     TRACK_CONDITION_NAMES,
     extract_track_condition_field,
+    extract_turf_course,
 )
 
 
@@ -1296,6 +1297,8 @@ def extract_race_info(
         "distance": distance,
         "track_condition":
             track_condition,
+        "turf_course":
+            extract_turf_course(soup, distance) if surface == "芝" else "",
         "finished": finished,
         "finisher_count":
             len(finishers),
