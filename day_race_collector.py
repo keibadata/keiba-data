@@ -7,6 +7,11 @@ from datetime import datetime, timezone, timedelta
 import requests
 from bs4 import BeautifulSoup
 
+from netkeiba_track_condition import (
+    TRACK_CONDITION_NAMES,
+    extract_track_condition_field,
+)
+
 
 # ============================================================
 # 設定
@@ -486,25 +491,10 @@ def extract_surface_and_distance(text):
     return "", None
 
 
-TRACK_CONDITION_NAMES = {
-    "良": "良",
-    "稍": "稍重",
-    "稍重": "稍重",
-    "重": "重",
-    "不": "不良",
-    "不良": "不良",
-}
-
-
 def extract_track_condition(soup, race_data_text, surface):
-    # 出馬表と同様、結果ヘッダーの専用欄を優先する。
-    markers = soup.select(".Race_Data .Item04, .RaceData01 .Item04, .RaceData .Item04")
-    if markers:
-        known = {
-            TRACK_CONDITION_NAMES.get(clean_text(element.get_text(" ", strip=True)), "")
-            for element in markers
-        } - {""}
-        return next(iter(known)) if len(known) == 1 else ""
+    field_condition = extract_track_condition_field(soup)
+    if field_condition is not None:
+        return field_condition
 
     text = clean_text(race_data_text)
     surface_label = {"芝": "芝", "ダート": r"ダ(?:ート)?"}.get(surface)
