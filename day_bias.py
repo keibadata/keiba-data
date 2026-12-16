@@ -2,7 +2,15 @@ import json
 import os
 import re
 import statistics
-from datetime import datetime, timezone, timedelta
+from collections import defaultdict
+from datetime import date, datetime, time, timezone, timedelta
+from pathlib import Path
+from urllib.parse import parse_qs, urlsplit
+
+import requests
+from bs4 import BeautifulSoup
+
+from netkeiba_track_condition import extract_turf_course
 
 
 # ============================================================
@@ -13,6 +21,7 @@ RACE_FILE = "race.json"
 TRACK_FILE = "track_condition.json"
 DAY_RACES_FILE = "day_races.json"
 DAY_TIME_HISTORY_FILE = "day_time_history.json"
+VERIFICATION_FILE = "verification_database.json"
 OUTPUT_FILE = "day_bias.json"
 
 JST = timezone(timedelta(hours=9))
@@ -30,6 +39,12 @@ TIME_MILD_THRESHOLD = 0.75
 # MADが極端に小さい場合の暴走防止。
 # MAD自体は保存値を使うが、標準化時の分母だけ下限を置く。
 MIN_SCALED_DISPERSION_SECONDS = 0.20
+
+TURF_COURSES = {"A", "B", "C", "D"}
+MIN_PREVIOUS_WEEK_RACES = 4
+PREVIOUS_WEEK_WEIGHT = 0.20
+TODAY_RACES_TO_REPLACE_PREVIOUS_WEEK = 3
+MIN_FRONT_SHARE_DIFFERENCE = 0.15
 
 
 # ============================================================
@@ -230,6 +245,205 @@ def classify_running_style(
         return "中団"
 
     return "後方"
+
+
+def archive_timestamp(value):
+    try:
+        parsed = datetime.fromisoformat(clean_text(value).replace("Z", "+00:00"))
+    except ValueError:
+        return None
+    return parsed.astimezone(JST) if parsed.tzinfo is not None else None
+
+
+def previous_week_results(race, race_id, race_day, venue, surface, condition):
+    this_monday = race_day - timedelta(days=race_day.weekday())
+    last_monday = this_monday - timedelta(days=7)
+    collected_at = archive_timestamp(race.get("track_condition_fetched_at"))
+    cutoff = datetime.combine(race_day, time.min, tzinfo=JST)
+    if collected_at is not None and collected_at.date() == race_day:
+        cutoff = collected_at
+
+    verification = load_json(VERIFICATION_FILE)
+    if not isinstance(verification, dict):
+        return []
+    records = verification.get("formal_records", [])
+    if not isinstance(records, list):
+        return []
+    results = {}
+    for row in records:
+        if not isinstance(row, dict):
+            continue
+        previous_id = clean_text(row.get("race_id"))
+        if not re.fullmatch(r"[0-9]{12}", previous_id) or previous_id[:8] != race_id[:8]:
+            continue
+        if (
+            row.get("track") != venue
+            or row.get("surface") != surface
+            or row.get("actual_track_condition") != condition
+        ):
+            continue
+        try:
+            previous_day = date.fromisoformat(clean_text(row.get("race_date")))
+        except ValueError:
+            continue
+        if not last_monday <= previous_day < this_monday:
+            continue
+
+        path = Path(clean_text(row.get("verification_path")))
+        expected_parent = Path("race_verifications", previous_day.isoformat(), previous_id)
+        if path.parent != expected_parent or not path.name.startswith(f"verification_{previous_id}_"):
+            continue
+        result = load_json(path)
+        if not isinstance(result, dict):
+            continue
+        archived_at = archive_timestamp(result.get("created_at"))
+        if (
+            result.get("race_id") != previous_id
+            or result.get("race_date") != previous_day.isoformat()
+            or result.get("track") != venue
+            or result.get("surface") != surface
+            or result.get("actual_track_condition") != condition
+            or result.get("aggregate_eligible") is not True
+            or archived_at is None
+            or archived_at.date() < previous_day
+            or archived_at >= cutoff
+        ):
+            continue
+        saved = results.get(previous_id)
+        if saved is None or archived_at > archive_timestamp(saved["created_at"]):
+            results[previous_id] = result
+    return list(results.values())
+
+
+def read_archived_turf_course(verification):
+    # 旧形式の保存結果は、同じレースIDの確定結果の見出しで補う。
+    race_id = verification["race_id"]
+    url = f"https://race.netkeiba.com/race/result.html?race_id={race_id}"
+    try:
+        response = requests.get(
+            url,
+            headers={"User-Agent": "Mozilla/5.0", "Accept-Language": "ja"},
+            timeout=(3, 5),
+        )
+        response.raise_for_status()
+    except requests.RequestException:
+        return ""
+    final_url = urlsplit(response.url)
+    if (
+        final_url.hostname not in {"race.netkeiba.com", "race.sp.netkeiba.com"}
+        or parse_qs(final_url.query).get("race_id") != [race_id]
+    ):
+        return ""
+    if not response.encoding or response.encoding.lower() in {"iso-8859-1", "ascii"}:
+        response.encoding = response.apparent_encoding
+    soup = BeautifulSoup(response.text, "html.parser")
+    return extract_turf_course(soup, safe_int(verification.get("distance")))
+
+
+def previous_turf_course_results(results, target_turf_course):
+    by_date = defaultdict(list)
+    for result in results:
+        by_date[result["race_date"]].append(result)
+    matched = []
+    for day_results in by_date.values():
+        courses = {
+            clean_text(item.get("actual_turf_course")) for item in day_results
+        } & TURF_COURSES
+        if not courses:
+            # 使用コースは同一競馬場の同一開催日につき共通。
+            known_course = read_archived_turf_course(day_results[0])
+            if known_course:
+                courses.add(known_course)
+        if courses == {target_turf_course}:
+            matched.extend(day_results)
+    return matched
+
+
+def front_share_difference(verification):
+    corners = verification.get("actual_corner_orders")
+    horses = verification.get("horses")
+    if not isinstance(corners, dict) or not isinstance(horses, list):
+        return None
+    positions = build_corner_position_map(corners.get("4_corner"))
+    if not positions:
+        return None
+    top3 = set()
+    for horse in horses:
+        if not isinstance(horse, dict) or not isinstance(horse.get("actual"), dict):
+            continue
+        finish = safe_int(horse["actual"].get("finish"))
+        if finish is not None and 1 <= finish <= 3:
+            top3.add(safe_int(horse.get("horse_number")))
+    if len(top3) < 3 or not top3.issubset(positions):
+        return None
+
+    front = {
+        number for number in positions
+        if classify_running_style(number, positions) in {"逃げ", "先行"}
+    }
+    return len(top3 & front) / len(top3) - len(front) / len(positions)
+
+
+def build_previous_week_bias(
+    race, race_id, venue, surface, condition, changed_at, today_sample_count,
+    today_style, day_results_available,
+):
+    output = {"status": "", "reference_race_ids": [], "weight": 0.0}
+    target_turf_course = clean_text(race.get("turf_course"))
+    if not condition or surface not in {"芝", "ダート"}:
+        output["status"] = "target_condition_unknown"
+    elif changed_at is not None:
+        output["status"] = "track_condition_changed"
+    elif not day_results_available:
+        output["status"] = "day_results_unavailable"
+    elif today_sample_count >= TODAY_RACES_TO_REPLACE_PREVIOUS_WEEK:
+        output["status"] = "enough_same_day_results"
+    elif surface == "芝" and target_turf_course not in TURF_COURSES:
+        output["status"] = "target_turf_course_unknown"
+    if output["status"]:
+        return output
+
+    try:
+        race_day = date.fromisoformat(clean_text(race.get("race_date") or race.get("date")))
+    except ValueError:
+        output["status"] = "race_date_unknown"
+        return output
+    results = previous_week_results(race, race_id, race_day, venue, surface, condition)
+    if len(results) < MIN_PREVIOUS_WEEK_RACES:
+        output["status"] = "insufficient_reference_races"
+        return output
+    if surface == "芝":
+        results = previous_turf_course_results(results, target_turf_course)
+
+    samples = {}
+    for result in results:
+        difference = front_share_difference(result)
+        if difference is not None:
+            samples[result["race_id"]] = difference
+    output["reference_race_ids"] = sorted(samples)
+    if len(samples) < MIN_PREVIOUS_WEEK_RACES:
+        output["status"] = "insufficient_reference_races"
+        return output
+
+    difference = statistics.mean(samples.values())
+    output["front_share_difference"] = round(difference, 3)
+    if difference >= MIN_FRONT_SHARE_DIFFERENCE:
+        prior_style = "逃げ・先行有利"
+    elif difference <= -MIN_FRONT_SHARE_DIFFERENCE:
+        prior_style = "差し有利"
+    else:
+        output["status"] = "no_clear_style_bias"
+        return output
+
+    output["running_style_bias"] = prior_style
+    if today_style in {"逃げ・先行有利", "差し有利"} and today_style != prior_style:
+        output["status"] = "same_day_style_conflict"
+        return output
+
+    output["status"] = "applied"
+    remaining = TODAY_RACES_TO_REPLACE_PREVIOUS_WEEK - today_sample_count
+    output["weight"] = PREVIOUS_WEEK_WEIGHT * (remaining / TODAY_RACES_TO_REPLACE_PREVIOUS_WEEK)
+    return output
 
 
 # ============================================================
@@ -1079,6 +1293,19 @@ if winner_last3f:
 # 出力
 # ============================================================
 
+previous_week_bias = build_previous_week_bias(
+    race,
+    race_id,
+    racecourse,
+    surface,
+    target_track_condition,
+    last_different_track_condition_race_number,
+    min(corner_connected_race_count, top3_samples // 3),
+    running_style_bias,
+    race_no == 1 or day_races_matched,
+)
+print("previous week bias:", previous_week_bias)
+
 output = {
     "race_id": race_id,
     "race_date": race_date,
@@ -1087,6 +1314,7 @@ output = {
     "distance": distance,
     "race_number": race_no,
     "target_track_condition": target_track_condition,
+    "previous_week_bias": previous_week_bias,
     "last_different_track_condition_race_number":
         last_different_track_condition_race_number,
 
