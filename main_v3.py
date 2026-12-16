@@ -8,6 +8,11 @@ import requests
 from bs4 import BeautifulSoup
 from history import detect_race_class
 
+from netkeiba_track_condition import (
+    TRACK_CONDITION_NAMES,
+    extract_track_condition_field,
+)
+
 
 # =========================================================
 # Race ID
@@ -181,16 +186,6 @@ def meta_content(
 # 馬場状態
 # =========================================================
 
-TRACK_CONDITION_NAMES = {
-    "良": "良",
-    "稍": "稍重",
-    "稍重": "稍重",
-    "重": "重",
-    "不": "不良",
-    "不良": "不良",
-}
-
-
 def extract_track_condition(soup_obj, surface, distance):
     surface_labels = {
         "芝": "芝",
@@ -200,6 +195,10 @@ def extract_track_condition(soup_obj, surface, distance):
     surface_label = surface_labels.get(surface)
     if not surface_label:
         return ""
+
+    field_condition = extract_track_condition_field(soup_obj)
+    if field_condition is not None:
+        return field_condition
 
     headers = [
         normalize_text(clean_text(element))
@@ -216,7 +215,7 @@ def extract_track_condition(soup_obj, surface, distance):
     )
     any_course = re.compile(r"(?:芝|ダ(?:ート)?|障(?:害)?)\s*\d{3,4}")
     generic_field = re.compile(rf"馬場(?:状態)?\s*:\s*{condition}")
-    layout = r"(?:左|右|直線|直|内|外|[A-D]|\d{1,2}頭)"
+    layout = r"(?:左|右|直線|直|内|外|[A-D]|\d{1,2}頭|晴|曇|雨|小雨|雪|小雪)"
     standalone_field = re.compile(
         rf"^[\s/|()]*(?:{layout}[\s/|()]+)*{condition}"
     )
@@ -704,6 +703,12 @@ def extract_race_condition(
     # -----------------------------------------------------
 
     track_condition = extract_track_condition(soup_obj, surface, distance)
+    if not track_condition:
+        headers = soup_obj.select(".RaceData01, .Race_Data, .RaceData", limit=4)
+        print(
+            "track condition headers:",
+            [normalize_text(clean_text(header))[:200] for header in headers],
+        )
 
     return {
         "race_date":
