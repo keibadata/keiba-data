@@ -373,6 +373,18 @@ jobs:
       - name: Collect day races
         if: ${{ steps.daily_check.outputs.skip != 'true' }}
         run: python day_races.py
+      - name: Restore jockey history cache
+        if: ${{ steps.daily_check.outputs.skip != 'true' }}
+        uses: actions/cache/restore@v4
+        continue-on-error: true
+        with:
+          path: .jockey-stats-cache
+          key: jockey-history-v1-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: jockey-history-v1-${{ runner.os }}-
+      - name: Collect jockey statistics
+        if: ${{ steps.daily_check.outputs.skip != 'true' }}
+        continue-on-error: true
+        run: python jockey_stats.py collect
       - name: Build day time history
         if: ${{ steps.daily_check.outputs.skip != 'true' }}
         run: python day_time_history.py
@@ -577,6 +589,10 @@ jobs:
       - name: Add JRA previous-race interference notes
         if: ${{ steps.daily_check.outputs.skip != 'true' }}
         run: python previous_race_jra_notes.py
+      - name: Add jockey statistics for display
+        if: ${{ steps.daily_check.outputs.skip != 'true' }}
+        continue-on-error: true
+        run: python jockey_stats.py attach
       - name: Validate final analysis and save prediction snapshot
         if: ${{ steps.daily_check.outputs.skip != 'true' }}
         run: |
@@ -750,3 +766,10 @@ jobs:
           echo "ANALYSIS FILES PUSHED"
           echo "Race ID: $RACE_ID"
           echo "========================================"
+      - name: Save jockey history cache
+        if: ${{ steps.daily_check.outputs.skip != 'true' && hashFiles('.jockey-stats-cache/*.json') != '' }}
+        uses: actions/cache/save@v4
+        continue-on-error: true
+        with:
+          path: .jockey-stats-cache
+          key: jockey-history-v1-${{ runner.os }}-${{ github.run_id }}-${{ github.run_attempt }}
