@@ -259,6 +259,14 @@ day_bias_race_id_matched = (
 day_bias_future_safe = day_bias_data_raw.get('future_race_usage') is False
 day_bias_status = str(day_bias_data_raw.get('status', '')).strip()
 day_bias_status_valid = day_bias_status == 'analyzed'
+previous_week_bias = day_bias_data_raw.get('previous_week_bias')
+if not (day_bias_race_id_matched and day_bias_future_safe and isinstance(previous_week_bias, dict)):
+    previous_week_bias = {}
+previous_week_bias_applied = previous_week_bias.get('status') == 'applied'
+previous_week_weight = (
+    clamp(get_number(previous_week_bias, 'weight'), 0.0, 0.2)
+    if previous_week_bias_applied else 0.0
+)
 if day_bias_race_id_matched and day_bias_future_safe and day_bias_status_valid:
     day_bias_data = day_bias_data_raw
 else:
@@ -302,46 +310,8 @@ front_candidate_count = int(get_number(race_scenario, 'front_candidate_count', d
 
 
 # 当日馬場
-def evaluate_track_condition(track, day_bias, running_style):
+def running_style_bias_score(style_bias, style):
     score = 0.0
-    reasons = []
-    style = str(running_style or '不明').strip()
-    if track:
-        condition = str(track.get('track_condition', '')).strip()
-        cushion = track.get('cushion_value')
-        moisture_4 = track.get('moisture_4corner')
-        moisture_finish = track.get('moisture_finish')
-        if condition:
-            reasons.append('馬場:' + condition)
-        if cushion not in (None, ''):
-            reasons.append('クッション値:' + str(cushion))
-        if moisture_4 not in (None, '') or moisture_finish not in (None, ''):
-            reasons.append('含水率:' + str(moisture_4) + '/' + str(moisture_finish))
-    else:
-        reasons.append('当日馬場実測データなし')
-
-    if not day_bias:
-        reasons.extend(['当日実レースバイアス未接続', '馬場による発揮率補正なし'])
-        return 0.0, reasons
-
-    time_bias = str(day_bias.get('time_bias', '')).strip()
-    inside_outside = str(day_bias.get('inside_outside_bias', '')).strip()
-    style_bias = str(day_bias.get('running_style_bias', '')).strip()
-    reference_count = int(get_number(day_bias, 'reference_race_count', default=0))
-    confidence = get_optional_number(day_bias, 'confidence')
-    if confidence is None:
-        confidence = 0.0
-    confidence = clamp(confidence, 0.0, 1.0)
-    if time_bias:
-        reasons.append('時計傾向:' + time_bias)
-        reasons.append('時計傾向単独では個体補正しない')
-    if inside_outside:
-        reasons.append('内外:' + inside_outside)
-    if style_bias:
-        reasons.append('脚質傾向:' + style_bias)
-    reasons.append('当日バイアス参考' + str(reference_count) + 'R')
-    reasons.append('当日バイアス信頼度:' + format(confidence, '.2f'))
-
     if style_bias == '逃げ有利':
         if style == '逃げ':
             score += 1.2
@@ -375,7 +345,51 @@ def evaluate_track_condition(track, day_bias, running_style):
             score += 0.9
         elif style in ('逃げ', '先行'):
             score -= 0.6
-    elif style_bias == '大きな偏りなし':
+    return score
+
+
+def evaluate_track_condition(track, day_bias, running_style):
+    score = 0.0
+    reasons = []
+    style = str(running_style or '不明').strip()
+    if track:
+        condition = str(track.get('track_condition', '')).strip()
+        cushion = track.get('cushion_value')
+        moisture_4 = track.get('moisture_4corner')
+        moisture_finish = track.get('moisture_finish')
+        if condition:
+            reasons.append('馬場:' + condition)
+        if cushion not in (None, ''):
+            reasons.append('クッション値:' + str(cushion))
+        if moisture_4 not in (None, '') or moisture_finish not in (None, ''):
+            reasons.append('含水率:' + str(moisture_4) + '/' + str(moisture_finish))
+    else:
+        reasons.append('当日馬場実測データなし')
+
+    if not day_bias:
+        reasons.extend(['当日実レースバイアス未接続', '当日実レースによる発揮率補正なし'])
+        return 0.0, reasons
+
+    time_bias = str(day_bias.get('time_bias', '')).strip()
+    inside_outside = str(day_bias.get('inside_outside_bias', '')).strip()
+    style_bias = str(day_bias.get('running_style_bias', '')).strip()
+    reference_count = int(get_number(day_bias, 'reference_race_count', default=0))
+    confidence = get_optional_number(day_bias, 'confidence')
+    if confidence is None:
+        confidence = 0.0
+    confidence = clamp(confidence, 0.0, 1.0)
+    if time_bias:
+        reasons.append('時計傾向:' + time_bias)
+        reasons.append('時計傾向単独では個体補正しない')
+    if inside_outside:
+        reasons.append('内外:' + inside_outside)
+    if style_bias:
+        reasons.append('脚質傾向:' + style_bias)
+    reasons.append('当日バイアス参考' + str(reference_count) + 'R')
+    reasons.append('当日バイアス信頼度:' + format(confidence, '.2f'))
+
+    score = running_style_bias_score(style_bias, style)
+    if style_bias == '大きな偏りなし':
         reasons.append('脚質バイアス明確差なし')
 
     if inside_outside in ('内有利', '内寄り優勢'):
@@ -1037,6 +1051,16 @@ for runner in runners:
     track_rate_adjustment, track_reasons = evaluate_track_condition(
         track_data, day_bias_data, running_style
     )
+    previous_week_rate_adjustment = 0.0
+    if previous_week_weight > 0.0:
+        style_bias = previous_week_bias.get('running_style_bias', '')
+        prior = running_style_bias_score(style_bias, running_style) * previous_week_weight
+        combined = clamp(track_rate_adjustment + prior, -1.5, 1.5)
+        previous_week_rate_adjustment = combined - track_rate_adjustment
+        track_rate_adjustment = combined
+        track_reasons.append(
+            f'前週の脚質傾向（{style_bias}）で発揮率{previous_week_rate_adjustment:+.2f}pt'
+        )
 
     # 時計
     time_fit_result = evaluate_time_fit(time_fit_horse)
@@ -1238,6 +1262,7 @@ for runner in runners:
         'ability_score': round1(ability_score),
         'original_performance_rate': round1(original_performance_rate),
         'track_performance_rate_adjustment': round1(track_rate_adjustment),
+        'previous_week_performance_rate_adjustment': round(previous_week_rate_adjustment, 3),
         'time_fit_performance_rate_adjustment': round1(time_fit_adjustment),
         'time_fit_label': time_fit_result['label'],
         'time_fit_evaluated_race_count': time_fit_result['evaluated_count'],
@@ -1413,6 +1438,7 @@ output = {
         'time_bias': day_bias_data.get('time_bias', ''),
         'inside_outside_bias': day_bias_data.get('inside_outside_bias', ''),
         'running_style_bias': day_bias_data.get('running_style_bias', ''),
+        'previous_week_bias': previous_week_bias,
     },
     'runner_time_fit': {
         'source_available': bool(runner_time_fit_raw),
