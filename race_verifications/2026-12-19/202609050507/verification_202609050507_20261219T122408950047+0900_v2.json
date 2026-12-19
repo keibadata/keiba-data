@@ -1,0 +1,1010 @@
+{
+  "schema_version": 1,
+  "verification_kind": "prediction_vs_result",
+  "created_at": "2026-12-20T00:07:32+09:00",
+  "race_id": "202609050507",
+  "race_date": "2026-12-19",
+  "track": "阪神",
+  "race_name": "2歳未勝利",
+  "surface": "芝",
+  "distance": 1800,
+  "actual_track_condition": "良",
+  "actual_turf_course": "A",
+  "actual_pace": "ミドル",
+  "actual_laps": [
+    12.4,
+    11.1,
+    11.8,
+    12.5,
+    12.8,
+    12.6,
+    12.1,
+    10.9,
+    11.6
+  ],
+  "actual_corner_orders": {
+    "1_corner": "",
+    "2_corner": "",
+    "3_corner": "1,11(2,13)(5,8,17)3( 6 , 14 )4(12, 15 )7,10,16,9,18",
+    "4_corner": "1(11,13)(2,5,17)(8, 14 )(3, 6 , 15 )(4,12)(7,10,16)9,18"
+  },
+  "prediction_snapshot": {
+    "snapshot_id": "202609050507_20261219T122408950047+0900_v2",
+    "path": "prediction_snapshots/2026-12-19/202609050507/202609050507_20261219T122408950047+0900_v2.json",
+    "prediction_saved_at": "2026-12-19T12:24:20.078516+09:00",
+    "timing_status": "same_day_before_start",
+    "evaluation_eligible": true,
+    "selection_reason": "latest_evaluation_eligible_snapshot",
+    "candidate_snapshot_count": 1,
+    "eligible_snapshot_count": 1
+  },
+  "evaluation_status": "official_evaluation",
+  "aggregate_eligible": true,
+  "aggregate_exclusion_reason": "",
+  "predicted_race_context": {
+    "analysis_mode": "normal",
+    "base_pace": "ミドル",
+    "leader_candidate_count": 1,
+    "front_candidate_count": 5,
+    "day_bias_reference_race_count": 1,
+    "predicted_running_style_bias": "逃げ・先行有利",
+    "predicted_inside_outside_bias": "内寄り優勢",
+    "predicted_time_bias": ""
+  },
+  "result_source": {
+    "source": "netkeiba",
+    "source_url": "https://race.netkeiba.com/race/result.html?race_id=202609050507",
+    "finisher_count": 18
+  },
+  "summary": {
+    "matched_horse_count": 18,
+    "mean_absolute_rank_error": 3.444,
+    "actual_top3_count": 3,
+    "actual_top3_in_predicted_top3": 1,
+    "actual_top3_in_predicted_top5": 3,
+    "top3_coverage_at_3": 0.333,
+    "top3_coverage_at_5": 1.0,
+    "winner": {
+      "horse_number": 15,
+      "horse_name": "ニューイントリーグ",
+      "predicted_rank": 2,
+      "ability_rank": 3
+    },
+    "predicted_first": {
+      "horse_number": 11,
+      "horse_name": "エイカイコールマン",
+      "actual_finish": 6
+    },
+    "major_miss_count": 2,
+    "major_miss_horses": [
+      {
+        "horse_number": 11,
+        "horse_name": "エイカイコールマン",
+        "predicted_rank": 1,
+        "actual_finish": 6,
+        "category": "overvaluation_candidate"
+      },
+      {
+        "horse_number": 13,
+        "horse_name": "キュールエポルト",
+        "predicted_rank": 3,
+        "actual_finish": 17,
+        "category": "overvaluation_candidate"
+      }
+    ]
+  },
+  "unmatched_predictions": [],
+  "horses": [
+    {
+      "horse_id": "2024106495",
+      "horse_number": 11,
+      "horse_name": "エイカイコールマン",
+      "matched_by": "horse_id",
+      "prediction": {
+        "rank": 1,
+        "judgement": "最上位/注意",
+        "ability_known": true,
+        "ability_rank": 1,
+        "ability_score": 84.6,
+        "performance_rate": 94.1,
+        "condition_fit_score": 88.8,
+        "final_score": 81.9,
+        "running_style": "逃げ",
+        "previous_positive_count": 0,
+        "previous_issue_count": 0,
+        "overcoming_material_count": 0,
+        "pace_adjustment": 0.0,
+        "bloodline_adjustment": 0.0,
+        "time_fit_label": "未知数"
+      },
+      "actual": {
+        "finish": 6,
+        "race_time": "1:48.3",
+        "race_time_seconds": 108.3,
+        "margin": "クビ",
+        "last3f": 35.0,
+        "popularity": 3,
+        "odds": 4.6,
+        "body_weight": 480,
+        "body_weight_change": -2,
+        "jockey": "坂井",
+        "carried_weight": 56.0
+      },
+      "comparison": {
+        "rank_difference": 5,
+        "absolute_rank_error": 5,
+        "predicted_top1": true,
+        "predicted_top3": true,
+        "predicted_top5": true,
+        "actual_top1": false,
+        "actual_top3": false,
+        "error_candidate": {
+          "category": "overvaluation_candidate",
+          "severity": "high",
+          "note": "予想上位馬が実着6着以下。能力・発揮率・展開を要検証"
+        }
+      }
+    },
+    {
+      "horse_id": "2024108253",
+      "horse_number": 15,
+      "horse_name": "ニューイントリーグ",
+      "matched_by": "horse_id",
+      "prediction": {
+        "rank": 2,
+        "judgement": "最上位/注意",
+        "ability_known": true,
+        "ability_rank": 3,
+        "ability_score": 76.1,
+        "performance_rate": 100.2,
+        "condition_fit_score": 100.0,
+        "final_score": 79.7,
+        "running_style": "先行",
+        "previous_positive_count": 0,
+        "previous_issue_count": 0,
+        "overcoming_material_count": 0,
+        "pace_adjustment": 0.4,
+        "bloodline_adjustment": 0.0,
+        "time_fit_label": "未知数"
+      },
+      "actual": {
+        "finish": 1,
+        "race_time": "1:47.8",
+        "race_time_seconds": 107.8,
+        "margin": "",
+        "last3f": 33.9,
+        "popularity": 4,
+        "odds": 6.9,
+        "body_weight": 450,
+        "body_weight_change": 2,
+        "jockey": "松山",
+        "carried_weight": 56.0
+      },
+      "comparison": {
+        "rank_difference": -1,
+        "absolute_rank_error": 1,
+        "predicted_top1": false,
+        "predicted_top3": true,
+        "predicted_top5": true,
+        "actual_top1": true,
+        "actual_top3": true,
+        "error_candidate": {
+          "category": "top3_correct",
+          "severity": "none",
+          "note": "予想上位3頭と実着上位3頭が一致"
+        }
+      }
+    },
+    {
+      "horse_id": "2024106885",
+      "horse_number": 13,
+      "horse_name": "キュールエポルト",
+      "matched_by": "horse_id",
+      "prediction": {
+        "rank": 3,
+        "judgement": "上位/注意",
+        "ability_known": true,
+        "ability_rank": 2,
+        "ability_score": 78.0,
+        "performance_rate": 93.8,
+        "condition_fit_score": 88.8,
+        "final_score": 75.4,
+        "running_style": "中団前",
+        "previous_positive_count": 0,
+        "previous_issue_count": 0,
+        "overcoming_material_count": 0,
+        "pace_adjustment": 0.0,
+        "bloodline_adjustment": 0.0,
+        "time_fit_label": "未知数"
+      },
+      "actual": {
+        "finish": 17,
+        "race_time": "1:50.0",
+        "race_time_seconds": 110.0,
+        "margin": "2.1/2",
+        "last3f": 36.6,
+        "popularity": 10,
+        "odds": 58.0,
+        "body_weight": 484,
+        "body_weight_change": 10,
+        "jockey": "国分恭",
+        "carried_weight": 55.0
+      },
+      "comparison": {
+        "rank_difference": 14,
+        "absolute_rank_error": 14,
+        "predicted_top1": false,
+        "predicted_top3": true,
+        "predicted_top5": true,
+        "actual_top1": false,
+        "actual_top3": false,
+        "error_candidate": {
+          "category": "overvaluation_candidate",
+          "severity": "high",
+          "note": "予想上位馬が実着6着以下。能力・発揮率・展開を要検証"
+        }
+      }
+    },
+    {
+      "horse_id": "2024106675",
+      "horse_number": 14,
+      "horse_name": "ラッキースパークル",
+      "matched_by": "horse_id",
+      "prediction": {
+        "rank": 4,
+        "judgement": "上位/注意",
+        "ability_known": true,
+        "ability_rank": 4,
+        "ability_score": 70.8,
+        "performance_rate": 100.0,
+        "condition_fit_score": 100.0,
+        "final_score": 73.8,
+        "running_style": "中団前",
+        "previous_positive_count": 0,
+        "previous_issue_count": 0,
+        "overcoming_material_count": 0,
+        "pace_adjustment": 0.0,
+        "bloodline_adjustment": 0.0,
+        "time_fit_label": "未知数"
+      },
+      "actual": {
+        "finish": 3,
+        "race_time": "1:47.8",
+        "race_time_seconds": 107.8,
+        "margin": "アタマ",
+        "last3f": 34.1,
+        "popularity": 2,
+        "odds": 3.8,
+        "body_weight": 488,
+        "body_weight_change": 4,
+        "jockey": "北村友",
+        "carried_weight": 56.0
+      },
+      "comparison": {
+        "rank_difference": -1,
+        "absolute_rank_error": 1,
+        "predicted_top1": false,
+        "predicted_top3": false,
+        "predicted_top5": true,
+        "actual_top1": false,
+        "actual_top3": true,
+        "error_candidate": {
+          "category": "near_miss",
+          "severity": "low",
+          "note": "実着上位3頭を予想5位以内には保持"
+        }
+      }
+    },
+    {
+      "horse_id": "2024106201",
+      "horse_number": 6,
+      "horse_name": "ゼヴィウス",
+      "matched_by": "horse_id",
+      "prediction": {
+        "rank": 5,
+        "judgement": "相手候補/注意",
+        "ability_known": true,
+        "ability_rank": 5,
+        "ability_score": 68.9,
+        "performance_rate": 94.0,
+        "condition_fit_score": 88.8,
+        "final_score": 66.8,
+        "running_style": "先行",
+        "previous_positive_count": 0,
+        "previous_issue_count": 0,
+        "overcoming_material_count": 0,
+        "pace_adjustment": 0.4,
+        "bloodline_adjustment": 0.0,
+        "time_fit_label": "未知数"
+      },
+      "actual": {
+        "finish": 2,
+        "race_time": "1:47.8",
+        "race_time_seconds": 107.8,
+        "margin": "アタマ",
+        "last3f": 33.9,
+        "popularity": 1,
+        "odds": 3.6,
+        "body_weight": 456,
+        "body_weight_change": -2,
+        "jockey": "川田",
+        "carried_weight": 56.0
+      },
+      "comparison": {
+        "rank_difference": -3,
+        "absolute_rank_error": 3,
+        "predicted_top1": false,
+        "predicted_top3": false,
+        "predicted_top5": true,
+        "actual_top1": false,
+        "actual_top3": true,
+        "error_candidate": {
+          "category": "near_miss",
+          "severity": "low",
+          "note": "実着上位3頭を予想5位以内には保持"
+        }
+      }
+    },
+    {
+      "horse_id": "2024103459",
+      "horse_number": 12,
+      "horse_name": "フューチャー",
+      "matched_by": "horse_id",
+      "prediction": {
+        "rank": 6,
+        "judgement": "相手候補/注意",
+        "ability_known": true,
+        "ability_rank": 6,
+        "ability_score": 68.0,
+        "performance_rate": 93.8,
+        "condition_fit_score": 88.8,
+        "final_score": 65.3,
+        "running_style": "中団前",
+        "previous_positive_count": 0,
+        "previous_issue_count": 0,
+        "overcoming_material_count": 0,
+        "pace_adjustment": 0.0,
+        "bloodline_adjustment": 0.0,
+        "time_fit_label": "未知数"
+      },
+      "actual": {
+        "finish": 5,
+        "race_time": "1:48.2",
+        "race_time_seconds": 108.2,
+        "margin": "クビ",
+        "last3f": 34.1,
+        "popularity": 7,
+        "odds": 20.3,
+        "body_weight": 482,
+        "body_weight_change": -2,
+        "jockey": "岩田望",
+        "carried_weight": 56.0
+      },
+      "comparison": {
+        "rank_difference": -1,
+        "absolute_rank_error": 1,
+        "predicted_top1": false,
+        "predicted_top3": false,
+        "predicted_top5": false,
+        "actual_top1": false,
+        "actual_top3": false,
+        "error_candidate": {
+          "category": "normal_rank_error",
+          "severity": "low",
+          "note": "通常範囲の順位差"
+        }
+      }
+    },
+    {
+      "horse_id": "2024108020",
+      "horse_number": 8,
+      "horse_name": "ドナズエクリプス",
+      "matched_by": "horse_id",
+      "prediction": {
+        "rank": 7,
+        "judgement": "相手候補",
+        "ability_known": true,
+        "ability_rank": 7,
+        "ability_score": 63.3,
+        "performance_rate": 95.5,
+        "condition_fit_score": 91.9,
+        "final_score": 63.1,
+        "running_style": "中団前",
+        "previous_positive_count": 0,
+        "previous_issue_count": 0,
+        "overcoming_material_count": 0,
+        "pace_adjustment": 0.0,
+        "bloodline_adjustment": 0.0,
+        "time_fit_label": "未知数"
+      },
+      "actual": {
+        "finish": 10,
+        "race_time": "1:48.7",
+        "race_time_seconds": 108.7,
+        "margin": "ハナ",
+        "last3f": 35.1,
+        "popularity": 6,
+        "odds": 18.2,
+        "body_weight": 478,
+        "body_weight_change": -6,
+        "jockey": "吉村",
+        "carried_weight": 56.0
+      },
+      "comparison": {
+        "rank_difference": 3,
+        "absolute_rank_error": 3,
+        "predicted_top1": false,
+        "predicted_top3": false,
+        "predicted_top5": false,
+        "actual_top1": false,
+        "actual_top3": false,
+        "error_candidate": {
+          "category": "normal_rank_error",
+          "severity": "low",
+          "note": "通常範囲の順位差"
+        }
+      }
+    },
+    {
+      "horse_id": "2024105269",
+      "horse_number": 17,
+      "horse_name": "ロードムーブオン",
+      "matched_by": "horse_id",
+      "prediction": {
+        "rank": 8,
+        "judgement": "押さえ",
+        "ability_known": true,
+        "ability_rank": 8,
+        "ability_score": 62.3,
+        "performance_rate": 96.8,
+        "condition_fit_score": 93.8,
+        "final_score": 63.1,
+        "running_style": "先行",
+        "previous_positive_count": 0,
+        "previous_issue_count": 0,
+        "overcoming_material_count": 0,
+        "pace_adjustment": 0.4,
+        "bloodline_adjustment": 0.0,
+        "time_fit_label": "未知数"
+      },
+      "actual": {
+        "finish": 11,
+        "race_time": "1:48.8",
+        "race_time_seconds": 108.8,
+        "margin": "クビ",
+        "last3f": 35.3,
+        "popularity": 5,
+        "odds": 7.4,
+        "body_weight": 510,
+        "body_weight_change": -8,
+        "jockey": "高杉",
+        "carried_weight": 56.0
+      },
+      "comparison": {
+        "rank_difference": 3,
+        "absolute_rank_error": 3,
+        "predicted_top1": false,
+        "predicted_top3": false,
+        "predicted_top5": false,
+        "actual_top1": false,
+        "actual_top3": false,
+        "error_candidate": {
+          "category": "normal_rank_error",
+          "severity": "low",
+          "note": "通常範囲の順位差"
+        }
+      }
+    },
+    {
+      "horse_id": "2024103990",
+      "horse_number": 16,
+      "horse_name": "ヒグマドン",
+      "matched_by": "horse_id",
+      "prediction": {
+        "rank": 9,
+        "judgement": "押さえ/穴警戒/注意",
+        "ability_known": true,
+        "ability_rank": 11,
+        "ability_score": 51.9,
+        "performance_rate": 97.1,
+        "condition_fit_score": 94.9,
+        "final_score": 52.2,
+        "running_style": "後方",
+        "previous_positive_count": 0,
+        "previous_issue_count": 0,
+        "overcoming_material_count": 0,
+        "pace_adjustment": -0.9,
+        "bloodline_adjustment": 0.0,
+        "time_fit_label": "未知数"
+      },
+      "actual": {
+        "finish": 8,
+        "race_time": "1:48.7",
+        "race_time_seconds": 108.7,
+        "margin": "1",
+        "last3f": 34.5,
+        "popularity": 13,
+        "odds": 85.1,
+        "body_weight": 498,
+        "body_weight_change": 4,
+        "jockey": "太宰",
+        "carried_weight": 56.0
+      },
+      "comparison": {
+        "rank_difference": -1,
+        "absolute_rank_error": 1,
+        "predicted_top1": false,
+        "predicted_top3": false,
+        "predicted_top5": false,
+        "actual_top1": false,
+        "actual_top3": false,
+        "error_candidate": {
+          "category": "normal_rank_error",
+          "severity": "low",
+          "note": "通常範囲の順位差"
+        }
+      }
+    },
+    {
+      "horse_id": "2024107019",
+      "horse_number": 3,
+      "horse_name": "セブンサークル",
+      "matched_by": "horse_id",
+      "prediction": {
+        "rank": 10,
+        "judgement": "低評価",
+        "ability_known": true,
+        "ability_rank": 10,
+        "ability_score": 52.8,
+        "performance_rate": 87.5,
+        "condition_fit_score": 77.4,
+        "final_score": 48.0,
+        "running_style": "中団後",
+        "previous_positive_count": 0,
+        "previous_issue_count": 0,
+        "overcoming_material_count": 0,
+        "pace_adjustment": -0.2,
+        "bloodline_adjustment": 0.0,
+        "time_fit_label": "未知数"
+      },
+      "actual": {
+        "finish": 7,
+        "race_time": "1:48.5",
+        "race_time_seconds": 108.5,
+        "margin": "1.1/2",
+        "last3f": 34.7,
+        "popularity": 8,
+        "odds": 43.9,
+        "body_weight": 514,
+        "body_weight_change": -6,
+        "jockey": "松若",
+        "carried_weight": 56.0
+      },
+      "comparison": {
+        "rank_difference": -3,
+        "absolute_rank_error": 3,
+        "predicted_top1": false,
+        "predicted_top3": false,
+        "predicted_top5": false,
+        "actual_top1": false,
+        "actual_top3": false,
+        "error_candidate": {
+          "category": "normal_rank_error",
+          "severity": "low",
+          "note": "通常範囲の順位差"
+        }
+      }
+    },
+    {
+      "horse_id": "2024101058",
+      "horse_number": 1,
+      "horse_name": "ランドジャイアンツ",
+      "matched_by": "horse_id",
+      "prediction": {
+        "rank": 11,
+        "judgement": "低評価",
+        "ability_known": true,
+        "ability_rank": 12,
+        "ability_score": 48.2,
+        "performance_rate": 90.7,
+        "condition_fit_score": 83.1,
+        "final_score": 46.0,
+        "running_style": "中団前",
+        "previous_positive_count": 0,
+        "previous_issue_count": 0,
+        "overcoming_material_count": 0,
+        "pace_adjustment": 0.0,
+        "bloodline_adjustment": 0.0,
+        "time_fit_label": "未知数"
+      },
+      "actual": {
+        "finish": 9,
+        "race_time": "1:48.7",
+        "race_time_seconds": 108.7,
+        "margin": "クビ",
+        "last3f": 35.5,
+        "popularity": 12,
+        "odds": 66.5,
+        "body_weight": 492,
+        "body_weight_change": -2,
+        "jockey": "菱田",
+        "carried_weight": 56.0
+      },
+      "comparison": {
+        "rank_difference": -2,
+        "absolute_rank_error": 2,
+        "predicted_top1": false,
+        "predicted_top3": false,
+        "predicted_top5": false,
+        "actual_top1": false,
+        "actual_top3": false,
+        "error_candidate": {
+          "category": "normal_rank_error",
+          "severity": "low",
+          "note": "通常範囲の順位差"
+        }
+      }
+    },
+    {
+      "horse_id": "2024103382",
+      "horse_number": 2,
+      "horse_name": "タガノフリアン",
+      "matched_by": "horse_id",
+      "prediction": {
+        "rank": 12,
+        "judgement": "低評価",
+        "ability_known": true,
+        "ability_rank": 9,
+        "ability_score": 52.8,
+        "performance_rate": 80.8,
+        "condition_fit_score": 64.7,
+        "final_score": 43.7,
+        "running_style": "先行",
+        "previous_positive_count": 0,
+        "previous_issue_count": 0,
+        "overcoming_material_count": 0,
+        "pace_adjustment": 0.4,
+        "bloodline_adjustment": 0.0,
+        "time_fit_label": "未知数"
+      },
+      "actual": {
+        "finish": 14,
+        "race_time": "1:49.0",
+        "race_time_seconds": 109.0,
+        "margin": "アタマ",
+        "last3f": 35.5,
+        "popularity": 11,
+        "odds": 61.5,
+        "body_weight": 444,
+        "body_weight_change": -4,
+        "jockey": "角田和",
+        "carried_weight": 56.0
+      },
+      "comparison": {
+        "rank_difference": 2,
+        "absolute_rank_error": 2,
+        "predicted_top1": false,
+        "predicted_top3": false,
+        "predicted_top5": false,
+        "actual_top1": false,
+        "actual_top3": false,
+        "error_candidate": {
+          "category": "normal_rank_error",
+          "severity": "low",
+          "note": "通常範囲の順位差"
+        }
+      }
+    },
+    {
+      "horse_id": "2024102909",
+      "horse_number": 9,
+      "horse_name": "ジーエゴイスト",
+      "matched_by": "horse_id",
+      "prediction": {
+        "rank": 13,
+        "judgement": "低評価/穴警戒",
+        "ability_known": true,
+        "ability_rank": 13,
+        "ability_score": 39.6,
+        "performance_rate": 96.5,
+        "condition_fit_score": 93.8,
+        "final_score": 40.2,
+        "running_style": "後方",
+        "previous_positive_count": 0,
+        "previous_issue_count": 0,
+        "overcoming_material_count": 0,
+        "pace_adjustment": -0.3,
+        "bloodline_adjustment": 0.0,
+        "time_fit_label": "未知数"
+      },
+      "actual": {
+        "finish": 16,
+        "race_time": "1:49.6",
+        "race_time_seconds": 109.6,
+        "margin": "2",
+        "last3f": 35.3,
+        "popularity": 15,
+        "odds": 362.2,
+        "body_weight": 508,
+        "body_weight_change": 2,
+        "jockey": "鮫島駿",
+        "carried_weight": 56.0
+      },
+      "comparison": {
+        "rank_difference": 3,
+        "absolute_rank_error": 3,
+        "predicted_top1": false,
+        "predicted_top3": false,
+        "predicted_top5": false,
+        "actual_top1": false,
+        "actual_top3": false,
+        "error_candidate": {
+          "category": "normal_rank_error",
+          "severity": "low",
+          "note": "通常範囲の順位差"
+        }
+      }
+    },
+    {
+      "horse_id": "2024101780",
+      "horse_number": 18,
+      "horse_name": "インディゴアワー",
+      "matched_by": "horse_id",
+      "prediction": {
+        "rank": 14,
+        "judgement": "低評価/穴警戒/注意",
+        "ability_known": true,
+        "ability_rank": 15,
+        "ability_score": 34.2,
+        "performance_rate": 99.9,
+        "condition_fit_score": 100.0,
+        "final_score": 35.8,
+        "running_style": "後方",
+        "previous_positive_count": 0,
+        "previous_issue_count": 0,
+        "overcoming_material_count": 0,
+        "pace_adjustment": -0.9,
+        "bloodline_adjustment": 0.0,
+        "time_fit_label": "未知数"
+      },
+      "actual": {
+        "finish": 13,
+        "race_time": "1:49.0",
+        "race_time_seconds": 109.0,
+        "margin": "1",
+        "last3f": 34.4,
+        "popularity": 17,
+        "odds": 456.3,
+        "body_weight": 450,
+        "body_weight_change": 2,
+        "jockey": "横山琉",
+        "carried_weight": 56.0
+      },
+      "comparison": {
+        "rank_difference": -1,
+        "absolute_rank_error": 1,
+        "predicted_top1": false,
+        "predicted_top3": false,
+        "predicted_top5": false,
+        "actual_top1": false,
+        "actual_top3": false,
+        "error_candidate": {
+          "category": "normal_rank_error",
+          "severity": "low",
+          "note": "通常範囲の順位差"
+        }
+      }
+    },
+    {
+      "horse_id": "2024106324",
+      "horse_number": 10,
+      "horse_name": "ルクスグレイス",
+      "matched_by": "horse_id",
+      "prediction": {
+        "rank": 15,
+        "judgement": "低評価/穴警戒/注意",
+        "ability_known": true,
+        "ability_rank": 18,
+        "ability_score": 21.9,
+        "performance_rate": 99.9,
+        "condition_fit_score": 100.0,
+        "final_score": 23.6,
+        "running_style": "後方",
+        "previous_positive_count": 0,
+        "previous_issue_count": 0,
+        "overcoming_material_count": 0,
+        "pace_adjustment": -0.9,
+        "bloodline_adjustment": 0.0,
+        "time_fit_label": "未知数"
+      },
+      "actual": {
+        "finish": 4,
+        "race_time": "1:48.2",
+        "race_time_seconds": 108.2,
+        "margin": "2",
+        "last3f": 34.0,
+        "popularity": 9,
+        "odds": 45.2,
+        "body_weight": 480,
+        "body_weight_change": 10,
+        "jockey": "池添",
+        "carried_weight": 55.0
+      },
+      "comparison": {
+        "rank_difference": -11,
+        "absolute_rank_error": 11,
+        "predicted_top1": false,
+        "predicted_top3": false,
+        "predicted_top5": false,
+        "actual_top1": false,
+        "actual_top3": false,
+        "error_candidate": {
+          "category": "normal_rank_error",
+          "severity": "low",
+          "note": "通常範囲の順位差"
+        }
+      }
+    },
+    {
+      "horse_id": "2024104196",
+      "horse_number": 4,
+      "horse_name": "スペクトリオン",
+      "matched_by": "horse_id",
+      "prediction": {
+        "rank": 16,
+        "judgement": "低評価/注意",
+        "ability_known": true,
+        "ability_rank": 14,
+        "ability_score": 36.0,
+        "performance_rate": 62.2,
+        "condition_fit_score": 31.4,
+        "final_score": 21.3,
+        "running_style": "後方",
+        "previous_positive_count": 0,
+        "previous_issue_count": 0,
+        "overcoming_material_count": 0,
+        "pace_adjustment": -0.3,
+        "bloodline_adjustment": 0.0,
+        "time_fit_label": "未知数"
+      },
+      "actual": {
+        "finish": 15,
+        "race_time": "1:49.3",
+        "race_time_seconds": 109.3,
+        "margin": "1.1/2",
+        "last3f": 35.3,
+        "popularity": 18,
+        "odds": 548.2,
+        "body_weight": 536,
+        "body_weight_change": -5,
+        "jockey": "小崎",
+        "carried_weight": 56.0
+      },
+      "comparison": {
+        "rank_difference": -1,
+        "absolute_rank_error": 1,
+        "predicted_top1": false,
+        "predicted_top3": false,
+        "predicted_top5": false,
+        "actual_top1": false,
+        "actual_top3": false,
+        "error_candidate": {
+          "category": "normal_rank_error",
+          "severity": "low",
+          "note": "通常範囲の順位差"
+        }
+      }
+    },
+    {
+      "horse_id": "2024104700",
+      "horse_number": 5,
+      "horse_name": "ダブルブロッサム",
+      "matched_by": "horse_id",
+      "prediction": {
+        "rank": 17,
+        "judgement": "低評価",
+        "ability_known": true,
+        "ability_rank": 16,
+        "ability_score": 27.7,
+        "performance_rate": 74.8,
+        "condition_fit_score": 54.4,
+        "final_score": 21.2,
+        "running_style": "後方",
+        "previous_positive_count": 0,
+        "previous_issue_count": 0,
+        "overcoming_material_count": 0,
+        "pace_adjustment": -0.3,
+        "bloodline_adjustment": 0.0,
+        "time_fit_label": "未知数"
+      },
+      "actual": {
+        "finish": 18,
+        "race_time": "1:50.5",
+        "race_time_seconds": 110.5,
+        "margin": "3",
+        "last3f": 37.0,
+        "popularity": 16,
+        "odds": 428.9,
+        "body_weight": 482,
+        "body_weight_change": -8,
+        "jockey": "菊沢",
+        "carried_weight": 55.0
+      },
+      "comparison": {
+        "rank_difference": 1,
+        "absolute_rank_error": 1,
+        "predicted_top1": false,
+        "predicted_top3": false,
+        "predicted_top5": false,
+        "actual_top1": false,
+        "actual_top3": false,
+        "error_candidate": {
+          "category": "normal_rank_error",
+          "severity": "low",
+          "note": "通常範囲の順位差"
+        }
+      }
+    },
+    {
+      "horse_id": "2024101276",
+      "horse_number": 7,
+      "horse_name": "サターンテソーロ",
+      "matched_by": "horse_id",
+      "prediction": {
+        "rank": 18,
+        "judgement": "低評価",
+        "ability_known": true,
+        "ability_rank": 17,
+        "ability_score": 25.2,
+        "performance_rate": 77.9,
+        "condition_fit_score": 60.1,
+        "final_score": 19.7,
+        "running_style": "後方",
+        "previous_positive_count": 0,
+        "previous_issue_count": 0,
+        "overcoming_material_count": 0,
+        "pace_adjustment": -0.9,
+        "bloodline_adjustment": 0.0,
+        "time_fit_label": "未知数"
+      },
+      "actual": {
+        "finish": 12,
+        "race_time": "1:48.9",
+        "race_time_seconds": 108.9,
+        "margin": "クビ",
+        "last3f": 34.7,
+        "popularity": 14,
+        "odds": 280.1,
+        "body_weight": 500,
+        "body_weight_change": -6,
+        "jockey": "▲和田陽",
+        "carried_weight": 53.0
+      },
+      "comparison": {
+        "rank_difference": -6,
+        "absolute_rank_error": 6,
+        "predicted_top1": false,
+        "predicted_top3": false,
+        "predicted_top5": false,
+        "actual_top1": false,
+        "actual_top3": false,
+        "error_candidate": {
+          "category": "normal_rank_error",
+          "severity": "low",
+          "note": "通常範囲の順位差"
+        }
+      }
+    }
+  ],
+  "method": {
+    "prediction_is_frozen_snapshot": true,
+    "result_collected_after_race": true,
+    "horse_match_prefers_horse_id": true,
+    "horse_number_is_fallback": true,
+    "post_race_snapshot_excluded_from_aggregate": true,
+    "error_category_is_diagnostic_candidate_only": true,
+    "error_category_is_not_causal_proof": true,
+    "popularity_does_not_modify_prediction": true,
+    "actual_result_does_not_rewrite_prediction": true
+  }
+}
