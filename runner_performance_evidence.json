@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
   "evidence_version": "performance_evidence_v2",
-  "target_race_id": "202607040301",
-  "race_date": "2026-12-12",
-  "updated_at": "2026-12-12T08:20:19.112968+09:00",
+  "target_race_id": "202607040601",
+  "race_date": "2026-12-20",
+  "updated_at": "2026-12-20T09:04:25.026489+09:00",
   "policy": {
     "diagnostic_only": true,
     "training_used": false,
@@ -34,11 +34,11 @@
     "base_pace": "スロー〜ミドル",
     "reason": "逃げ候補1頭で単騎逃げの可能性",
     "leader_candidate_count": 1,
-    "front_candidate_count": 1,
+    "front_candidate_count": 2,
     "leader_candidates": [
       {
-        "horse_number": "5",
-        "horse_name": "ノーブルグランツ"
+        "horse_number": "7",
+        "horse_name": "ブレイヴモナーク"
       }
     ],
     "scenario_slow": "逃げ馬が主張せず隊列が早期に決まる",
@@ -48,29 +48,27 @@
   },
   "horses": [
     {
-      "horse_id": "2024107265",
+      "horse_id": "2024104076",
       "horse_number": "1",
-      "horse_name": "テンハッピー",
+      "horse_name": "カクシンゴールド",
       "previous_issues": {
         "source": "previous_race_analysis.json",
         "observations": {
-          "race_id": "202609040804",
-          "date": "2026-09-26",
-          "rank": 14,
-          "surface": "芝",
-          "distance": 1600,
-          "margin": "1.1",
-          "passing": "15-15",
-          "last3f": 34.3,
+          "race_id": "202607040201",
+          "date": "2026/12/06",
+          "rank": 8,
+          "surface": "ダート",
+          "distance": 1800,
+          "margin": "2.5",
+          "passing": "9-9-10-10",
+          "last3f": 39.0,
           "position_observations": [
             "後方位置依存"
           ],
           "margin_observations": [
             "着差が大きい"
           ],
-          "condition_changes": [
-            "前走は今回と異なる馬場種別"
-          ],
+          "condition_changes": [],
           "unknowns": []
         },
         "issues": [],
@@ -83,1144 +81,44 @@
         "late_observation": {
           "status": "available_for_review",
           "source": "runner_pace_context.json",
-          "past_race_id": "202609040804",
-          "past_race_date": "2026-09-26",
+          "past_race_id": "202607040201",
+          "past_race_date": "2026-12-06",
           "clock_comparison": {
             "status": "ok",
-            "comparison_count": 15,
-            "to_last_600m_seconds": 63.3,
-            "to_last_600m_rank": 15,
+            "comparison_count": 11,
+            "to_last_600m_seconds": 77.7,
+            "to_last_600m_rank": 10,
             "to_last_600m_tie_count": 1,
-            "last3f_seconds": 34.3,
-            "last3f_rank": 3
-          },
-          "leader_gap_at_last_600m": {
-            "status": "ok",
-            "split_distance_m": 1000,
-            "horse_elapsed_seconds": 63.3,
-            "leader_elapsed_seconds": 61.9,
-            "horse_minus_leader_seconds": 1.4,
-            "negative_gap_within_tolerance": false,
-            "race_final_minus_preceding_seconds_per_200m": -0.8333,
-            "race_delta_within_0_1_seconds_per_200m": false
-          },
-          "gap_change": {
-            "status": "ok",
-            "split_gap_to_leader_seconds": 1.4,
-            "finish_gap_to_winner_seconds": 1.1,
-            "finish_minus_split_gap_seconds": -0.3,
-            "direction": "narrowed"
-          },
-          "position_change": {
-            "status": "ok",
-            "comparison_count": 15,
-            "to_last_600m_rank_max": 15,
-            "to_last_600m_tie_count": 1,
-            "direction": "gained",
-            "to_last_600m_rank": 15,
-            "last3f_rank": 3,
-            "finish": 14,
-            "positions_gained": 1
-          },
-          "interpretation_status": "unknown",
-          "pending": "順位変化・時計差変化を観測し、敗因や克服は別途確認する"
-        },
-        "late_risk_check": "not_observed_in_comparison",
-        "pending": "前走の観測値だけでは敗因を確定しない"
-      },
-      "issue_resolution": {
-        "issue_refs": [],
-        "registered_evidence": [],
-        "pending": [
-          "今回の位置取り改善材料を確認",
-          "馬場種別変更への適応材料を確認"
-        ],
-        "summary": "課題候補の克服未確認 / 今回の位置取り改善材料を確認 / 馬場種別変更への適応材料を確認",
-        "assessment": "unknown",
-        "reason": "根拠の登録と出典内容の確認を区別する"
-      },
-      "condition_fit": {
-        "source": "runner_analysis.json",
-        "experience": {
-          "scope": "evaluated_past_races_only",
-          "evaluated_race_count": 1,
-          "excluded_race_count": 0,
-          "surface": {
-            "status": "not_observed_in_evaluated_runs",
-            "matched_race_count": 0,
-            "known_race_count": 1
-          },
-          "distance_any_surface": {
-            "status": "not_observed_in_evaluated_runs",
-            "matched_race_count": 0,
-            "known_race_count": 1
-          },
-          "surface_and_distance": {
-            "status": "not_observed_in_evaluated_runs",
-            "matched_race_count": 0,
-            "known_race_count": 1
-          },
-          "incompatibility_status": "unknown",
-          "incompatibility_reason": "条件の経験有無・着順だけでは不適性の原因を確定できない"
-        },
-        "reproduction_observations": {
-          "matched_run_count": 0,
-          "comparable_run_count": 0,
-          "runs": [],
-          "assessment": "unknown"
-        },
-        "observed_runs": [
-          {
-            "race_id": "202609040804",
-            "date": "2026-09-26",
-            "surface": "芝",
-            "distance": 1600,
-            "rank": 14,
-            "time": "1:37.6",
-            "margin": "1.1",
-            "passing": "15-15",
-            "last3f": 34.3
-          }
-        ],
-        "assessment": "unknown",
-        "pending": "条件経験と、今回能力を出せる根拠を区別する"
-      },
-      "pace_and_position": {
-        "source": "pace_analysis functions + validated runner_history.json",
-        "hypotheses": {
-          "running_style": "後方",
-          "likely_leader": false,
-          "slow_pace": "注意",
-          "middle_pace": "標準",
-          "high_pace": "プラス",
-          "pace_dependency": "前崩れ依存度高め"
-        },
-        "past_position_records": [
-          {
-            "date": "2026-09-26",
-            "race_name": "2歳新馬",
-            "passing": "15-15",
-            "first_position": 15,
-            "final_position": 15,
-            "style": "後方"
-          }
-        ],
-        "jockey": "鮫島駿",
-        "assessment": "unknown",
-        "pending": "今回の位置取りと展開別評価は仮説として確認する"
-      },
-      "track_fit": {
-        "shared_observation_ref": "race_track_observations",
-        "assessment": "unknown",
-        "pending": "当日傾向と各馬の走り方の適合を照合する"
-      },
-      "body_and_burden": {
-        "source": "race.json + previous_race_analysis.json",
-        "body_weight": "",
-        "body_weight_change": "",
-        "carried_weight": "56.0",
-        "sex_age": "牡2",
-        "previous_body_weight": 484,
-        "previous_race_id": "202609040804",
-        "assessment": "unknown",
-        "pending": "馬体・斤量単独では状態や能力発揮を判定しない"
-      }
-    },
-    {
-      "horse_id": "2024105322",
-      "horse_number": "2",
-      "horse_name": "ウインバーミリオン",
-      "previous_issues": {
-        "source": "previous_race_analysis.json",
-        "observations": {
-          "race_id": "202603030305",
-          "date": "2026-11-14",
-          "rank": 8,
-          "surface": "芝",
-          "distance": 2000,
-          "margin": "1.2",
-          "passing": "13-14-12-13",
-          "last3f": 37.6,
-          "position_observations": [
-            "後方位置依存"
-          ],
-          "margin_observations": [
-            "着差が大きい"
-          ],
-          "condition_changes": [
-            "前走は今回と異なる馬場種別"
-          ],
-          "unknowns": []
-        },
-        "issues": [],
-        "candidates": [
-          "後方位置依存",
-          "着差が大きい"
-        ],
-        "summary": "課題候補あり・克服未確認（後方位置依存、着差が大きい）",
-        "cause_assessment": "unknown",
-        "late_observation": {
-          "status": "available_for_review",
-          "source": "runner_pace_context.json",
-          "past_race_id": "202603030305",
-          "past_race_date": "2026-11-14",
-          "clock_comparison": {
-            "status": "ok",
-            "comparison_count": 16,
-            "to_last_600m_seconds": 86.5,
-            "to_last_600m_rank": 12,
-            "to_last_600m_tie_count": 2,
-            "last3f_seconds": 37.6,
+            "last3f_seconds": 39.0,
             "last3f_rank": 6
           },
           "leader_gap_at_last_600m": {
             "status": "ok",
-            "split_distance_m": 1400,
-            "horse_elapsed_seconds": 86.5,
-            "leader_elapsed_seconds": 85.4,
-            "horse_minus_leader_seconds": 1.1,
+            "split_distance_m": 1200,
+            "horse_elapsed_seconds": 77.7,
+            "leader_elapsed_seconds": 76.5,
+            "horse_minus_leader_seconds": 1.2,
             "negative_gap_within_tolerance": false,
-            "race_final_minus_preceding_seconds_per_200m": -0.1,
-            "race_delta_within_0_1_seconds_per_200m": true
+            "race_final_minus_preceding_seconds_per_200m": -0.2333,
+            "race_delta_within_0_1_seconds_per_200m": false
           },
           "gap_change": {
             "status": "ok",
-            "split_gap_to_leader_seconds": 1.1,
-            "finish_gap_to_winner_seconds": 1.2,
-            "finish_minus_split_gap_seconds": 0.1,
+            "split_gap_to_leader_seconds": 1.2,
+            "finish_gap_to_winner_seconds": 2.5,
+            "finish_minus_split_gap_seconds": 1.3,
             "direction": "widened"
           },
           "position_change": {
             "status": "ok",
-            "comparison_count": 16,
-            "to_last_600m_rank_max": 13,
-            "to_last_600m_tie_count": 2,
+            "comparison_count": 11,
+            "to_last_600m_rank_max": 10,
+            "to_last_600m_tie_count": 1,
             "direction": "gained",
-            "to_last_600m_rank": 12,
+            "to_last_600m_rank": 10,
             "last3f_rank": 6,
             "finish": 8,
-            "positions_gained": 4
-          },
-          "interpretation_status": "unknown",
-          "pending": "順位変化・時計差変化を観測し、敗因や克服は別途確認する"
-        },
-        "late_risk_check": "not_observed_in_comparison",
-        "pending": "前走の観測値だけでは敗因を確定しない"
-      },
-      "issue_resolution": {
-        "issue_refs": [],
-        "registered_evidence": [],
-        "pending": [
-          "今回の位置取り改善材料を確認",
-          "馬場種別変更への適応材料を確認"
-        ],
-        "summary": "課題候補の克服未確認 / 今回の位置取り改善材料を確認 / 馬場種別変更への適応材料を確認",
-        "assessment": "unknown",
-        "reason": "根拠の登録と出典内容の確認を区別する"
-      },
-      "condition_fit": {
-        "source": "runner_analysis.json",
-        "experience": {
-          "scope": "evaluated_past_races_only",
-          "evaluated_race_count": 1,
-          "excluded_race_count": 0,
-          "surface": {
-            "status": "not_observed_in_evaluated_runs",
-            "matched_race_count": 0,
-            "known_race_count": 1
-          },
-          "distance_any_surface": {
-            "status": "not_observed_in_evaluated_runs",
-            "matched_race_count": 0,
-            "known_race_count": 1
-          },
-          "surface_and_distance": {
-            "status": "not_observed_in_evaluated_runs",
-            "matched_race_count": 0,
-            "known_race_count": 1
-          },
-          "incompatibility_status": "unknown",
-          "incompatibility_reason": "条件の経験有無・着順だけでは不適性の原因を確定できない"
-        },
-        "reproduction_observations": {
-          "matched_run_count": 0,
-          "comparable_run_count": 0,
-          "runs": [],
-          "assessment": "unknown"
-        },
-        "observed_runs": [
-          {
-            "race_id": "202603030305",
-            "date": "2026-11-14",
-            "surface": "芝",
-            "distance": 2000,
-            "rank": 8,
-            "time": "2:04.1",
-            "margin": "1.2",
-            "passing": "13-14-12-13",
-            "last3f": 37.6
-          }
-        ],
-        "assessment": "unknown",
-        "pending": "条件経験と、今回能力を出せる根拠を区別する"
-      },
-      "pace_and_position": {
-        "source": "pace_analysis functions + validated runner_history.json",
-        "hypotheses": {
-          "running_style": "後方",
-          "likely_leader": false,
-          "slow_pace": "注意",
-          "middle_pace": "標準",
-          "high_pace": "プラス",
-          "pace_dependency": "前崩れ依存度高め"
-        },
-        "past_position_records": [
-          {
-            "date": "2026-11-14",
-            "race_name": "2歳新馬",
-            "passing": "13-14-12-13",
-            "first_position": 13,
-            "final_position": 13,
-            "style": "後方"
-          }
-        ],
-        "jockey": "菊沢",
-        "assessment": "unknown",
-        "pending": "今回の位置取りと展開別評価は仮説として確認する"
-      },
-      "track_fit": {
-        "shared_observation_ref": "race_track_observations",
-        "assessment": "unknown",
-        "pending": "当日傾向と各馬の走り方の適合を照合する"
-      },
-      "body_and_burden": {
-        "source": "race.json + previous_race_analysis.json",
-        "body_weight": "",
-        "body_weight_change": "",
-        "carried_weight": "56.0",
-        "sex_age": "牡2",
-        "previous_body_weight": 484,
-        "previous_race_id": "202603030305",
-        "assessment": "unknown",
-        "pending": "馬体・斤量単独では状態や能力発揮を判定しない"
-      }
-    },
-    {
-      "horse_id": "2024100352",
-      "horse_number": "3",
-      "horse_name": "ガーシュウィン",
-      "previous_issues": {
-        "source": "previous_race_analysis.json",
-        "observations": {
-          "race_id": "202605050402",
-          "date": "2026-11-15",
-          "rank": 17,
-          "surface": "芝",
-          "distance": 1800,
-          "margin": "3.2",
-          "passing": "4-6-7",
-          "last3f": 37.3,
-          "position_observations": [
-            "やや後方からの競馬",
-            "道中で位置を下げた"
-          ],
-          "margin_observations": [
-            "着差が大きい"
-          ],
-          "condition_changes": [
-            "前走は今回と異なる馬場種別"
-          ],
-          "unknowns": []
-        },
-        "issues": [],
-        "candidates": [
-          "やや後方からの競馬",
-          "道中で位置を下げた",
-          "着差が大きい"
-        ],
-        "summary": "課題候補あり・克服未確認（やや後方からの競馬、道中で位置を下げた、着差が大きい） / 前走終盤で順位を落とし、先頭との時計差も拡大（残り600m以降の推定）・原因と克服は未確認",
-        "cause_assessment": "unknown",
-        "late_observation": {
-          "status": "available_for_review",
-          "source": "runner_pace_context.json",
-          "past_race_id": "202605050402",
-          "past_race_date": "2026-11-15",
-          "clock_comparison": {
-            "status": "ok",
-            "comparison_count": 17,
-            "to_last_600m_seconds": 73.9,
-            "to_last_600m_rank": 8,
-            "to_last_600m_tie_count": 2,
-            "last3f_seconds": 37.3,
-            "last3f_rank": 17
-          },
-          "leader_gap_at_last_600m": {
-            "status": "ok",
-            "split_distance_m": 1200,
-            "horse_elapsed_seconds": 73.9,
-            "leader_elapsed_seconds": 73.1,
-            "horse_minus_leader_seconds": 0.8,
-            "negative_gap_within_tolerance": false,
-            "race_final_minus_preceding_seconds_per_200m": -0.5667,
-            "race_delta_within_0_1_seconds_per_200m": false
-          },
-          "gap_change": {
-            "status": "ok",
-            "split_gap_to_leader_seconds": 0.8,
-            "finish_gap_to_winner_seconds": 3.2,
-            "finish_minus_split_gap_seconds": 2.4,
-            "direction": "widened"
-          },
-          "position_change": {
-            "status": "ok",
-            "comparison_count": 17,
-            "to_last_600m_rank_max": 9,
-            "to_last_600m_tie_count": 2,
-            "direction": "lost",
-            "to_last_600m_rank": 8,
-            "last3f_rank": 17,
-            "finish": 17,
-            "positions_gained": -9
-          },
-          "interpretation_status": "unknown",
-          "pending": "順位変化・時計差変化を観測し、敗因や克服は別途確認する"
-        },
-        "late_risk_check": "position_lost_and_gap_widened",
-        "pending": "前走の観測値だけでは敗因を確定しない"
-      },
-      "issue_resolution": {
-        "issue_refs": [],
-        "registered_evidence": [],
-        "pending": [
-          "今回の位置取り改善材料を確認",
-          "馬場種別変更への適応材料を確認"
-        ],
-        "summary": "課題候補の克服未確認 / 今回の位置取り改善材料を確認 / 馬場種別変更への適応材料を確認",
-        "assessment": "unknown",
-        "reason": "根拠の登録と出典内容の確認を区別する"
-      },
-      "condition_fit": {
-        "source": "runner_analysis.json",
-        "experience": {
-          "scope": "evaluated_past_races_only",
-          "evaluated_race_count": 5,
-          "excluded_race_count": 0,
-          "surface": {
-            "status": "not_observed_in_evaluated_runs",
-            "matched_race_count": 0,
-            "known_race_count": 5
-          },
-          "distance_any_surface": {
-            "status": "observed",
-            "matched_race_count": 2,
-            "known_race_count": 5
-          },
-          "surface_and_distance": {
-            "status": "not_observed_in_evaluated_runs",
-            "matched_race_count": 0,
-            "known_race_count": 5
-          },
-          "incompatibility_status": "unknown",
-          "incompatibility_reason": "条件の経験有無・着順だけでは不適性の原因を確定できない"
-        },
-        "reproduction_observations": {
-          "matched_run_count": 0,
-          "comparable_run_count": 0,
-          "runs": [],
-          "assessment": "unknown"
-        },
-        "observed_runs": [
-          {
-            "race_id": "202605050402",
-            "date": "2026-11-15",
-            "surface": "芝",
-            "distance": 1800,
-            "rank": 17,
-            "time": "1:51.2",
-            "margin": "3.2",
-            "passing": "4-6-7",
-            "last3f": 37.3
-          },
-          {
-            "race_id": "202604040302",
-            "date": "2026-10-24",
-            "surface": "芝",
-            "distance": 1400,
-            "rank": 18,
-            "time": "1:24.5",
-            "margin": "2.2",
-            "passing": "18-18",
-            "last3f": 36.3
-          },
-          {
-            "race_id": "202602011101",
-            "date": "2026-07-18",
-            "surface": "芝",
-            "distance": 1800,
-            "rank": 4,
-            "time": "1:51.0",
-            "margin": "1.2",
-            "passing": "2-2-2-3",
-            "last3f": 36.4
-          },
-          {
-            "race_id": "202602010601",
-            "date": "2026-06-28",
-            "surface": "芝",
-            "distance": 1200,
-            "rank": 3,
-            "time": "1:11.0",
-            "margin": "0.8",
-            "passing": "7-8",
-            "last3f": 35.4
-          },
-          {
-            "race_id": "202602010205",
-            "date": "2026-06-14",
-            "surface": "芝",
-            "distance": 1000,
-            "rank": 8,
-            "time": "1:00.5",
-            "margin": "2.8",
-            "passing": "8-8",
-            "last3f": 35.5
-          }
-        ],
-        "assessment": "unknown",
-        "pending": "条件経験と、今回能力を出せる根拠を区別する"
-      },
-      "pace_and_position": {
-        "source": "pace_analysis functions + validated runner_history.json",
-        "hypotheses": {
-          "running_style": "中団後",
-          "likely_leader": false,
-          "slow_pace": "注意",
-          "middle_pace": "標準",
-          "high_pace": "プラス",
-          "pace_dependency": "位置取りの自由度あり"
-        },
-        "past_position_records": [
-          {
-            "date": "2026-11-15",
-            "race_name": "2歳未勝利",
-            "passing": "4-6-7",
-            "first_position": 4,
-            "final_position": 7,
-            "style": "中団"
-          },
-          {
-            "date": "2026-10-24",
-            "race_name": "2歳未勝利",
-            "passing": "18-18",
-            "first_position": 18,
-            "final_position": 18,
-            "style": "後方"
-          },
-          {
-            "date": "2026-07-18",
-            "race_name": "2歳未勝利",
-            "passing": "2-2-2-3",
-            "first_position": 2,
-            "final_position": 3,
-            "style": "先行"
-          },
-          {
-            "date": "2026-06-28",
-            "race_name": "2歳未勝利",
-            "passing": "7-8",
-            "first_position": 7,
-            "final_position": 8,
-            "style": "中団"
-          },
-          {
-            "date": "2026-06-14",
-            "race_name": "2歳新馬",
-            "passing": "8-8",
-            "first_position": 8,
-            "final_position": 8,
-            "style": "中団"
-          }
-        ],
-        "jockey": "▲ 河原田",
-        "assessment": "unknown",
-        "pending": "今回の位置取りと展開別評価は仮説として確認する"
-      },
-      "track_fit": {
-        "shared_observation_ref": "race_track_observations",
-        "assessment": "unknown",
-        "pending": "当日傾向と各馬の走り方の適合を照合する"
-      },
-      "body_and_burden": {
-        "source": "race.json + previous_race_analysis.json",
-        "body_weight": "",
-        "body_weight_change": "",
-        "carried_weight": "53.0",
-        "sex_age": "牡2",
-        "previous_body_weight": 440,
-        "previous_race_id": "202605050402",
-        "assessment": "unknown",
-        "pending": "馬体・斤量単独では状態や能力発揮を判定しない"
-      }
-    },
-    {
-      "horse_id": "2024106022",
-      "horse_number": "4",
-      "horse_name": "テーオータイタン",
-      "previous_issues": {
-        "source": "previous_race_analysis.json",
-        "observations": {
-          "race_id": "202608041102",
-          "date": "2026-11-01",
-          "rank": 2,
-          "surface": "ダート",
-          "distance": 1800,
-          "margin": "0.7",
-          "passing": "7-7-5-6",
-          "last3f": 38.1,
-          "position_observations": [],
-          "margin_observations": [],
-          "condition_changes": [],
-          "unknowns": []
-        },
-        "issues": [],
-        "candidates": [],
-        "summary": "明確な課題なし",
-        "cause_assessment": "unknown",
-        "late_observation": {
-          "status": "available_for_review",
-          "source": "runner_pace_context.json",
-          "past_race_id": "202608041102",
-          "past_race_date": "2026-11-01",
-          "clock_comparison": {
-            "status": "ok",
-            "comparison_count": 13,
-            "to_last_600m_seconds": 75.7,
-            "to_last_600m_rank": 6,
-            "to_last_600m_tie_count": 1,
-            "last3f_seconds": 38.1,
-            "last3f_rank": 2
-          },
-          "leader_gap_at_last_600m": {
-            "status": "ok",
-            "split_distance_m": 1200,
-            "horse_elapsed_seconds": 75.7,
-            "leader_elapsed_seconds": 75.2,
-            "horse_minus_leader_seconds": 0.5,
-            "negative_gap_within_tolerance": false,
-            "race_final_minus_preceding_seconds_per_200m": -0.2,
-            "race_delta_within_0_1_seconds_per_200m": false
-          },
-          "gap_change": {
-            "status": "ok",
-            "split_gap_to_leader_seconds": 0.5,
-            "finish_gap_to_winner_seconds": 0.7,
-            "finish_minus_split_gap_seconds": 0.2,
-            "direction": "widened"
-          },
-          "position_change": {
-            "status": "ok",
-            "comparison_count": 13,
-            "to_last_600m_rank_max": 6,
-            "to_last_600m_tie_count": 1,
-            "direction": "gained",
-            "to_last_600m_rank": 6,
-            "last3f_rank": 2,
-            "finish": 2,
-            "positions_gained": 4
-          },
-          "interpretation_status": "unknown",
-          "pending": "順位変化・時計差変化を観測し、敗因や克服は別途確認する"
-        },
-        "late_risk_check": "not_observed_in_comparison",
-        "pending": "前走の観測値だけでは敗因を確定しない"
-      },
-      "issue_resolution": {
-        "issue_refs": [],
-        "registered_evidence": [],
-        "pending": [],
-        "summary": "客観データ上の明確な克服材料なし",
-        "assessment": "unknown",
-        "reason": "根拠の登録と出典内容の確認を区別する"
-      },
-      "condition_fit": {
-        "source": "runner_analysis.json",
-        "experience": {
-          "scope": "evaluated_past_races_only",
-          "evaluated_race_count": 2,
-          "excluded_race_count": 0,
-          "surface": {
-            "status": "observed",
-            "matched_race_count": 2,
-            "known_race_count": 2
-          },
-          "distance_any_surface": {
-            "status": "observed",
-            "matched_race_count": 2,
-            "known_race_count": 2
-          },
-          "surface_and_distance": {
-            "status": "observed",
-            "matched_race_count": 2,
-            "known_race_count": 2
-          },
-          "incompatibility_status": "unknown",
-          "incompatibility_reason": "条件の経験有無・着順だけでは不適性の原因を確定できない"
-        },
-        "reproduction_observations": {
-          "matched_run_count": 2,
-          "comparable_run_count": 2,
-          "runs": [
-            {
-              "race_id": "202608041102",
-              "date": "2026-11-01",
-              "race_name": "2歳未勝利",
-              "meeting": "京都",
-              "track_condition": "稍重",
-              "finish": 2,
-              "source_pace_code": "M",
-              "comparison": {
-                "status": "available_for_review",
-                "source": "runner_pace_context.json",
-                "past_race_id": "202608041102",
-                "past_race_date": "2026-11-01",
-                "clock_comparison": {
-                  "status": "ok",
-                  "comparison_count": 13,
-                  "to_last_600m_seconds": 75.7,
-                  "to_last_600m_rank": 6,
-                  "to_last_600m_tie_count": 1,
-                  "last3f_seconds": 38.1,
-                  "last3f_rank": 2
-                },
-                "leader_gap_at_last_600m": {
-                  "status": "ok",
-                  "split_distance_m": 1200,
-                  "horse_elapsed_seconds": 75.7,
-                  "leader_elapsed_seconds": 75.2,
-                  "horse_minus_leader_seconds": 0.5,
-                  "negative_gap_within_tolerance": false,
-                  "race_final_minus_preceding_seconds_per_200m": -0.2,
-                  "race_delta_within_0_1_seconds_per_200m": false
-                },
-                "gap_change": {
-                  "status": "ok",
-                  "split_gap_to_leader_seconds": 0.5,
-                  "finish_gap_to_winner_seconds": 0.7,
-                  "finish_minus_split_gap_seconds": 0.2,
-                  "direction": "widened"
-                },
-                "position_change": {
-                  "status": "ok",
-                  "comparison_count": 13,
-                  "to_last_600m_rank_max": 6,
-                  "to_last_600m_tie_count": 1,
-                  "direction": "gained",
-                  "to_last_600m_rank": 6,
-                  "last3f_rank": 2,
-                  "finish": 2,
-                  "positions_gained": 4
-                },
-                "interpretation_status": "unknown",
-                "pending": "順位変化・時計差変化を観測し、敗因や克服は別途確認する"
-              }
-            },
-            {
-              "race_id": "202608040504",
-              "date": "2026-10-12",
-              "race_name": "2歳新馬",
-              "meeting": "京都",
-              "track_condition": "良",
-              "finish": 9,
-              "source_pace_code": "M",
-              "comparison": {
-                "status": "available_for_review",
-                "source": "runner_pace_context.json",
-                "past_race_id": "202608040504",
-                "past_race_date": "2026-10-12",
-                "clock_comparison": {
-                  "status": "ok",
-                  "comparison_count": 16,
-                  "to_last_600m_seconds": 77.0,
-                  "to_last_600m_rank": 11,
-                  "to_last_600m_tie_count": 2,
-                  "last3f_seconds": 38.4,
-                  "last3f_rank": 7
-                },
-                "leader_gap_at_last_600m": {
-                  "status": "ok",
-                  "split_distance_m": 1200,
-                  "horse_elapsed_seconds": 77.0,
-                  "leader_elapsed_seconds": 75.8,
-                  "horse_minus_leader_seconds": 1.2,
-                  "negative_gap_within_tolerance": false,
-                  "race_final_minus_preceding_seconds_per_200m": -0.2667,
-                  "race_delta_within_0_1_seconds_per_200m": false
-                },
-                "gap_change": {
-                  "status": "ok",
-                  "split_gap_to_leader_seconds": 1.2,
-                  "finish_gap_to_winner_seconds": 1.8,
-                  "finish_minus_split_gap_seconds": 0.6,
-                  "direction": "widened"
-                },
-                "position_change": {
-                  "status": "ok",
-                  "comparison_count": 16,
-                  "to_last_600m_rank_max": 12,
-                  "to_last_600m_tie_count": 2,
-                  "direction": "gained",
-                  "to_last_600m_rank": 11,
-                  "last3f_rank": 7,
-                  "finish": 9,
-                  "positions_gained": 2
-                },
-                "interpretation_status": "unknown",
-                "pending": "順位変化・時計差変化を観測し、敗因や克服は別途確認する"
-              }
-            }
-          ],
-          "assessment": "unknown"
-        },
-        "observed_runs": [
-          {
-            "race_id": "202608041102",
-            "date": "2026-11-01",
-            "surface": "ダート",
-            "distance": 1800,
-            "rank": 2,
-            "time": "1:53.8",
-            "margin": "0.7",
-            "passing": "7-7-5-6",
-            "last3f": 38.1
-          },
-          {
-            "race_id": "202608040504",
-            "date": "2026-10-12",
-            "surface": "ダート",
-            "distance": 1800,
-            "rank": 9,
-            "time": "1:55.4",
-            "margin": "1.8",
-            "passing": "9-11-11-11",
-            "last3f": 38.4
-          }
-        ],
-        "assessment": "unknown",
-        "pending": "条件経験と、今回能力を出せる根拠を区別する"
-      },
-      "pace_and_position": {
-        "source": "pace_analysis functions + validated runner_history.json",
-        "hypotheses": {
-          "running_style": "後方",
-          "likely_leader": false,
-          "slow_pace": "注意",
-          "middle_pace": "標準",
-          "high_pace": "プラス",
-          "pace_dependency": "位置取りの自由度あり"
-        },
-        "past_position_records": [
-          {
-            "date": "2026-11-01",
-            "race_name": "2歳未勝利",
-            "passing": "7-7-5-6",
-            "first_position": 7,
-            "final_position": 6,
-            "style": "中団"
-          },
-          {
-            "date": "2026-10-12",
-            "race_name": "2歳新馬",
-            "passing": "9-11-11-11",
-            "first_position": 9,
-            "final_position": 11,
-            "style": "後方"
-          }
-        ],
-        "jockey": "西村淳",
-        "assessment": "unknown",
-        "pending": "今回の位置取りと展開別評価は仮説として確認する"
-      },
-      "track_fit": {
-        "shared_observation_ref": "race_track_observations",
-        "assessment": "unknown",
-        "pending": "当日傾向と各馬の走り方の適合を照合する"
-      },
-      "body_and_burden": {
-        "source": "race.json + previous_race_analysis.json",
-        "body_weight": "",
-        "body_weight_change": "",
-        "carried_weight": "56.0",
-        "sex_age": "牡2",
-        "previous_body_weight": 542,
-        "previous_race_id": "202608041102",
-        "assessment": "unknown",
-        "pending": "馬体・斤量単独では状態や能力発揮を判定しない"
-      }
-    },
-    {
-      "horse_id": "2024105980",
-      "horse_number": "5",
-      "horse_name": "ノーブルグランツ",
-      "previous_issues": {
-        "source": "previous_race_analysis.json",
-        "observations": {
-          "race_id": "202605040402",
-          "date": "2026-10-11",
-          "rank": 9,
-          "surface": "芝",
-          "distance": 1600,
-          "margin": "1.7",
-          "passing": "6-6",
-          "last3f": 36.0,
-          "position_observations": [],
-          "margin_observations": [
-            "着差が大きい"
-          ],
-          "condition_changes": [
-            "前走は今回と異なる馬場種別"
-          ],
-          "unknowns": []
-        },
-        "issues": [],
-        "candidates": [],
-        "summary": "前走課題は未確認 / 前走終盤で順位を落とし、先頭との時計差も拡大（残り600m以降の推定）・原因と克服は未確認",
-        "cause_assessment": "unknown",
-        "late_observation": {
-          "status": "available_for_review",
-          "source": "runner_pace_context.json",
-          "past_race_id": "202605040402",
-          "past_race_date": "2026-10-11",
-          "clock_comparison": {
-            "status": "ok",
-            "comparison_count": 12,
-            "to_last_600m_seconds": 60.0,
-            "to_last_600m_rank": 6,
-            "to_last_600m_tie_count": 2,
-            "last3f_seconds": 36.0,
-            "last3f_rank": 8
-          },
-          "leader_gap_at_last_600m": {
-            "status": "ok",
-            "split_distance_m": 1000,
-            "horse_elapsed_seconds": 60.0,
-            "leader_elapsed_seconds": 59.4,
-            "horse_minus_leader_seconds": 0.6,
-            "negative_gap_within_tolerance": false,
-            "race_final_minus_preceding_seconds_per_200m": -0.3333,
-            "race_delta_within_0_1_seconds_per_200m": false
-          },
-          "gap_change": {
-            "status": "ok",
-            "split_gap_to_leader_seconds": 0.6,
-            "finish_gap_to_winner_seconds": 1.7,
-            "finish_minus_split_gap_seconds": 1.1,
-            "direction": "widened"
-          },
-          "position_change": {
-            "status": "ok",
-            "comparison_count": 12,
-            "to_last_600m_rank_max": 7,
-            "to_last_600m_tie_count": 2,
-            "direction": "lost",
-            "to_last_600m_rank": 6,
-            "last3f_rank": 8,
-            "finish": 9,
-            "positions_gained": -3
-          },
-          "interpretation_status": "unknown",
-          "pending": "順位変化・時計差変化を観測し、敗因や克服は別途確認する"
-        },
-        "late_risk_check": "position_lost_and_gap_widened",
-        "pending": "前走の観測値だけでは敗因を確定しない"
-      },
-      "issue_resolution": {
-        "issue_refs": [],
-        "registered_evidence": [],
-        "pending": [
-          "馬場種別変更への適応材料を確認"
-        ],
-        "summary": "馬場種別変更への適応材料を確認",
-        "assessment": "unknown",
-        "reason": "根拠の登録と出典内容の確認を区別する"
-      },
-      "condition_fit": {
-        "source": "runner_analysis.json",
-        "experience": {
-          "scope": "evaluated_past_races_only",
-          "evaluated_race_count": 2,
-          "excluded_race_count": 0,
-          "surface": {
-            "status": "not_observed_in_evaluated_runs",
-            "matched_race_count": 0,
-            "known_race_count": 2
-          },
-          "distance_any_surface": {
-            "status": "observed",
-            "matched_race_count": 1,
-            "known_race_count": 2
-          },
-          "surface_and_distance": {
-            "status": "not_observed_in_evaluated_runs",
-            "matched_race_count": 0,
-            "known_race_count": 2
-          },
-          "incompatibility_status": "unknown",
-          "incompatibility_reason": "条件の経験有無・着順だけでは不適性の原因を確定できない"
-        },
-        "reproduction_observations": {
-          "matched_run_count": 0,
-          "comparable_run_count": 0,
-          "runs": [],
-          "assessment": "unknown"
-        },
-        "observed_runs": [
-          {
-            "race_id": "202605040402",
-            "date": "2026-10-11",
-            "surface": "芝",
-            "distance": 1600,
-            "rank": 9,
-            "time": "1:36.0",
-            "margin": "1.7",
-            "passing": "6-6",
-            "last3f": 36.0
-          },
-          {
-            "race_id": "202603020305",
-            "date": "2026-07-04",
-            "surface": "芝",
-            "distance": 1800,
-            "rank": 9,
-            "time": "1:50.8",
-            "margin": "1.8",
-            "passing": "1-1-1-1",
-            "last3f": 37.6
-          }
-        ],
-        "assessment": "unknown",
-        "pending": "条件経験と、今回能力を出せる根拠を区別する"
-      },
-      "pace_and_position": {
-        "source": "pace_analysis functions + validated runner_history.json",
-        "hypotheses": {
-          "running_style": "逃げ",
-          "likely_leader": true,
-          "slow_pace": "プラス",
-          "middle_pace": "標準",
-          "high_pace": "注意",
-          "pace_dependency": "位置取りの自由度あり"
-        },
-        "past_position_records": [
-          {
-            "date": "2026-10-11",
-            "race_name": "2歳未勝利",
-            "passing": "6-6",
-            "first_position": 6,
-            "final_position": 6,
-            "style": "中団"
-          },
-          {
-            "date": "2026-07-04",
-            "race_name": "2歳新馬",
-            "passing": "1-1-1-1",
-            "first_position": 1,
-            "final_position": 1,
-            "style": "逃げ"
-          }
-        ],
-        "jockey": "佐々木",
-        "assessment": "unknown",
-        "pending": "今回の位置取りと展開別評価は仮説として確認する"
-      },
-      "track_fit": {
-        "shared_observation_ref": "race_track_observations",
-        "assessment": "unknown",
-        "pending": "当日傾向と各馬の走り方の適合を照合する"
-      },
-      "body_and_burden": {
-        "source": "race.json + previous_race_analysis.json",
-        "body_weight": "",
-        "body_weight_change": "",
-        "carried_weight": "56.0",
-        "sex_age": "牡2",
-        "previous_body_weight": 494,
-        "previous_race_id": "202605040402",
-        "assessment": "unknown",
-        "pending": "馬体・斤量単独では状態や能力発揮を判定しない"
-      }
-    },
-    {
-      "horse_id": "2024105225",
-      "horse_number": "6",
-      "horse_name": "キミヘノメロディー",
-      "previous_issues": {
-        "source": "previous_race_analysis.json",
-        "observations": {
-          "race_id": "202605050303",
-          "date": "2026-11-14",
-          "rank": 8,
-          "surface": "ダート",
-          "distance": 1600,
-          "margin": "1.6",
-          "passing": "10-9",
-          "last3f": 38.0,
-          "position_observations": [
-            "やや後方からの競馬"
-          ],
-          "margin_observations": [
-            "着差が大きい"
-          ],
-          "condition_changes": [],
-          "unknowns": []
-        },
-        "issues": [],
-        "candidates": [
-          "やや後方からの競馬",
-          "着差が大きい"
-        ],
-        "summary": "課題候補あり・克服未確認（やや後方からの競馬、着差が大きい）",
-        "cause_assessment": "unknown",
-        "late_observation": {
-          "status": "available_for_review",
-          "source": "runner_pace_context.json",
-          "past_race_id": "202605050303",
-          "past_race_date": "2026-11-14",
-          "clock_comparison": {
-            "status": "ok",
-            "comparison_count": 14,
-            "to_last_600m_seconds": 62.0,
-            "to_last_600m_rank": 9,
-            "to_last_600m_tie_count": 1,
-            "last3f_seconds": 38.0,
-            "last3f_rank": 6
-          },
-          "leader_gap_at_last_600m": {
-            "status": "ok",
-            "split_distance_m": 1000,
-            "horse_elapsed_seconds": 62.0,
-            "leader_elapsed_seconds": 61.2,
-            "horse_minus_leader_seconds": 0.8,
-            "negative_gap_within_tolerance": false,
-            "race_final_minus_preceding_seconds_per_200m": -0.1667,
-            "race_delta_within_0_1_seconds_per_200m": false
-          },
-          "gap_change": {
-            "status": "ok",
-            "split_gap_to_leader_seconds": 0.8,
-            "finish_gap_to_winner_seconds": 1.6,
-            "finish_minus_split_gap_seconds": 0.8,
-            "direction": "widened"
-          },
-          "position_change": {
-            "status": "ok",
-            "comparison_count": 14,
-            "to_last_600m_rank_max": 9,
-            "to_last_600m_tie_count": 1,
-            "direction": "gained",
-            "to_last_600m_rank": 9,
-            "last3f_rank": 6,
-            "finish": 8,
-            "positions_gained": 1
+            "positions_gained": 2
           },
           "interpretation_status": "unknown",
           "pending": "順位変化・時計差変化を観測し、敗因や克服は別途確認する"
@@ -1242,76 +140,207 @@
         "source": "runner_analysis.json",
         "experience": {
           "scope": "evaluated_past_races_only",
-          "evaluated_race_count": 4,
+          "evaluated_race_count": 6,
           "excluded_race_count": 0,
           "surface": {
             "status": "observed",
-            "matched_race_count": 2,
-            "known_race_count": 4
+            "matched_race_count": 6,
+            "known_race_count": 6
           },
           "distance_any_surface": {
-            "status": "not_observed_in_evaluated_runs",
-            "matched_race_count": 0,
-            "known_race_count": 4
+            "status": "observed",
+            "matched_race_count": 2,
+            "known_race_count": 6
           },
           "surface_and_distance": {
-            "status": "not_observed_in_evaluated_runs",
-            "matched_race_count": 0,
-            "known_race_count": 4
+            "status": "observed",
+            "matched_race_count": 2,
+            "known_race_count": 6
           },
           "incompatibility_status": "unknown",
           "incompatibility_reason": "条件の経験有無・着順だけでは不適性の原因を確定できない"
         },
         "reproduction_observations": {
-          "matched_run_count": 0,
-          "comparable_run_count": 0,
-          "runs": [],
+          "matched_run_count": 2,
+          "comparable_run_count": 2,
+          "runs": [
+            {
+              "race_id": "202607040201",
+              "date": "2026/12/06",
+              "race_name": "2歳未勝利",
+              "meeting": "4中京2",
+              "track_condition": "",
+              "finish": 8,
+              "source_pace_code": "M",
+              "comparison": {
+                "status": "available_for_review",
+                "source": "runner_pace_context.json",
+                "past_race_id": "202607040201",
+                "past_race_date": "2026-12-06",
+                "clock_comparison": {
+                  "status": "ok",
+                  "comparison_count": 11,
+                  "to_last_600m_seconds": 77.7,
+                  "to_last_600m_rank": 10,
+                  "to_last_600m_tie_count": 1,
+                  "last3f_seconds": 39.0,
+                  "last3f_rank": 6
+                },
+                "leader_gap_at_last_600m": {
+                  "status": "ok",
+                  "split_distance_m": 1200,
+                  "horse_elapsed_seconds": 77.7,
+                  "leader_elapsed_seconds": 76.5,
+                  "horse_minus_leader_seconds": 1.2,
+                  "negative_gap_within_tolerance": false,
+                  "race_final_minus_preceding_seconds_per_200m": -0.2333,
+                  "race_delta_within_0_1_seconds_per_200m": false
+                },
+                "gap_change": {
+                  "status": "ok",
+                  "split_gap_to_leader_seconds": 1.2,
+                  "finish_gap_to_winner_seconds": 2.5,
+                  "finish_minus_split_gap_seconds": 1.3,
+                  "direction": "widened"
+                },
+                "position_change": {
+                  "status": "ok",
+                  "comparison_count": 11,
+                  "to_last_600m_rank_max": 10,
+                  "to_last_600m_tie_count": 1,
+                  "direction": "gained",
+                  "to_last_600m_rank": 10,
+                  "last3f_rank": 6,
+                  "finish": 8,
+                  "positions_gained": 2
+                },
+                "interpretation_status": "unknown",
+                "pending": "順位変化・時計差変化を観測し、敗因や克服は別途確認する"
+              }
+            },
+            {
+              "race_id": "202609040903",
+              "date": "2026/09/27",
+              "race_name": "2歳未勝利",
+              "meeting": "4阪神9",
+              "track_condition": "",
+              "finish": 8,
+              "source_pace_code": "M",
+              "comparison": {
+                "status": "available_for_review",
+                "source": "runner_pace_context.json",
+                "past_race_id": "202609040903",
+                "past_race_date": "2026-09-27",
+                "clock_comparison": {
+                  "status": "ok",
+                  "comparison_count": 9,
+                  "to_last_600m_seconds": 77.2,
+                  "to_last_600m_rank": 8,
+                  "to_last_600m_tie_count": 1,
+                  "last3f_seconds": 41.6,
+                  "last3f_rank": 9
+                },
+                "leader_gap_at_last_600m": {
+                  "status": "ok",
+                  "split_distance_m": 1200,
+                  "horse_elapsed_seconds": 77.2,
+                  "leader_elapsed_seconds": 76.4,
+                  "horse_minus_leader_seconds": 0.8,
+                  "negative_gap_within_tolerance": false,
+                  "race_final_minus_preceding_seconds_per_200m": -0.2667,
+                  "race_delta_within_0_1_seconds_per_200m": false
+                },
+                "gap_change": {
+                  "status": "ok",
+                  "split_gap_to_leader_seconds": 0.8,
+                  "finish_gap_to_winner_seconds": 4.7,
+                  "finish_minus_split_gap_seconds": 3.9,
+                  "direction": "widened"
+                },
+                "position_change": {
+                  "status": "ok",
+                  "comparison_count": 9,
+                  "to_last_600m_rank_max": 8,
+                  "to_last_600m_tie_count": 1,
+                  "direction": "unchanged",
+                  "to_last_600m_rank": 8,
+                  "last3f_rank": 9,
+                  "finish": 8,
+                  "positions_gained": 0
+                },
+                "interpretation_status": "unknown",
+                "pending": "順位変化・時計差変化を観測し、敗因や克服は別途確認する"
+              }
+            }
+          ],
           "assessment": "unknown"
         },
         "observed_runs": [
           {
-            "race_id": "202605050303",
-            "date": "2026-11-14",
+            "race_id": "202607040201",
+            "date": "2026/12/06",
             "surface": "ダート",
-            "distance": 1600,
+            "distance": 1800,
             "rank": 8,
-            "time": "1:40.0",
-            "margin": "1.6",
-            "passing": "10-9",
-            "last3f": 38.0
+            "time": "1:56.7",
+            "margin": "2.5",
+            "passing": "9-9-10-10",
+            "last3f": 39.0
           },
           {
-            "race_id": "202605041102",
-            "date": "2026-11-01",
+            "race_id": "202650111810",
+            "date": "2026/11/18",
+            "surface": "ダート",
+            "distance": 1400,
+            "rank": 3,
+            "time": "1:33.4",
+            "margin": "1.3",
+            "passing": "5-5-4-5",
+            "last3f": 41.8
+          },
+          {
+            "race_id": "202609040903",
+            "date": "2026/09/27",
+            "surface": "ダート",
+            "distance": 1800,
+            "rank": 8,
+            "time": "1:58.8",
+            "margin": "4.7",
+            "passing": "5-6-8-8",
+            "last3f": 41.6
+          },
+          {
+            "race_id": "202609040401",
+            "date": "2026/09/13",
             "surface": "ダート",
             "distance": 1400,
             "rank": 9,
-            "time": "1:27.4",
-            "margin": "1.5",
-            "passing": "13-13",
-            "last3f": 37.5
+            "time": "1:30.1",
+            "margin": "2.9",
+            "passing": "10-9",
+            "last3f": 40.5
           },
           {
-            "race_id": "202604020401",
-            "date": "2026-08-02",
-            "surface": "芝",
-            "distance": 1600,
-            "rank": 12,
-            "time": "1:36.3",
-            "margin": "2.0",
+            "race_id": "202602010901",
+            "date": "2026/07/11",
+            "surface": "ダート",
+            "distance": 1000,
+            "rank": 8,
+            "time": "1:01.2",
+            "margin": "2.1",
             "passing": "10-10",
-            "last3f": 34.9
+            "last3f": 36.2
           },
           {
-            "race_id": "202603020806",
-            "date": "2026-07-19",
-            "surface": "芝",
-            "distance": 1200,
-            "rank": 10,
-            "time": "1:12.4",
-            "margin": "1.9",
-            "passing": "13-11",
-            "last3f": 35.9
+            "race_id": "202602010306",
+            "date": "2026/06/20",
+            "surface": "ダート",
+            "distance": 1000,
+            "rank": 9,
+            "time": "1:02.8",
+            "margin": "3.6",
+            "passing": "3-7",
+            "last3f": 38.7
           }
         ],
         "assessment": "unknown",
@@ -1325,11 +354,35 @@
           "slow_pace": "注意",
           "middle_pace": "標準",
           "high_pace": "プラス",
-          "pace_dependency": "前崩れ依存度高め"
+          "pace_dependency": "位置取りの自由度あり"
         },
         "past_position_records": [
           {
-            "date": "2026-11-14",
+            "date": "2026/12/06",
+            "race_name": "2歳未勝利",
+            "passing": "9-9-10-10",
+            "first_position": 9,
+            "final_position": 10,
+            "style": "後方"
+          },
+          {
+            "date": "2026/11/18",
+            "race_name": "JRA交流水晶山特別",
+            "passing": "5-5-4-5",
+            "first_position": 5,
+            "final_position": 5,
+            "style": "中団"
+          },
+          {
+            "date": "2026/09/27",
+            "race_name": "2歳未勝利",
+            "passing": "5-6-8-8",
+            "first_position": 5,
+            "final_position": 8,
+            "style": "中団"
+          },
+          {
+            "date": "2026/09/13",
             "race_name": "2歳未勝利",
             "passing": "10-9",
             "first_position": 10,
@@ -1337,15 +390,7 @@
             "style": "後方"
           },
           {
-            "date": "2026-11-01",
-            "race_name": "2歳未勝利",
-            "passing": "13-13",
-            "first_position": 13,
-            "final_position": 13,
-            "style": "後方"
-          },
-          {
-            "date": "2026-08-02",
+            "date": "2026/07/11",
             "race_name": "2歳未勝利",
             "passing": "10-10",
             "first_position": 10,
@@ -1353,15 +398,15 @@
             "style": "後方"
           },
           {
-            "date": "2026-07-19",
+            "date": "2026/06/20",
             "race_name": "2歳新馬",
-            "passing": "13-11",
-            "first_position": 13,
-            "final_position": 11,
-            "style": "後方"
+            "passing": "3-7",
+            "first_position": 3,
+            "final_position": 7,
+            "style": "中団"
           }
         ],
-        "jockey": "▲ 水沼",
+        "jockey": "▲ 和田陽",
         "assessment": "unknown",
         "pending": "今回の位置取りと展開別評価は仮説として確認する"
       },
@@ -1372,32 +417,34 @@
       },
       "body_and_burden": {
         "source": "race.json + previous_race_analysis.json",
-        "body_weight": "",
-        "body_weight_change": "",
+        "body_weight": "470",
+        "body_weight_change": "-6",
         "carried_weight": "53.0",
         "sex_age": "牡2",
-        "previous_body_weight": 482,
-        "previous_race_id": "202605050303",
+        "previous_body_weight": 476,
+        "previous_race_id": "202607040201",
         "assessment": "unknown",
         "pending": "馬体・斤量単独では状態や能力発揮を判定しない"
       }
     },
     {
-      "horse_id": "2024105454",
-      "horse_number": "7",
-      "horse_name": "テングカゼ",
+      "horse_id": "2024104753",
+      "horse_number": "2",
+      "horse_name": "サクシードシチー",
       "previous_issues": {
         "source": "previous_race_analysis.json",
         "observations": {
-          "race_id": "202605050604",
-          "date": "2026-11-23",
-          "rank": 10,
+          "race_id": "202605040901",
+          "date": "2026/10/25",
+          "rank": 12,
           "surface": "ダート",
           "distance": 1600,
-          "margin": "2.6",
-          "passing": "7-6",
-          "last3f": 39.0,
-          "position_observations": [],
+          "margin": "3.2",
+          "passing": "9-8",
+          "last3f": 40.3,
+          "position_observations": [
+            "やや後方からの競馬"
+          ],
           "margin_observations": [
             "着差が大きい"
           ],
@@ -1405,49 +452,52 @@
           "unknowns": []
         },
         "issues": [],
-        "candidates": [],
-        "summary": "前走課題は未確認 / 前走終盤で順位を落とし、先頭との時計差も拡大（残り600m以降の推定）・原因と克服は未確認",
+        "candidates": [
+          "やや後方からの競馬",
+          "着差が大きい"
+        ],
+        "summary": "課題候補あり・克服未確認（やや後方からの競馬、着差が大きい） / 前走終盤で順位を落とし、先頭との時計差も拡大（残り600m以降の推定）・原因と克服は未確認",
         "cause_assessment": "unknown",
         "late_observation": {
           "status": "available_for_review",
           "source": "runner_pace_context.json",
-          "past_race_id": "202605050604",
-          "past_race_date": "2026-11-23",
+          "past_race_id": "202605040901",
+          "past_race_date": "2026-10-25",
           "clock_comparison": {
             "status": "ok",
-            "comparison_count": 14,
-            "to_last_600m_seconds": 62.4,
-            "to_last_600m_rank": 7,
+            "comparison_count": 16,
+            "to_last_600m_seconds": 62.1,
+            "to_last_600m_rank": 9,
             "to_last_600m_tie_count": 2,
-            "last3f_seconds": 39.0,
-            "last3f_rank": 10
+            "last3f_seconds": 40.3,
+            "last3f_rank": 12
           },
           "leader_gap_at_last_600m": {
             "status": "ok",
             "split_distance_m": 1000,
-            "horse_elapsed_seconds": 62.4,
-            "leader_elapsed_seconds": 62.0,
-            "horse_minus_leader_seconds": 0.4,
+            "horse_elapsed_seconds": 62.1,
+            "leader_elapsed_seconds": 61.2,
+            "horse_minus_leader_seconds": 0.9,
             "negative_gap_within_tolerance": false,
-            "race_final_minus_preceding_seconds_per_200m": -0.4667,
-            "race_delta_within_0_1_seconds_per_200m": false
+            "race_final_minus_preceding_seconds_per_200m": 0.0667,
+            "race_delta_within_0_1_seconds_per_200m": true
           },
           "gap_change": {
             "status": "ok",
-            "split_gap_to_leader_seconds": 0.4,
-            "finish_gap_to_winner_seconds": 2.6,
-            "finish_minus_split_gap_seconds": 2.2,
+            "split_gap_to_leader_seconds": 0.9,
+            "finish_gap_to_winner_seconds": 3.2,
+            "finish_minus_split_gap_seconds": 2.3,
             "direction": "widened"
           },
           "position_change": {
             "status": "ok",
-            "comparison_count": 14,
-            "to_last_600m_rank_max": 8,
+            "comparison_count": 16,
+            "to_last_600m_rank_max": 10,
             "to_last_600m_tie_count": 2,
             "direction": "lost",
-            "to_last_600m_rank": 7,
-            "last3f_rank": 10,
-            "finish": 10,
+            "to_last_600m_rank": 9,
+            "last3f_rank": 12,
+            "finish": 12,
             "positions_gained": -3
           },
           "interpretation_status": "unknown",
@@ -1459,8 +509,10 @@
       "issue_resolution": {
         "issue_refs": [],
         "registered_evidence": [],
-        "pending": [],
-        "summary": "客観データ上の明確な克服材料なし",
+        "pending": [
+          "今回の位置取り改善材料を確認"
+        ],
+        "summary": "課題候補の克服未確認 / 今回の位置取り改善材料を確認",
         "assessment": "unknown",
         "reason": "根拠の登録と出典内容の確認を区別する"
       },
@@ -1468,314 +520,109 @@
         "source": "runner_analysis.json",
         "experience": {
           "scope": "evaluated_past_races_only",
-          "evaluated_race_count": 5,
+          "evaluated_race_count": 2,
           "excluded_race_count": 0,
           "surface": {
-            "status": "observed",
-            "matched_race_count": 1,
-            "known_race_count": 5
-          },
-          "distance_any_surface": {
             "status": "observed",
             "matched_race_count": 2,
-            "known_race_count": 5
-          },
-          "surface_and_distance": {
-            "status": "not_observed_in_evaluated_runs",
-            "matched_race_count": 0,
-            "known_race_count": 5
-          },
-          "incompatibility_status": "unknown",
-          "incompatibility_reason": "条件の経験有無・着順だけでは不適性の原因を確定できない"
-        },
-        "reproduction_observations": {
-          "matched_run_count": 0,
-          "comparable_run_count": 0,
-          "runs": [],
-          "assessment": "unknown"
-        },
-        "observed_runs": [
-          {
-            "race_id": "202605050604",
-            "date": "2026-11-23",
-            "surface": "ダート",
-            "distance": 1600,
-            "rank": 10,
-            "time": "1:41.4",
-            "margin": "2.6",
-            "passing": "7-6",
-            "last3f": 39.0
-          },
-          {
-            "race_id": "202605050104",
-            "date": "2026-11-07",
-            "surface": "芝",
-            "distance": 1800,
-            "rank": 10,
-            "time": "1:50.6",
-            "margin": "2.1",
-            "passing": "4-4-4",
-            "last3f": 35.3
-          },
-          {
-            "race_id": "202605040903",
-            "date": "2026-10-25",
-            "surface": "芝",
-            "distance": 1600,
-            "rank": 11,
-            "time": "1:37.6",
-            "margin": "2.6",
-            "passing": "12-12",
-            "last3f": 35.6
-          },
-          {
-            "race_id": "202605040503",
-            "date": "2026-10-12",
-            "surface": "芝",
-            "distance": 1800,
-            "rank": 7,
-            "time": "1:49.8",
-            "margin": "0.9",
-            "passing": "7-8-8",
-            "last3f": 35.8
-          },
-          {
-            "race_id": "202609040508",
-            "date": "2026-09-19",
-            "surface": "芝",
-            "distance": 1600,
-            "rank": 5,
-            "time": "1:36.8",
-            "margin": "1.6",
-            "passing": "5-5",
-            "last3f": 33.8
-          }
-        ],
-        "assessment": "unknown",
-        "pending": "条件経験と、今回能力を出せる根拠を区別する"
-      },
-      "pace_and_position": {
-        "source": "pace_analysis functions + validated runner_history.json",
-        "hypotheses": {
-          "running_style": "中団後",
-          "likely_leader": false,
-          "slow_pace": "注意",
-          "middle_pace": "標準",
-          "high_pace": "プラス",
-          "pace_dependency": "位置取りの自由度あり"
-        },
-        "past_position_records": [
-          {
-            "date": "2026-11-23",
-            "race_name": "2歳未勝利",
-            "passing": "7-6",
-            "first_position": 7,
-            "final_position": 6,
-            "style": "中団"
-          },
-          {
-            "date": "2026-11-07",
-            "race_name": "2歳未勝利",
-            "passing": "4-4-4",
-            "first_position": 4,
-            "final_position": 4,
-            "style": "先行"
-          },
-          {
-            "date": "2026-10-25",
-            "race_name": "2歳未勝利",
-            "passing": "12-12",
-            "first_position": 12,
-            "final_position": 12,
-            "style": "後方"
-          },
-          {
-            "date": "2026-10-12",
-            "race_name": "2歳未勝利",
-            "passing": "7-8-8",
-            "first_position": 7,
-            "final_position": 8,
-            "style": "中団"
-          },
-          {
-            "date": "2026-09-19",
-            "race_name": "野路菊S OP",
-            "passing": "5-5",
-            "first_position": 5,
-            "final_position": 5,
-            "style": "中団"
-          }
-        ],
-        "jockey": "的場",
-        "assessment": "unknown",
-        "pending": "今回の位置取りと展開別評価は仮説として確認する"
-      },
-      "track_fit": {
-        "shared_observation_ref": "race_track_observations",
-        "assessment": "unknown",
-        "pending": "当日傾向と各馬の走り方の適合を照合する"
-      },
-      "body_and_burden": {
-        "source": "race.json + previous_race_analysis.json",
-        "body_weight": "",
-        "body_weight_change": "",
-        "carried_weight": "56.0",
-        "sex_age": "牡2",
-        "previous_body_weight": 476,
-        "previous_race_id": "202605050604",
-        "assessment": "unknown",
-        "pending": "馬体・斤量単独では状態や能力発揮を判定しない"
-      }
-    },
-    {
-      "horse_id": "2024106944",
-      "horse_number": "8",
-      "horse_name": "メモリアデルレ",
-      "previous_issues": {
-        "source": "previous_race_analysis.json",
-        "observations": {
-          "race_id": "202607030301",
-          "date": "2026-08-29",
-          "rank": 6,
-          "surface": "芝",
-          "distance": 2000,
-          "margin": "1.0",
-          "passing": "5-4-4-4",
-          "last3f": 35.4,
-          "position_observations": [],
-          "margin_observations": [
-            "着差が大きい"
-          ],
-          "condition_changes": [
-            "前走は今回と異なる馬場種別"
-          ],
-          "unknowns": []
-        },
-        "issues": [],
-        "candidates": [],
-        "summary": "前走課題は未確認",
-        "cause_assessment": "unknown",
-        "late_observation": {
-          "status": "available_for_review",
-          "source": "runner_pace_context.json",
-          "past_race_id": "202607030301",
-          "past_race_date": "2026-08-29",
-          "clock_comparison": {
-            "status": "ok",
-            "comparison_count": 11,
-            "to_last_600m_seconds": 85.2,
-            "to_last_600m_rank": 5,
-            "to_last_600m_tie_count": 1,
-            "last3f_seconds": 35.4,
-            "last3f_rank": 6
-          },
-          "leader_gap_at_last_600m": {
-            "status": "ok",
-            "split_distance_m": 1400,
-            "horse_elapsed_seconds": 85.2,
-            "leader_elapsed_seconds": 83.7,
-            "horse_minus_leader_seconds": 1.5,
-            "negative_gap_within_tolerance": false,
-            "race_final_minus_preceding_seconds_per_200m": 0.1333,
-            "race_delta_within_0_1_seconds_per_200m": false
-          },
-          "gap_change": {
-            "status": "ok",
-            "split_gap_to_leader_seconds": 1.5,
-            "finish_gap_to_winner_seconds": 1.0,
-            "finish_minus_split_gap_seconds": -0.5,
-            "direction": "narrowed"
-          },
-          "position_change": {
-            "status": "ok",
-            "comparison_count": 11,
-            "to_last_600m_rank_max": 5,
-            "to_last_600m_tie_count": 1,
-            "direction": "lost",
-            "to_last_600m_rank": 5,
-            "last3f_rank": 6,
-            "finish": 6,
-            "positions_gained": -1
-          },
-          "interpretation_status": "unknown",
-          "pending": "順位変化・時計差変化を観測し、敗因や克服は別途確認する"
-        },
-        "late_risk_check": "not_observed_in_comparison",
-        "pending": "前走の観測値だけでは敗因を確定しない"
-      },
-      "issue_resolution": {
-        "issue_refs": [],
-        "registered_evidence": [],
-        "pending": [
-          "馬場種別変更への適応材料を確認"
-        ],
-        "summary": "馬場種別変更への適応材料を確認",
-        "assessment": "unknown",
-        "reason": "根拠の登録と出典内容の確認を区別する"
-      },
-      "condition_fit": {
-        "source": "runner_analysis.json",
-        "experience": {
-          "scope": "evaluated_past_races_only",
-          "evaluated_race_count": 3,
-          "excluded_race_count": 0,
-          "surface": {
-            "status": "not_observed_in_evaluated_runs",
-            "matched_race_count": 0,
-            "known_race_count": 3
+            "known_race_count": 2
           },
           "distance_any_surface": {
             "status": "observed",
             "matched_race_count": 1,
-            "known_race_count": 3
+            "known_race_count": 2
           },
           "surface_and_distance": {
-            "status": "not_observed_in_evaluated_runs",
-            "matched_race_count": 0,
-            "known_race_count": 3
+            "status": "observed",
+            "matched_race_count": 1,
+            "known_race_count": 2
           },
           "incompatibility_status": "unknown",
           "incompatibility_reason": "条件の経験有無・着順だけでは不適性の原因を確定できない"
         },
         "reproduction_observations": {
-          "matched_run_count": 0,
-          "comparable_run_count": 0,
-          "runs": [],
+          "matched_run_count": 1,
+          "comparable_run_count": 1,
+          "runs": [
+            {
+              "race_id": "202606040604",
+              "date": "2026/09/20",
+              "race_name": "2歳新馬",
+              "meeting": "4中山6",
+              "track_condition": "",
+              "finish": 7,
+              "source_pace_code": "H",
+              "comparison": {
+                "status": "available_for_review",
+                "source": "runner_pace_context.json",
+                "past_race_id": "202606040604",
+                "past_race_date": "2026-09-20",
+                "clock_comparison": {
+                  "status": "ok",
+                  "comparison_count": 16,
+                  "to_last_600m_seconds": 75.2,
+                  "to_last_600m_rank": 3,
+                  "to_last_600m_tie_count": 2,
+                  "last3f_seconds": 40.5,
+                  "last3f_rank": 11
+                },
+                "leader_gap_at_last_600m": {
+                  "status": "ok",
+                  "split_distance_m": 1200,
+                  "horse_elapsed_seconds": 75.2,
+                  "leader_elapsed_seconds": 74.9,
+                  "horse_minus_leader_seconds": 0.3,
+                  "negative_gap_within_tolerance": false,
+                  "race_final_minus_preceding_seconds_per_200m": 0.4667,
+                  "race_delta_within_0_1_seconds_per_200m": false
+                },
+                "gap_change": {
+                  "status": "ok",
+                  "split_gap_to_leader_seconds": 0.3,
+                  "finish_gap_to_winner_seconds": 2.0,
+                  "finish_minus_split_gap_seconds": 1.7,
+                  "direction": "widened"
+                },
+                "position_change": {
+                  "status": "ok",
+                  "comparison_count": 16,
+                  "to_last_600m_rank_max": 4,
+                  "to_last_600m_tie_count": 2,
+                  "direction": "lost",
+                  "to_last_600m_rank": 3,
+                  "last3f_rank": 11,
+                  "finish": 7,
+                  "positions_gained": -4
+                },
+                "interpretation_status": "unknown",
+                "pending": "順位変化・時計差変化を観測し、敗因や克服は別途確認する"
+              }
+            }
+          ],
           "assessment": "unknown"
         },
         "observed_runs": [
           {
-            "race_id": "202607030301",
-            "date": "2026-08-29",
-            "surface": "芝",
-            "distance": 2000,
-            "rank": 6,
-            "time": "2:00.6",
-            "margin": "1.0",
-            "passing": "5-4-4-4",
-            "last3f": 35.4
+            "race_id": "202605040901",
+            "date": "2026/10/25",
+            "surface": "ダート",
+            "distance": 1600,
+            "rank": 12,
+            "time": "1:42.4",
+            "margin": "3.2",
+            "passing": "9-8",
+            "last3f": 40.3
           },
           {
-            "race_id": "202607020301",
-            "date": "2026-08-01",
-            "surface": "芝",
-            "distance": 2000,
-            "rank": 7,
-            "time": "2:01.5",
-            "margin": "0.7",
-            "passing": "7-6-9-9",
-            "last3f": 34.8
-          },
-          {
-            "race_id": "202609030405",
-            "date": "2026-06-14",
-            "surface": "芝",
+            "race_id": "202606040604",
+            "date": "2026/09/20",
+            "surface": "ダート",
             "distance": 1800,
-            "rank": 6,
-            "time": "1:50.4",
-            "margin": "2.1",
-            "passing": "5-5",
-            "last3f": 34.6
+            "rank": 7,
+            "time": "1:55.7",
+            "margin": "2.0",
+            "passing": "4-3-2-2",
+            "last3f": 40.5
           }
         ],
         "assessment": "unknown",
@@ -1793,31 +640,23 @@
         },
         "past_position_records": [
           {
-            "date": "2026-08-29",
+            "date": "2026/10/25",
             "race_name": "2歳未勝利",
-            "passing": "5-4-4-4",
-            "first_position": 5,
-            "final_position": 4,
-            "style": "先行"
-          },
-          {
-            "date": "2026-08-01",
-            "race_name": "2歳未勝利",
-            "passing": "7-6-9-9",
-            "first_position": 7,
-            "final_position": 9,
-            "style": "後方"
-          },
-          {
-            "date": "2026-06-14",
-            "race_name": "2歳新馬",
-            "passing": "5-5",
-            "first_position": 5,
-            "final_position": 5,
+            "passing": "9-8",
+            "first_position": 9,
+            "final_position": 8,
             "style": "中団"
+          },
+          {
+            "date": "2026/09/20",
+            "race_name": "2歳新馬",
+            "passing": "4-3-2-2",
+            "first_position": 4,
+            "final_position": 2,
+            "style": "先行"
           }
         ],
-        "jockey": "☆ 田山",
+        "jockey": "▲ 佐藤",
         "assessment": "unknown",
         "pending": "今回の位置取りと展開別評価は仮説として確認する"
       },
@@ -1828,83 +667,83 @@
       },
       "body_and_burden": {
         "source": "race.json + previous_race_analysis.json",
-        "body_weight": "",
-        "body_weight_change": "",
-        "carried_weight": "55.0",
+        "body_weight": "498",
+        "body_weight_change": "-4",
+        "carried_weight": "53.0",
         "sex_age": "牡2",
-        "previous_body_weight": 474,
-        "previous_race_id": "202607030301",
+        "previous_body_weight": 502,
+        "previous_race_id": "202605040901",
         "assessment": "unknown",
         "pending": "馬体・斤量単独では状態や能力発揮を判定しない"
       }
     },
     {
-      "horse_id": "2024106185",
-      "horse_number": "9",
-      "horse_name": "エボニーウイング",
+      "horse_id": "2024106129",
+      "horse_number": "3",
+      "horse_name": "レアアース",
       "previous_issues": {
         "source": "previous_race_analysis.json",
         "observations": {
-          "race_id": "202608050502",
-          "date": "2026-11-21",
-          "rank": 5,
+          "race_id": "202608041102",
+          "date": "2026/11/01",
+          "rank": 4,
           "surface": "ダート",
           "distance": 1800,
-          "margin": "0.8",
-          "passing": "9-10-7-6",
-          "last3f": 38.4,
-          "position_observations": [
-            "道中から位置を押し上げた"
+          "margin": "1.2",
+          "passing": "4-4-4-5",
+          "last3f": 38.8,
+          "position_observations": [],
+          "margin_observations": [
+            "着差が大きい"
           ],
-          "margin_observations": [],
           "condition_changes": [],
           "unknowns": []
         },
         "issues": [],
         "candidates": [],
-        "summary": "明確な課題なし",
+        "summary": "前走課題は未確認",
         "cause_assessment": "unknown",
         "late_observation": {
           "status": "available_for_review",
           "source": "runner_pace_context.json",
-          "past_race_id": "202608050502",
-          "past_race_date": "2026-11-21",
+          "past_race_id": "202608041102",
+          "past_race_date": "2026-11-01",
           "clock_comparison": {
             "status": "ok",
             "comparison_count": 13,
-            "to_last_600m_seconds": 78.9,
-            "to_last_600m_rank": 10,
+            "to_last_600m_seconds": 75.5,
+            "to_last_600m_rank": 4,
             "to_last_600m_tie_count": 1,
-            "last3f_seconds": 38.4,
-            "last3f_rank": 3
+            "last3f_seconds": 38.8,
+            "last3f_rank": 4
           },
           "leader_gap_at_last_600m": {
             "status": "ok",
             "split_distance_m": 1200,
-            "horse_elapsed_seconds": 78.9,
-            "leader_elapsed_seconds": 78.1,
-            "horse_minus_leader_seconds": 0.8,
+            "horse_elapsed_seconds": 75.5,
+            "leader_elapsed_seconds": 75.2,
+            "horse_minus_leader_seconds": 0.3,
             "negative_gap_within_tolerance": false,
-            "race_final_minus_preceding_seconds_per_200m": -1.0333,
+            "race_final_minus_preceding_seconds_per_200m": -0.2,
             "race_delta_within_0_1_seconds_per_200m": false
           },
           "gap_change": {
             "status": "ok",
-            "split_gap_to_leader_seconds": 0.8,
-            "finish_gap_to_winner_seconds": 0.8,
-            "finish_minus_split_gap_seconds": 0.0,
-            "direction": "unchanged"
+            "split_gap_to_leader_seconds": 0.3,
+            "finish_gap_to_winner_seconds": 1.2,
+            "finish_minus_split_gap_seconds": 0.9,
+            "direction": "widened"
           },
           "position_change": {
             "status": "ok",
             "comparison_count": 13,
-            "to_last_600m_rank_max": 10,
+            "to_last_600m_rank_max": 4,
             "to_last_600m_tie_count": 1,
-            "direction": "gained",
-            "to_last_600m_rank": 10,
-            "last3f_rank": 3,
-            "finish": 5,
-            "positions_gained": 5
+            "direction": "unchanged",
+            "to_last_600m_rank": 4,
+            "last3f_rank": 4,
+            "finish": 4,
+            "positions_gained": 0
           },
           "interpretation_status": "unknown",
           "pending": "順位変化・時計差変化を観測し、敗因や克服は別途確認する"
@@ -1924,133 +763,79 @@
         "source": "runner_analysis.json",
         "experience": {
           "scope": "evaluated_past_races_only",
-          "evaluated_race_count": 4,
+          "evaluated_race_count": 3,
           "excluded_race_count": 0,
           "surface": {
             "status": "observed",
-            "matched_race_count": 3,
-            "known_race_count": 4
+            "matched_race_count": 2,
+            "known_race_count": 3
           },
           "distance_any_surface": {
             "status": "observed",
-            "matched_race_count": 3,
-            "known_race_count": 4
+            "matched_race_count": 2,
+            "known_race_count": 3
           },
           "surface_and_distance": {
             "status": "observed",
-            "matched_race_count": 2,
-            "known_race_count": 4
+            "matched_race_count": 1,
+            "known_race_count": 3
           },
           "incompatibility_status": "unknown",
           "incompatibility_reason": "条件の経験有無・着順だけでは不適性の原因を確定できない"
         },
         "reproduction_observations": {
-          "matched_run_count": 2,
-          "comparable_run_count": 2,
+          "matched_run_count": 1,
+          "comparable_run_count": 1,
           "runs": [
             {
-              "race_id": "202608050502",
-              "date": "2026-11-21",
+              "race_id": "202608041102",
+              "date": "2026/11/01",
               "race_name": "2歳未勝利",
-              "meeting": "京都",
-              "track_condition": "良",
-              "finish": 5,
+              "meeting": "4京都11",
+              "track_condition": "",
+              "finish": 4,
               "source_pace_code": "M",
               "comparison": {
                 "status": "available_for_review",
                 "source": "runner_pace_context.json",
-                "past_race_id": "202608050502",
-                "past_race_date": "2026-11-21",
+                "past_race_id": "202608041102",
+                "past_race_date": "2026-11-01",
                 "clock_comparison": {
                   "status": "ok",
                   "comparison_count": 13,
-                  "to_last_600m_seconds": 78.9,
-                  "to_last_600m_rank": 10,
+                  "to_last_600m_seconds": 75.5,
+                  "to_last_600m_rank": 4,
                   "to_last_600m_tie_count": 1,
-                  "last3f_seconds": 38.4,
-                  "last3f_rank": 3
+                  "last3f_seconds": 38.8,
+                  "last3f_rank": 4
                 },
                 "leader_gap_at_last_600m": {
                   "status": "ok",
                   "split_distance_m": 1200,
-                  "horse_elapsed_seconds": 78.9,
-                  "leader_elapsed_seconds": 78.1,
-                  "horse_minus_leader_seconds": 0.8,
+                  "horse_elapsed_seconds": 75.5,
+                  "leader_elapsed_seconds": 75.2,
+                  "horse_minus_leader_seconds": 0.3,
                   "negative_gap_within_tolerance": false,
-                  "race_final_minus_preceding_seconds_per_200m": -1.0333,
+                  "race_final_minus_preceding_seconds_per_200m": -0.2,
                   "race_delta_within_0_1_seconds_per_200m": false
                 },
                 "gap_change": {
                   "status": "ok",
-                  "split_gap_to_leader_seconds": 0.8,
-                  "finish_gap_to_winner_seconds": 0.8,
-                  "finish_minus_split_gap_seconds": 0.0,
-                  "direction": "unchanged"
+                  "split_gap_to_leader_seconds": 0.3,
+                  "finish_gap_to_winner_seconds": 1.2,
+                  "finish_minus_split_gap_seconds": 0.9,
+                  "direction": "widened"
                 },
                 "position_change": {
                   "status": "ok",
                   "comparison_count": 13,
-                  "to_last_600m_rank_max": 10,
+                  "to_last_600m_rank_max": 4,
                   "to_last_600m_tie_count": 1,
-                  "direction": "gained",
-                  "to_last_600m_rank": 10,
-                  "last3f_rank": 3,
-                  "finish": 5,
-                  "positions_gained": 5
-                },
-                "interpretation_status": "unknown",
-                "pending": "順位変化・時計差変化を観測し、敗因や克服は別途確認する"
-              }
-            },
-            {
-              "race_id": "202604040102",
-              "date": "2026-10-17",
-              "race_name": "2歳未勝利",
-              "meeting": "新潟",
-              "track_condition": "良",
-              "finish": 3,
-              "source_pace_code": "H",
-              "comparison": {
-                "status": "available_for_review",
-                "source": "runner_pace_context.json",
-                "past_race_id": "202604040102",
-                "past_race_date": "2026-10-17",
-                "clock_comparison": {
-                  "status": "ok",
-                  "comparison_count": 12,
-                  "to_last_600m_seconds": 76.5,
-                  "to_last_600m_rank": 7,
-                  "to_last_600m_tie_count": 2,
-                  "last3f_seconds": 39.1,
-                  "last3f_rank": 2
-                },
-                "leader_gap_at_last_600m": {
-                  "status": "ok",
-                  "split_distance_m": 1200,
-                  "horse_elapsed_seconds": 76.5,
-                  "leader_elapsed_seconds": 75.7,
-                  "horse_minus_leader_seconds": 0.8,
-                  "negative_gap_within_tolerance": false,
-                  "race_final_minus_preceding_seconds_per_200m": 0.2667,
-                  "race_delta_within_0_1_seconds_per_200m": false
-                },
-                "gap_change": {
-                  "status": "ok",
-                  "split_gap_to_leader_seconds": 0.8,
-                  "finish_gap_to_winner_seconds": 0.5,
-                  "finish_minus_split_gap_seconds": -0.3,
-                  "direction": "narrowed"
-                },
-                "position_change": {
-                  "status": "ok",
-                  "comparison_count": 12,
-                  "to_last_600m_rank_max": 8,
-                  "to_last_600m_tie_count": 2,
-                  "direction": "gained",
-                  "to_last_600m_rank": 7,
-                  "last3f_rank": 2,
-                  "finish": 3,
-                  "positions_gained": 4
+                  "direction": "unchanged",
+                  "to_last_600m_rank": 4,
+                  "last3f_rank": 4,
+                  "finish": 4,
+                  "positions_gained": 0
                 },
                 "interpretation_status": "unknown",
                 "pending": "順位変化・時計差変化を観測し、敗因や克服は別途確認する"
@@ -2061,48 +846,37 @@
         },
         "observed_runs": [
           {
-            "race_id": "202608050502",
-            "date": "2026-11-21",
+            "race_id": "202608041102",
+            "date": "2026/11/01",
             "surface": "ダート",
             "distance": 1800,
-            "rank": 5,
-            "time": "1:57.3",
-            "margin": "0.8",
-            "passing": "9-10-7-6",
-            "last3f": 38.4
+            "rank": 4,
+            "time": "1:54.3",
+            "margin": "1.2",
+            "passing": "4-4-4-5",
+            "last3f": 38.8
           },
           {
-            "race_id": "202604040102",
-            "date": "2026-10-17",
+            "race_id": "202608040601",
+            "date": "2026/10/17",
             "surface": "ダート",
-            "distance": 1800,
-            "rank": 3,
-            "time": "1:55.6",
-            "margin": "0.5",
-            "passing": "8-8-7-7",
-            "last3f": 39.1
+            "distance": 1400,
+            "rank": 6,
+            "time": "1:26.0",
+            "margin": "2.3",
+            "passing": "5-4",
+            "last3f": 38.5
           },
           {
-            "race_id": "202604030101",
-            "date": "2026-08-22",
+            "race_id": "202610020805",
+            "date": "2026/07/19",
             "surface": "芝",
             "distance": 1800,
-            "rank": 6,
-            "time": "1:50.5",
-            "margin": "1.6",
-            "passing": "6-6",
-            "last3f": 34.0
-          },
-          {
-            "race_id": "202610020406",
-            "date": "2026-07-05",
-            "surface": "ダート",
-            "distance": 1700,
-            "rank": 6,
-            "time": "1:48.3",
-            "margin": "3.2",
-            "passing": "5-5-5-6",
-            "last3f": 39.9
+            "rank": 8,
+            "time": "1:52.2",
+            "margin": "1.5",
+            "passing": "7-7-7-8",
+            "last3f": 36.0
           }
         ],
         "assessment": "unknown",
@@ -2111,48 +885,40 @@
       "pace_and_position": {
         "source": "pace_analysis functions + validated runner_history.json",
         "hypotheses": {
-          "running_style": "中団後",
+          "running_style": "中団前",
           "likely_leader": false,
-          "slow_pace": "注意",
-          "middle_pace": "標準",
+          "slow_pace": "標準",
+          "middle_pace": "プラス",
           "high_pace": "プラス",
           "pace_dependency": "位置取りの自由度あり"
         },
         "past_position_records": [
           {
-            "date": "2026-11-21",
+            "date": "2026/11/01",
             "race_name": "2歳未勝利",
-            "passing": "9-10-7-6",
-            "first_position": 9,
-            "final_position": 6,
+            "passing": "4-4-4-5",
+            "first_position": 4,
+            "final_position": 5,
             "style": "中団"
           },
           {
-            "date": "2026-10-17",
+            "date": "2026/10/17",
             "race_name": "2歳未勝利",
-            "passing": "8-8-7-7",
-            "first_position": 8,
-            "final_position": 7,
-            "style": "中団"
-          },
-          {
-            "date": "2026-08-22",
-            "race_name": "2歳未勝利",
-            "passing": "6-6",
-            "first_position": 6,
-            "final_position": 6,
-            "style": "中団"
-          },
-          {
-            "date": "2026-07-05",
-            "race_name": "2歳新馬",
-            "passing": "5-5-5-6",
+            "passing": "5-4",
             "first_position": 5,
-            "final_position": 6,
+            "final_position": 4,
+            "style": "先行"
+          },
+          {
+            "date": "2026/07/19",
+            "race_name": "2歳新馬",
+            "passing": "7-7-7-8",
+            "first_position": 7,
+            "final_position": 8,
             "style": "中団"
           }
         ],
-        "jockey": "丸山",
+        "jockey": "太宰",
         "assessment": "unknown",
         "pending": "今回の位置取りと展開別評価は仮説として確認する"
       },
@@ -2163,92 +929,321 @@
       },
       "body_and_burden": {
         "source": "race.json + previous_race_analysis.json",
-        "body_weight": "",
-        "body_weight_change": "",
+        "body_weight": "488",
+        "body_weight_change": "0",
         "carried_weight": "56.0",
         "sex_age": "牡2",
-        "previous_body_weight": 504,
-        "previous_race_id": "202608050502",
+        "previous_body_weight": 488,
+        "previous_race_id": "202608041102",
         "assessment": "unknown",
         "pending": "馬体・斤量単独では状態や能力発揮を判定しない"
       }
     },
     {
-      "horse_id": "2024104139",
-      "horse_number": "10",
-      "horse_name": "アルバスタキヤ",
+      "horse_id": "2024101894",
+      "horse_number": "4",
+      "horse_name": "ヴァンダローム",
       "previous_issues": {
         "source": "previous_race_analysis.json",
         "observations": {
-          "race_id": "202604040403",
-          "date": "2026-10-25",
-          "rank": 11,
-          "surface": "芝",
-          "distance": 2000,
-          "margin": "2.2",
-          "passing": "4-6-8-7",
-          "last3f": 38.1,
+          "race_id": "202608040803",
+          "date": "2026/10/24",
+          "rank": 8,
+          "surface": "ダート",
+          "distance": 1800,
+          "margin": "2.5",
+          "passing": "10-10-10-9",
+          "last3f": 38.3,
           "position_observations": [
-            "やや後方からの競馬",
-            "道中で位置を下げた"
+            "やや後方からの競馬"
           ],
           "margin_observations": [
             "着差が大きい"
           ],
-          "condition_changes": [
-            "前走は今回と異なる馬場種別"
-          ],
+          "condition_changes": [],
           "unknowns": []
         },
         "issues": [],
         "candidates": [
           "やや後方からの競馬",
-          "道中で位置を下げた",
           "着差が大きい"
         ],
-        "summary": "課題候補あり・克服未確認（やや後方からの競馬、道中で位置を下げた、着差が大きい） / 前走終盤で順位を落とし、先頭との時計差も拡大（残り600m以降の推定）・原因と克服は未確認",
+        "summary": "課題候補あり・克服未確認（やや後方からの競馬、着差が大きい）",
         "cause_assessment": "unknown",
         "late_observation": {
           "status": "available_for_review",
           "source": "runner_pace_context.json",
-          "past_race_id": "202604040403",
-          "past_race_date": "2026-10-25",
+          "past_race_id": "202608040803",
+          "past_race_date": "2026-10-24",
           "clock_comparison": {
             "status": "ok",
-            "comparison_count": 18,
-            "to_last_600m_seconds": 89.9,
-            "to_last_600m_rank": 8,
+            "comparison_count": 16,
+            "to_last_600m_seconds": 76.2,
+            "to_last_600m_rank": 9,
             "to_last_600m_tie_count": 2,
-            "last3f_seconds": 38.1,
-            "last3f_rank": 13
+            "last3f_seconds": 38.3,
+            "last3f_rank": 9
           },
           "leader_gap_at_last_600m": {
             "status": "ok",
-            "split_distance_m": 1400,
-            "horse_elapsed_seconds": 89.9,
-            "leader_elapsed_seconds": 89.2,
-            "horse_minus_leader_seconds": 0.7,
+            "split_distance_m": 1200,
+            "horse_elapsed_seconds": 76.2,
+            "leader_elapsed_seconds": 75.2,
+            "horse_minus_leader_seconds": 1.0,
             "negative_gap_within_tolerance": false,
-            "race_final_minus_preceding_seconds_per_200m": -0.8,
+            "race_final_minus_preceding_seconds_per_200m": -0.4,
             "race_delta_within_0_1_seconds_per_200m": false
           },
           "gap_change": {
             "status": "ok",
-            "split_gap_to_leader_seconds": 0.7,
-            "finish_gap_to_winner_seconds": 2.2,
+            "split_gap_to_leader_seconds": 1.0,
+            "finish_gap_to_winner_seconds": 2.5,
             "finish_minus_split_gap_seconds": 1.5,
             "direction": "widened"
           },
           "position_change": {
             "status": "ok",
-            "comparison_count": 18,
-            "to_last_600m_rank_max": 9,
+            "comparison_count": 16,
+            "to_last_600m_rank_max": 10,
             "to_last_600m_tie_count": 2,
+            "direction": "gained",
+            "to_last_600m_rank": 9,
+            "last3f_rank": 9,
+            "finish": 8,
+            "positions_gained": 1
+          },
+          "interpretation_status": "unknown",
+          "pending": "順位変化・時計差変化を観測し、敗因や克服は別途確認する"
+        },
+        "late_risk_check": "not_observed_in_comparison",
+        "pending": "前走の観測値だけでは敗因を確定しない"
+      },
+      "issue_resolution": {
+        "issue_refs": [],
+        "registered_evidence": [],
+        "pending": [
+          "今回の位置取り改善材料を確認"
+        ],
+        "summary": "課題候補の克服未確認 / 今回の位置取り改善材料を確認",
+        "assessment": "unknown",
+        "reason": "根拠の登録と出典内容の確認を区別する"
+      },
+      "condition_fit": {
+        "source": "runner_analysis.json",
+        "experience": {
+          "scope": "evaluated_past_races_only",
+          "evaluated_race_count": 1,
+          "excluded_race_count": 0,
+          "surface": {
+            "status": "observed",
+            "matched_race_count": 1,
+            "known_race_count": 1
+          },
+          "distance_any_surface": {
+            "status": "observed",
+            "matched_race_count": 1,
+            "known_race_count": 1
+          },
+          "surface_and_distance": {
+            "status": "observed",
+            "matched_race_count": 1,
+            "known_race_count": 1
+          },
+          "incompatibility_status": "unknown",
+          "incompatibility_reason": "条件の経験有無・着順だけでは不適性の原因を確定できない"
+        },
+        "reproduction_observations": {
+          "matched_run_count": 1,
+          "comparable_run_count": 1,
+          "runs": [
+            {
+              "race_id": "202608040803",
+              "date": "2026/10/24",
+              "race_name": "2歳新馬",
+              "meeting": "4京都8",
+              "track_condition": "",
+              "finish": 8,
+              "source_pace_code": "M",
+              "comparison": {
+                "status": "available_for_review",
+                "source": "runner_pace_context.json",
+                "past_race_id": "202608040803",
+                "past_race_date": "2026-10-24",
+                "clock_comparison": {
+                  "status": "ok",
+                  "comparison_count": 16,
+                  "to_last_600m_seconds": 76.2,
+                  "to_last_600m_rank": 9,
+                  "to_last_600m_tie_count": 2,
+                  "last3f_seconds": 38.3,
+                  "last3f_rank": 9
+                },
+                "leader_gap_at_last_600m": {
+                  "status": "ok",
+                  "split_distance_m": 1200,
+                  "horse_elapsed_seconds": 76.2,
+                  "leader_elapsed_seconds": 75.2,
+                  "horse_minus_leader_seconds": 1.0,
+                  "negative_gap_within_tolerance": false,
+                  "race_final_minus_preceding_seconds_per_200m": -0.4,
+                  "race_delta_within_0_1_seconds_per_200m": false
+                },
+                "gap_change": {
+                  "status": "ok",
+                  "split_gap_to_leader_seconds": 1.0,
+                  "finish_gap_to_winner_seconds": 2.5,
+                  "finish_minus_split_gap_seconds": 1.5,
+                  "direction": "widened"
+                },
+                "position_change": {
+                  "status": "ok",
+                  "comparison_count": 16,
+                  "to_last_600m_rank_max": 10,
+                  "to_last_600m_tie_count": 2,
+                  "direction": "gained",
+                  "to_last_600m_rank": 9,
+                  "last3f_rank": 9,
+                  "finish": 8,
+                  "positions_gained": 1
+                },
+                "interpretation_status": "unknown",
+                "pending": "順位変化・時計差変化を観測し、敗因や克服は別途確認する"
+              }
+            }
+          ],
+          "assessment": "unknown"
+        },
+        "observed_runs": [
+          {
+            "race_id": "202608040803",
+            "date": "2026/10/24",
+            "surface": "ダート",
+            "distance": 1800,
+            "rank": 8,
+            "time": "1:54.5",
+            "margin": "2.5",
+            "passing": "10-10-10-9",
+            "last3f": 38.3
+          }
+        ],
+        "assessment": "unknown",
+        "pending": "条件経験と、今回能力を出せる根拠を区別する"
+      },
+      "pace_and_position": {
+        "source": "pace_analysis functions + validated runner_history.json",
+        "hypotheses": {
+          "running_style": "後方",
+          "likely_leader": false,
+          "slow_pace": "注意",
+          "middle_pace": "標準",
+          "high_pace": "プラス",
+          "pace_dependency": "前崩れ依存度高め"
+        },
+        "past_position_records": [
+          {
+            "date": "2026/10/24",
+            "race_name": "2歳新馬",
+            "passing": "10-10-10-9",
+            "first_position": 10,
+            "final_position": 9,
+            "style": "後方"
+          }
+        ],
+        "jockey": "加藤",
+        "assessment": "unknown",
+        "pending": "今回の位置取りと展開別評価は仮説として確認する"
+      },
+      "track_fit": {
+        "shared_observation_ref": "race_track_observations",
+        "assessment": "unknown",
+        "pending": "当日傾向と各馬の走り方の適合を照合する"
+      },
+      "body_and_burden": {
+        "source": "race.json + previous_race_analysis.json",
+        "body_weight": "512",
+        "body_weight_change": "-12",
+        "carried_weight": "56.0",
+        "sex_age": "牡2",
+        "previous_body_weight": 524,
+        "previous_race_id": "202608040803",
+        "assessment": "unknown",
+        "pending": "馬体・斤量単独では状態や能力発揮を判定しない"
+      }
+    },
+    {
+      "horse_id": "2024100222",
+      "horse_number": "5",
+      "horse_name": "マルジョレーヌ",
+      "previous_issues": {
+        "source": "previous_race_analysis.json",
+        "observations": {
+          "race_id": "202603030501",
+          "date": "2026/11/21",
+          "rank": 14,
+          "surface": "ダート",
+          "distance": 1700,
+          "margin": "2.8",
+          "passing": "7-8-10-11",
+          "last3f": 39.5,
+          "position_observations": [
+            "後方位置依存",
+            "道中で位置を下げた"
+          ],
+          "margin_observations": [
+            "着差が大きい"
+          ],
+          "condition_changes": [],
+          "unknowns": []
+        },
+        "issues": [],
+        "candidates": [
+          "後方位置依存",
+          "道中で位置を下げた",
+          "着差が大きい"
+        ],
+        "summary": "課題候補あり・克服未確認（後方位置依存、道中で位置を下げた、着差が大きい） / 前走終盤で順位を落とし、先頭との時計差も拡大（残り600m以降の推定）・原因と克服は未確認",
+        "cause_assessment": "unknown",
+        "late_observation": {
+          "status": "available_for_review",
+          "source": "runner_pace_context.json",
+          "past_race_id": "202603030501",
+          "past_race_date": "2026-11-21",
+          "clock_comparison": {
+            "status": "ok",
+            "comparison_count": 15,
+            "to_last_600m_seconds": 67.9,
+            "to_last_600m_rank": 10,
+            "to_last_600m_tie_count": 1,
+            "last3f_seconds": 39.5,
+            "last3f_rank": 12
+          },
+          "leader_gap_at_last_600m": {
+            "status": "ok",
+            "split_distance_m": 1100,
+            "horse_elapsed_seconds": 67.9,
+            "leader_elapsed_seconds": 67.1,
+            "horse_minus_leader_seconds": 0.8,
+            "negative_gap_within_tolerance": false,
+            "race_final_minus_preceding_seconds_per_200m": -0.1,
+            "race_delta_within_0_1_seconds_per_200m": true
+          },
+          "gap_change": {
+            "status": "ok",
+            "split_gap_to_leader_seconds": 0.8,
+            "finish_gap_to_winner_seconds": 2.8,
+            "finish_minus_split_gap_seconds": 2.0,
+            "direction": "widened"
+          },
+          "position_change": {
+            "status": "ok",
+            "comparison_count": 15,
+            "to_last_600m_rank_max": 10,
+            "to_last_600m_tie_count": 1,
             "direction": "lost",
-            "to_last_600m_rank": 8,
-            "last3f_rank": 13,
-            "finish": 11,
-            "positions_gained": -3
+            "to_last_600m_rank": 10,
+            "last3f_rank": 12,
+            "finish": 14,
+            "positions_gained": -4
           },
           "interpretation_status": "unknown",
           "pending": "順位変化・時計差変化を観測し、敗因や克服は別途確認する"
@@ -2260,10 +1255,9 @@
         "issue_refs": [],
         "registered_evidence": [],
         "pending": [
-          "今回の位置取り改善材料を確認",
-          "馬場種別変更への適応材料を確認"
+          "今回の位置取り改善材料を確認"
         ],
-        "summary": "課題候補の克服未確認 / 今回の位置取り改善材料を確認 / 馬場種別変更への適応材料を確認",
+        "summary": "課題候補の克服未確認 / 今回の位置取り改善材料を確認",
         "assessment": "unknown",
         "reason": "根拠の登録と出典内容の確認を区別する"
       },
@@ -2274,8 +1268,8 @@
           "evaluated_race_count": 3,
           "excluded_race_count": 0,
           "surface": {
-            "status": "not_observed_in_evaluated_runs",
-            "matched_race_count": 0,
+            "status": "observed",
+            "matched_race_count": 2,
             "known_race_count": 3
           },
           "distance_any_surface": {
@@ -2299,37 +1293,342 @@
         },
         "observed_runs": [
           {
-            "race_id": "202604040403",
-            "date": "2026-10-25",
+            "race_id": "202603030501",
+            "date": "2026/11/21",
+            "surface": "ダート",
+            "distance": 1700,
+            "rank": 14,
+            "time": "1:47.4",
+            "margin": "2.8",
+            "passing": "7-8-10-11",
+            "last3f": 39.5
+          },
+          {
+            "race_id": "202603030101",
+            "date": "2026/11/07",
+            "surface": "ダート",
+            "distance": 1700,
+            "rank": 5,
+            "time": "1:48.1",
+            "margin": "0.5",
+            "passing": "4-4-4-3",
+            "last3f": 38.2
+          },
+          {
+            "race_id": "202606040904",
+            "date": "2026/09/27",
             "surface": "芝",
-            "distance": 2000,
+            "distance": 1200,
             "rank": 11,
-            "time": "2:08.0",
-            "margin": "2.2",
-            "passing": "4-6-8-7",
-            "last3f": 38.1
+            "time": "1:12.6",
+            "margin": "2.7",
+            "passing": "12-12",
+            "last3f": 34.9
+          }
+        ],
+        "assessment": "unknown",
+        "pending": "条件経験と、今回能力を出せる根拠を区別する"
+      },
+      "pace_and_position": {
+        "source": "pace_analysis functions + validated runner_history.json",
+        "hypotheses": {
+          "running_style": "後方",
+          "likely_leader": false,
+          "slow_pace": "注意",
+          "middle_pace": "標準",
+          "high_pace": "プラス",
+          "pace_dependency": "位置取りの自由度あり"
+        },
+        "past_position_records": [
+          {
+            "date": "2026/11/21",
+            "race_name": "2歳未勝利",
+            "passing": "7-8-10-11",
+            "first_position": 7,
+            "final_position": 11,
+            "style": "後方"
           },
           {
-            "race_id": "202606040402",
-            "date": "2026-09-13",
-            "surface": "芝",
-            "distance": 2000,
-            "rank": 8,
-            "time": "2:06.2",
-            "margin": "3.9",
-            "passing": "5-5-5-6",
-            "last3f": 38.9
+            "date": "2026/11/07",
+            "race_name": "2歳未勝利",
+            "passing": "4-4-4-3",
+            "first_position": 4,
+            "final_position": 3,
+            "style": "先行"
           },
           {
-            "race_id": "202604030202",
-            "date": "2026-08-23",
-            "surface": "芝",
-            "distance": 2000,
-            "rank": 8,
-            "time": "2:08.8",
-            "margin": "1.3",
-            "passing": "6-6-8-8",
-            "last3f": 35.3
+            "date": "2026/09/27",
+            "race_name": "2歳新馬",
+            "passing": "12-12",
+            "first_position": 12,
+            "final_position": 12,
+            "style": "後方"
+          }
+        ],
+        "jockey": "柴田大",
+        "assessment": "unknown",
+        "pending": "今回の位置取りと展開別評価は仮説として確認する"
+      },
+      "track_fit": {
+        "shared_observation_ref": "race_track_observations",
+        "assessment": "unknown",
+        "pending": "当日傾向と各馬の走り方の適合を照合する"
+      },
+      "body_and_burden": {
+        "source": "race.json + previous_race_analysis.json",
+        "body_weight": "464",
+        "body_weight_change": "-2",
+        "carried_weight": "55.0",
+        "sex_age": "牝2",
+        "previous_body_weight": 466,
+        "previous_race_id": "202603030501",
+        "assessment": "unknown",
+        "pending": "馬体・斤量単独では状態や能力発揮を判定しない"
+      }
+    },
+    {
+      "horse_id": "2024102503",
+      "horse_number": "6",
+      "horse_name": "アポカリプト",
+      "previous_issues": {
+        "source": "previous_race_analysis.json",
+        "observations": {
+          "race_id": "202608050103",
+          "date": "2026/11/07",
+          "rank": 4,
+          "surface": "ダート",
+          "distance": 1800,
+          "margin": "1.1",
+          "passing": "7-9-5-5",
+          "last3f": 38.5,
+          "position_observations": [],
+          "margin_observations": [
+            "着差が大きい"
+          ],
+          "condition_changes": [],
+          "unknowns": []
+        },
+        "issues": [],
+        "candidates": [],
+        "summary": "前走課題は未確認",
+        "cause_assessment": "unknown",
+        "late_observation": {
+          "status": "available_for_review",
+          "source": "runner_pace_context.json",
+          "past_race_id": "202608050103",
+          "past_race_date": "2026-11-07",
+          "clock_comparison": {
+            "status": "ok",
+            "comparison_count": 12,
+            "to_last_600m_seconds": 75.3,
+            "to_last_600m_rank": 6,
+            "to_last_600m_tie_count": 1,
+            "last3f_seconds": 38.5,
+            "last3f_rank": 4
+          },
+          "leader_gap_at_last_600m": {
+            "status": "ok",
+            "split_distance_m": 1200,
+            "horse_elapsed_seconds": 75.3,
+            "leader_elapsed_seconds": 74.5,
+            "horse_minus_leader_seconds": 0.8,
+            "negative_gap_within_tolerance": false,
+            "race_final_minus_preceding_seconds_per_200m": 0.1333,
+            "race_delta_within_0_1_seconds_per_200m": false
+          },
+          "gap_change": {
+            "status": "ok",
+            "split_gap_to_leader_seconds": 0.8,
+            "finish_gap_to_winner_seconds": 1.1,
+            "finish_minus_split_gap_seconds": 0.3,
+            "direction": "widened"
+          },
+          "position_change": {
+            "status": "ok",
+            "comparison_count": 12,
+            "to_last_600m_rank_max": 6,
+            "to_last_600m_tie_count": 1,
+            "direction": "gained",
+            "to_last_600m_rank": 6,
+            "last3f_rank": 4,
+            "finish": 4,
+            "positions_gained": 2
+          },
+          "interpretation_status": "unknown",
+          "pending": "順位変化・時計差変化を観測し、敗因や克服は別途確認する"
+        },
+        "late_risk_check": "not_observed_in_comparison",
+        "pending": "前走の観測値だけでは敗因を確定しない"
+      },
+      "issue_resolution": {
+        "issue_refs": [],
+        "registered_evidence": [],
+        "pending": [],
+        "summary": "客観データ上の明確な克服材料なし",
+        "assessment": "unknown",
+        "reason": "根拠の登録と出典内容の確認を区別する"
+      },
+      "condition_fit": {
+        "source": "runner_analysis.json",
+        "experience": {
+          "scope": "evaluated_past_races_only",
+          "evaluated_race_count": 2,
+          "excluded_race_count": 0,
+          "surface": {
+            "status": "observed",
+            "matched_race_count": 2,
+            "known_race_count": 2
+          },
+          "distance_any_surface": {
+            "status": "observed",
+            "matched_race_count": 2,
+            "known_race_count": 2
+          },
+          "surface_and_distance": {
+            "status": "observed",
+            "matched_race_count": 2,
+            "known_race_count": 2
+          },
+          "incompatibility_status": "unknown",
+          "incompatibility_reason": "条件の経験有無・着順だけでは不適性の原因を確定できない"
+        },
+        "reproduction_observations": {
+          "matched_run_count": 2,
+          "comparable_run_count": 2,
+          "runs": [
+            {
+              "race_id": "202608050103",
+              "date": "2026/11/07",
+              "race_name": "2歳未勝利",
+              "meeting": "5京都1",
+              "track_condition": "",
+              "finish": 4,
+              "source_pace_code": "M",
+              "comparison": {
+                "status": "available_for_review",
+                "source": "runner_pace_context.json",
+                "past_race_id": "202608050103",
+                "past_race_date": "2026-11-07",
+                "clock_comparison": {
+                  "status": "ok",
+                  "comparison_count": 12,
+                  "to_last_600m_seconds": 75.3,
+                  "to_last_600m_rank": 6,
+                  "to_last_600m_tie_count": 1,
+                  "last3f_seconds": 38.5,
+                  "last3f_rank": 4
+                },
+                "leader_gap_at_last_600m": {
+                  "status": "ok",
+                  "split_distance_m": 1200,
+                  "horse_elapsed_seconds": 75.3,
+                  "leader_elapsed_seconds": 74.5,
+                  "horse_minus_leader_seconds": 0.8,
+                  "negative_gap_within_tolerance": false,
+                  "race_final_minus_preceding_seconds_per_200m": 0.1333,
+                  "race_delta_within_0_1_seconds_per_200m": false
+                },
+                "gap_change": {
+                  "status": "ok",
+                  "split_gap_to_leader_seconds": 0.8,
+                  "finish_gap_to_winner_seconds": 1.1,
+                  "finish_minus_split_gap_seconds": 0.3,
+                  "direction": "widened"
+                },
+                "position_change": {
+                  "status": "ok",
+                  "comparison_count": 12,
+                  "to_last_600m_rank_max": 6,
+                  "to_last_600m_tie_count": 1,
+                  "direction": "gained",
+                  "to_last_600m_rank": 6,
+                  "last3f_rank": 4,
+                  "finish": 4,
+                  "positions_gained": 2
+                },
+                "interpretation_status": "unknown",
+                "pending": "順位変化・時計差変化を観測し、敗因や克服は別途確認する"
+              }
+            },
+            {
+              "race_id": "202608040606",
+              "date": "2026/10/17",
+              "race_name": "2歳新馬",
+              "meeting": "4京都6",
+              "track_condition": "",
+              "finish": 3,
+              "source_pace_code": "M",
+              "comparison": {
+                "status": "available_for_review",
+                "source": "runner_pace_context.json",
+                "past_race_id": "202608040606",
+                "past_race_date": "2026-10-17",
+                "clock_comparison": {
+                  "status": "ok",
+                  "comparison_count": 16,
+                  "to_last_600m_seconds": 75.8,
+                  "to_last_600m_rank": 11,
+                  "to_last_600m_tie_count": 1,
+                  "last3f_seconds": 38.3,
+                  "last3f_rank": 3
+                },
+                "leader_gap_at_last_600m": {
+                  "status": "ok",
+                  "split_distance_m": 1200,
+                  "horse_elapsed_seconds": 75.8,
+                  "leader_elapsed_seconds": 74.6,
+                  "horse_minus_leader_seconds": 1.2,
+                  "negative_gap_within_tolerance": false,
+                  "race_final_minus_preceding_seconds_per_200m": -0.0333,
+                  "race_delta_within_0_1_seconds_per_200m": true
+                },
+                "gap_change": {
+                  "status": "ok",
+                  "split_gap_to_leader_seconds": 1.2,
+                  "finish_gap_to_winner_seconds": 1.5,
+                  "finish_minus_split_gap_seconds": 0.3,
+                  "direction": "widened"
+                },
+                "position_change": {
+                  "status": "ok",
+                  "comparison_count": 16,
+                  "to_last_600m_rank_max": 11,
+                  "to_last_600m_tie_count": 1,
+                  "direction": "gained",
+                  "to_last_600m_rank": 11,
+                  "last3f_rank": 3,
+                  "finish": 3,
+                  "positions_gained": 8
+                },
+                "interpretation_status": "unknown",
+                "pending": "順位変化・時計差変化を観測し、敗因や克服は別途確認する"
+              }
+            }
+          ],
+          "assessment": "unknown"
+        },
+        "observed_runs": [
+          {
+            "race_id": "202608050103",
+            "date": "2026/11/07",
+            "surface": "ダート",
+            "distance": 1800,
+            "rank": 4,
+            "time": "1:53.8",
+            "margin": "1.1",
+            "passing": "7-9-5-5",
+            "last3f": 38.5
+          },
+          {
+            "race_id": "202608040606",
+            "date": "2026/10/17",
+            "surface": "ダート",
+            "distance": 1800,
+            "rank": 3,
+            "time": "1:54.1",
+            "margin": "1.5",
+            "passing": "12-12-10-8",
+            "last3f": 38.3
           }
         ],
         "assessment": "unknown",
@@ -2347,31 +1646,23 @@
         },
         "past_position_records": [
           {
-            "date": "2026-10-25",
+            "date": "2026/11/07",
             "race_name": "2歳未勝利",
-            "passing": "4-6-8-7",
-            "first_position": 4,
-            "final_position": 7,
+            "passing": "7-9-5-5",
+            "first_position": 7,
+            "final_position": 5,
             "style": "中団"
           },
           {
-            "date": "2026-09-13",
-            "race_name": "2歳未勝利",
-            "passing": "5-5-5-6",
-            "first_position": 5,
-            "final_position": 6,
-            "style": "中団"
-          },
-          {
-            "date": "2026-08-23",
+            "date": "2026/10/17",
             "race_name": "2歳新馬",
-            "passing": "6-6-8-8",
-            "first_position": 6,
+            "passing": "12-12-10-8",
+            "first_position": 12,
             "final_position": 8,
             "style": "中団"
           }
         ],
-        "jockey": "西塚",
+        "jockey": "田口",
         "assessment": "unknown",
         "pending": "今回の位置取りと展開別評価は仮説として確認する"
       },
@@ -2382,31 +1673,768 @@
       },
       "body_and_burden": {
         "source": "race.json + previous_race_analysis.json",
-        "body_weight": "",
-        "body_weight_change": "",
+        "body_weight": "492",
+        "body_weight_change": "-2",
         "carried_weight": "56.0",
         "sex_age": "牡2",
-        "previous_body_weight": 450,
-        "previous_race_id": "202604040403",
+        "previous_body_weight": 494,
+        "previous_race_id": "202608050103",
         "assessment": "unknown",
         "pending": "馬体・斤量単独では状態や能力発揮を判定しない"
       }
     },
     {
-      "horse_id": "2024106149",
-      "horse_number": "11",
-      "horse_name": "バヤールロック",
+      "horse_id": "2024108372",
+      "horse_number": "7",
+      "horse_name": "ブレイヴモナーク",
       "previous_issues": {
         "source": "previous_race_analysis.json",
         "observations": {
-          "race_id": "202608040301",
-          "date": "2026-10-10",
-          "rank": 12,
+          "race_id": "202608050604",
+          "date": "2026/11/22",
+          "rank": 2,
           "surface": "ダート",
           "distance": 1800,
-          "margin": "3.7",
-          "passing": "11-11-12-11",
-          "last3f": 38.9,
+          "margin": "0.2",
+          "passing": "2-2-2-1",
+          "last3f": 38.1,
+          "position_observations": [
+            "前走は前方位置"
+          ],
+          "margin_observations": [
+            "着差は小さい"
+          ],
+          "condition_changes": [],
+          "unknowns": []
+        },
+        "issues": [],
+        "candidates": [],
+        "summary": "明確な課題なし",
+        "cause_assessment": "unknown",
+        "late_observation": {
+          "status": "available_for_review",
+          "source": "runner_pace_context.json",
+          "past_race_id": "202608050604",
+          "past_race_date": "2026-11-22",
+          "clock_comparison": {
+            "status": "ok",
+            "comparison_count": 10,
+            "to_last_600m_seconds": 75.7,
+            "to_last_600m_rank": 2,
+            "to_last_600m_tie_count": 1,
+            "last3f_seconds": 38.1,
+            "last3f_rank": 3
+          },
+          "leader_gap_at_last_600m": {
+            "status": "ok",
+            "split_distance_m": 1200,
+            "horse_elapsed_seconds": 75.7,
+            "leader_elapsed_seconds": 75.6,
+            "horse_minus_leader_seconds": 0.1,
+            "negative_gap_within_tolerance": false,
+            "race_final_minus_preceding_seconds_per_200m": -0.2333,
+            "race_delta_within_0_1_seconds_per_200m": false
+          },
+          "gap_change": {
+            "status": "ok",
+            "split_gap_to_leader_seconds": 0.1,
+            "finish_gap_to_winner_seconds": 0.2,
+            "finish_minus_split_gap_seconds": 0.1,
+            "direction": "widened"
+          },
+          "position_change": {
+            "status": "ok",
+            "comparison_count": 10,
+            "to_last_600m_rank_max": 2,
+            "to_last_600m_tie_count": 1,
+            "direction": "unchanged",
+            "to_last_600m_rank": 2,
+            "last3f_rank": 3,
+            "finish": 2,
+            "positions_gained": 0
+          },
+          "interpretation_status": "unknown",
+          "pending": "順位変化・時計差変化を観測し、敗因や克服は別途確認する"
+        },
+        "late_risk_check": "not_observed_in_comparison",
+        "pending": "前走の観測値だけでは敗因を確定しない"
+      },
+      "issue_resolution": {
+        "issue_refs": [],
+        "registered_evidence": [],
+        "pending": [],
+        "summary": "客観データ上の明確な克服材料なし",
+        "assessment": "unknown",
+        "reason": "根拠の登録と出典内容の確認を区別する"
+      },
+      "condition_fit": {
+        "source": "runner_analysis.json",
+        "experience": {
+          "scope": "evaluated_past_races_only",
+          "evaluated_race_count": 1,
+          "excluded_race_count": 0,
+          "surface": {
+            "status": "observed",
+            "matched_race_count": 1,
+            "known_race_count": 1
+          },
+          "distance_any_surface": {
+            "status": "observed",
+            "matched_race_count": 1,
+            "known_race_count": 1
+          },
+          "surface_and_distance": {
+            "status": "observed",
+            "matched_race_count": 1,
+            "known_race_count": 1
+          },
+          "incompatibility_status": "unknown",
+          "incompatibility_reason": "条件の経験有無・着順だけでは不適性の原因を確定できない"
+        },
+        "reproduction_observations": {
+          "matched_run_count": 1,
+          "comparable_run_count": 1,
+          "runs": [
+            {
+              "race_id": "202608050604",
+              "date": "2026/11/22",
+              "race_name": "2歳新馬",
+              "meeting": "5京都6",
+              "track_condition": "",
+              "finish": 2,
+              "source_pace_code": "M",
+              "comparison": {
+                "status": "available_for_review",
+                "source": "runner_pace_context.json",
+                "past_race_id": "202608050604",
+                "past_race_date": "2026-11-22",
+                "clock_comparison": {
+                  "status": "ok",
+                  "comparison_count": 10,
+                  "to_last_600m_seconds": 75.7,
+                  "to_last_600m_rank": 2,
+                  "to_last_600m_tie_count": 1,
+                  "last3f_seconds": 38.1,
+                  "last3f_rank": 3
+                },
+                "leader_gap_at_last_600m": {
+                  "status": "ok",
+                  "split_distance_m": 1200,
+                  "horse_elapsed_seconds": 75.7,
+                  "leader_elapsed_seconds": 75.6,
+                  "horse_minus_leader_seconds": 0.1,
+                  "negative_gap_within_tolerance": false,
+                  "race_final_minus_preceding_seconds_per_200m": -0.2333,
+                  "race_delta_within_0_1_seconds_per_200m": false
+                },
+                "gap_change": {
+                  "status": "ok",
+                  "split_gap_to_leader_seconds": 0.1,
+                  "finish_gap_to_winner_seconds": 0.2,
+                  "finish_minus_split_gap_seconds": 0.1,
+                  "direction": "widened"
+                },
+                "position_change": {
+                  "status": "ok",
+                  "comparison_count": 10,
+                  "to_last_600m_rank_max": 2,
+                  "to_last_600m_tie_count": 1,
+                  "direction": "unchanged",
+                  "to_last_600m_rank": 2,
+                  "last3f_rank": 3,
+                  "finish": 2,
+                  "positions_gained": 0
+                },
+                "interpretation_status": "unknown",
+                "pending": "順位変化・時計差変化を観測し、敗因や克服は別途確認する"
+              }
+            }
+          ],
+          "assessment": "unknown"
+        },
+        "observed_runs": [
+          {
+            "race_id": "202608050604",
+            "date": "2026/11/22",
+            "surface": "ダート",
+            "distance": 1800,
+            "rank": 2,
+            "time": "1:53.8",
+            "margin": "0.2",
+            "passing": "2-2-2-1",
+            "last3f": 38.1
+          }
+        ],
+        "assessment": "unknown",
+        "pending": "条件経験と、今回能力を出せる根拠を区別する"
+      },
+      "pace_and_position": {
+        "source": "pace_analysis functions + validated runner_history.json",
+        "hypotheses": {
+          "running_style": "逃げ",
+          "likely_leader": true,
+          "slow_pace": "プラス",
+          "middle_pace": "標準",
+          "high_pace": "注意",
+          "pace_dependency": "逃げ成立への依存度高め"
+        },
+        "past_position_records": [
+          {
+            "date": "2026/11/22",
+            "race_name": "2歳新馬",
+            "passing": "2-2-2-1",
+            "first_position": 2,
+            "final_position": 1,
+            "style": "逃げ"
+          }
+        ],
+        "jockey": "鮫島駿",
+        "assessment": "unknown",
+        "pending": "今回の位置取りと展開別評価は仮説として確認する"
+      },
+      "track_fit": {
+        "shared_observation_ref": "race_track_observations",
+        "assessment": "unknown",
+        "pending": "当日傾向と各馬の走り方の適合を照合する"
+      },
+      "body_and_burden": {
+        "source": "race.json + previous_race_analysis.json",
+        "body_weight": "476",
+        "body_weight_change": "-8",
+        "carried_weight": "56.0",
+        "sex_age": "牡2",
+        "previous_body_weight": 484,
+        "previous_race_id": "202608050604",
+        "assessment": "unknown",
+        "pending": "馬体・斤量単独では状態や能力発揮を判定しない"
+      }
+    },
+    {
+      "horse_id": "2024106722",
+      "horse_number": "8",
+      "horse_name": "アイデア",
+      "previous_issues": {
+        "source": "previous_race_analysis.json",
+        "observations": {
+          "race_id": "202608050104",
+          "date": "2026/11/07",
+          "rank": 7,
+          "surface": "芝",
+          "distance": 1600,
+          "margin": "0.8",
+          "passing": "9-8",
+          "last3f": 35.0,
+          "position_observations": [
+            "やや後方からの競馬"
+          ],
+          "margin_observations": [],
+          "condition_changes": [
+            "前走は今回と異なる馬場種別"
+          ],
+          "unknowns": []
+        },
+        "issues": [],
+        "candidates": [],
+        "summary": "前走課題は未確認",
+        "cause_assessment": "unknown",
+        "late_observation": {
+          "status": "available_for_review",
+          "source": "runner_pace_context.json",
+          "past_race_id": "202608050104",
+          "past_race_date": "2026-11-07",
+          "clock_comparison": {
+            "status": "ok",
+            "comparison_count": 15,
+            "to_last_600m_seconds": 60.2,
+            "to_last_600m_rank": 9,
+            "to_last_600m_tie_count": 2,
+            "last3f_seconds": 35.0,
+            "last3f_rank": 8
+          },
+          "leader_gap_at_last_600m": {
+            "status": "ok",
+            "split_distance_m": 1000,
+            "horse_elapsed_seconds": 60.2,
+            "leader_elapsed_seconds": 59.4,
+            "horse_minus_leader_seconds": 0.8,
+            "negative_gap_within_tolerance": false,
+            "race_final_minus_preceding_seconds_per_200m": -0.2667,
+            "race_delta_within_0_1_seconds_per_200m": false
+          },
+          "gap_change": {
+            "status": "ok",
+            "split_gap_to_leader_seconds": 0.8,
+            "finish_gap_to_winner_seconds": 0.8,
+            "finish_minus_split_gap_seconds": 0.0,
+            "direction": "unchanged"
+          },
+          "position_change": {
+            "status": "ok",
+            "comparison_count": 15,
+            "to_last_600m_rank_max": 10,
+            "to_last_600m_tie_count": 2,
+            "direction": "gained",
+            "to_last_600m_rank": 9,
+            "last3f_rank": 8,
+            "finish": 7,
+            "positions_gained": 2
+          },
+          "interpretation_status": "unknown",
+          "pending": "順位変化・時計差変化を観測し、敗因や克服は別途確認する"
+        },
+        "late_risk_check": "not_observed_in_comparison",
+        "pending": "前走の観測値だけでは敗因を確定しない"
+      },
+      "issue_resolution": {
+        "issue_refs": [],
+        "registered_evidence": [],
+        "pending": [
+          "今回の位置取り改善材料を確認",
+          "馬場種別変更への適応材料を確認"
+        ],
+        "summary": "今回の位置取り改善材料を確認 / 馬場種別変更への適応材料を確認",
+        "assessment": "unknown",
+        "reason": "根拠の登録と出典内容の確認を区別する"
+      },
+      "condition_fit": {
+        "source": "runner_analysis.json",
+        "experience": {
+          "scope": "evaluated_past_races_only",
+          "evaluated_race_count": 2,
+          "excluded_race_count": 0,
+          "surface": {
+            "status": "not_observed_in_evaluated_runs",
+            "matched_race_count": 0,
+            "known_race_count": 2
+          },
+          "distance_any_surface": {
+            "status": "not_observed_in_evaluated_runs",
+            "matched_race_count": 0,
+            "known_race_count": 2
+          },
+          "surface_and_distance": {
+            "status": "not_observed_in_evaluated_runs",
+            "matched_race_count": 0,
+            "known_race_count": 2
+          },
+          "incompatibility_status": "unknown",
+          "incompatibility_reason": "条件の経験有無・着順だけでは不適性の原因を確定できない"
+        },
+        "reproduction_observations": {
+          "matched_run_count": 0,
+          "comparable_run_count": 0,
+          "runs": [],
+          "assessment": "unknown"
+        },
+        "observed_runs": [
+          {
+            "race_id": "202608050104",
+            "date": "2026/11/07",
+            "surface": "芝",
+            "distance": 1600,
+            "rank": 7,
+            "time": "1:35.2",
+            "margin": "0.8",
+            "passing": "9-8",
+            "last3f": 35.0
+          },
+          {
+            "race_id": "202608040305",
+            "date": "2026/10/10",
+            "surface": "芝",
+            "distance": 1600,
+            "rank": 4,
+            "time": "1:34.1",
+            "margin": "1.0",
+            "passing": "10-11",
+            "last3f": 34.9
+          }
+        ],
+        "assessment": "unknown",
+        "pending": "条件経験と、今回能力を出せる根拠を区別する"
+      },
+      "pace_and_position": {
+        "source": "pace_analysis functions + validated runner_history.json",
+        "hypotheses": {
+          "running_style": "後方",
+          "likely_leader": false,
+          "slow_pace": "注意",
+          "middle_pace": "標準",
+          "high_pace": "プラス",
+          "pace_dependency": "位置取りの自由度あり"
+        },
+        "past_position_records": [
+          {
+            "date": "2026/11/07",
+            "race_name": "2歳未勝利",
+            "passing": "9-8",
+            "first_position": 9,
+            "final_position": 8,
+            "style": "中団"
+          },
+          {
+            "date": "2026/10/10",
+            "race_name": "2歳新馬",
+            "passing": "10-11",
+            "first_position": 10,
+            "final_position": 11,
+            "style": "後方"
+          }
+        ],
+        "jockey": "小沢",
+        "assessment": "unknown",
+        "pending": "今回の位置取りと展開別評価は仮説として確認する"
+      },
+      "track_fit": {
+        "shared_observation_ref": "race_track_observations",
+        "assessment": "unknown",
+        "pending": "当日傾向と各馬の走り方の適合を照合する"
+      },
+      "body_and_burden": {
+        "source": "race.json + previous_race_analysis.json",
+        "body_weight": "486",
+        "body_weight_change": "+2",
+        "carried_weight": "56.0",
+        "sex_age": "牡2",
+        "previous_body_weight": 484,
+        "previous_race_id": "202608050104",
+        "assessment": "unknown",
+        "pending": "馬体・斤量単独では状態や能力発揮を判定しない"
+      }
+    },
+    {
+      "horse_id": "2024101887",
+      "horse_number": "9",
+      "horse_name": "ミンコフスキー",
+      "previous_issues": {
+        "source": "previous_race_analysis.json",
+        "observations": {
+          "race_id": "202609050101",
+          "date": "2026/12/05",
+          "rank": 4,
+          "surface": "ダート",
+          "distance": 1400,
+          "margin": "0.9",
+          "passing": "6-4",
+          "last3f": 38.0,
+          "position_observations": [],
+          "margin_observations": [],
+          "condition_changes": [
+            "前走から距離延長"
+          ],
+          "unknowns": []
+        },
+        "issues": [],
+        "candidates": [],
+        "summary": "今回条件の確認待ち",
+        "cause_assessment": "unknown",
+        "late_observation": {
+          "status": "available_for_review",
+          "source": "runner_pace_context.json",
+          "past_race_id": "202609050101",
+          "past_race_date": "2026-12-05",
+          "clock_comparison": {
+            "status": "ok",
+            "comparison_count": 11,
+            "to_last_600m_seconds": 47.7,
+            "to_last_600m_rank": 6,
+            "to_last_600m_tie_count": 1,
+            "last3f_seconds": 38.0,
+            "last3f_rank": 4
+          },
+          "leader_gap_at_last_600m": {
+            "status": "ok",
+            "split_distance_m": 800,
+            "horse_elapsed_seconds": 47.7,
+            "leader_elapsed_seconds": 47.0,
+            "horse_minus_leader_seconds": 0.7,
+            "negative_gap_within_tolerance": false,
+            "race_final_minus_preceding_seconds_per_200m": 1.0,
+            "race_delta_within_0_1_seconds_per_200m": false
+          },
+          "gap_change": {
+            "status": "ok",
+            "split_gap_to_leader_seconds": 0.7,
+            "finish_gap_to_winner_seconds": 0.9,
+            "finish_minus_split_gap_seconds": 0.2,
+            "direction": "widened"
+          },
+          "position_change": {
+            "status": "ok",
+            "comparison_count": 11,
+            "to_last_600m_rank_max": 6,
+            "to_last_600m_tie_count": 1,
+            "direction": "gained",
+            "to_last_600m_rank": 6,
+            "last3f_rank": 4,
+            "finish": 4,
+            "positions_gained": 2
+          },
+          "interpretation_status": "unknown",
+          "pending": "順位変化・時計差変化を観測し、敗因や克服は別途確認する"
+        },
+        "late_risk_check": "not_observed_in_comparison",
+        "pending": "前走の観測値だけでは敗因を確定しない"
+      },
+      "issue_resolution": {
+        "issue_refs": [],
+        "registered_evidence": [],
+        "pending": [
+          "距離延長による追走負荷・持続力適性を確認"
+        ],
+        "summary": "距離延長による追走負荷・持続力適性を確認",
+        "assessment": "unknown",
+        "reason": "根拠の登録と出典内容の確認を区別する"
+      },
+      "condition_fit": {
+        "source": "runner_analysis.json",
+        "experience": {
+          "scope": "evaluated_past_races_only",
+          "evaluated_race_count": 3,
+          "excluded_race_count": 0,
+          "surface": {
+            "status": "observed",
+            "matched_race_count": 3,
+            "known_race_count": 3
+          },
+          "distance_any_surface": {
+            "status": "observed",
+            "matched_race_count": 2,
+            "known_race_count": 3
+          },
+          "surface_and_distance": {
+            "status": "observed",
+            "matched_race_count": 2,
+            "known_race_count": 3
+          },
+          "incompatibility_status": "unknown",
+          "incompatibility_reason": "条件の経験有無・着順だけでは不適性の原因を確定できない"
+        },
+        "reproduction_observations": {
+          "matched_run_count": 2,
+          "comparable_run_count": 2,
+          "runs": [
+            {
+              "race_id": "202609040903",
+              "date": "2026/09/27",
+              "race_name": "2歳未勝利",
+              "meeting": "4阪神9",
+              "track_condition": "",
+              "finish": 4,
+              "source_pace_code": "M",
+              "comparison": {
+                "status": "available_for_review",
+                "source": "runner_pace_context.json",
+                "past_race_id": "202609040903",
+                "past_race_date": "2026-09-27",
+                "clock_comparison": {
+                  "status": "ok",
+                  "comparison_count": 9,
+                  "to_last_600m_seconds": 76.5,
+                  "to_last_600m_rank": 2,
+                  "to_last_600m_tie_count": 1,
+                  "last3f_seconds": 39.5,
+                  "last3f_rank": 4
+                },
+                "leader_gap_at_last_600m": {
+                  "status": "ok",
+                  "split_distance_m": 1200,
+                  "horse_elapsed_seconds": 76.5,
+                  "leader_elapsed_seconds": 76.4,
+                  "horse_minus_leader_seconds": 0.1,
+                  "negative_gap_within_tolerance": false,
+                  "race_final_minus_preceding_seconds_per_200m": -0.2667,
+                  "race_delta_within_0_1_seconds_per_200m": false
+                },
+                "gap_change": {
+                  "status": "ok",
+                  "split_gap_to_leader_seconds": 0.1,
+                  "finish_gap_to_winner_seconds": 1.9,
+                  "finish_minus_split_gap_seconds": 1.8,
+                  "direction": "widened"
+                },
+                "position_change": {
+                  "status": "ok",
+                  "comparison_count": 9,
+                  "to_last_600m_rank_max": 2,
+                  "to_last_600m_tie_count": 1,
+                  "direction": "lost",
+                  "to_last_600m_rank": 2,
+                  "last3f_rank": 4,
+                  "finish": 4,
+                  "positions_gained": -2
+                },
+                "interpretation_status": "unknown",
+                "pending": "順位変化・時計差変化を観測し、敗因や克服は別途確認する"
+              }
+            },
+            {
+              "race_id": "202609040306",
+              "date": "2026/09/12",
+              "race_name": "2歳新馬",
+              "meeting": "4阪神3",
+              "track_condition": "",
+              "finish": 3,
+              "source_pace_code": "S",
+              "comparison": {
+                "status": "available_for_review",
+                "source": "runner_pace_context.json",
+                "past_race_id": "202609040306",
+                "past_race_date": "2026-09-12",
+                "clock_comparison": {
+                  "status": "ok",
+                  "comparison_count": 8,
+                  "to_last_600m_seconds": 78.9,
+                  "to_last_600m_rank": 2,
+                  "to_last_600m_tie_count": 3,
+                  "last3f_seconds": 38.1,
+                  "last3f_rank": 3
+                },
+                "leader_gap_at_last_600m": {
+                  "status": "ok",
+                  "split_distance_m": 1200,
+                  "horse_elapsed_seconds": 78.9,
+                  "leader_elapsed_seconds": 78.6,
+                  "horse_minus_leader_seconds": 0.3,
+                  "negative_gap_within_tolerance": false,
+                  "race_final_minus_preceding_seconds_per_200m": -1.1333,
+                  "race_delta_within_0_1_seconds_per_200m": false
+                },
+                "gap_change": {
+                  "status": "ok",
+                  "split_gap_to_leader_seconds": 0.3,
+                  "finish_gap_to_winner_seconds": 1.5,
+                  "finish_minus_split_gap_seconds": 1.2,
+                  "direction": "widened"
+                },
+                "position_change": {
+                  "status": "ok",
+                  "comparison_count": 8,
+                  "to_last_600m_rank_max": 4,
+                  "to_last_600m_tie_count": 3,
+                  "direction": "undetermined",
+                  "to_last_600m_rank": 2,
+                  "last3f_rank": 3,
+                  "finish": 3,
+                  "positions_gained": -1
+                },
+                "interpretation_status": "unknown",
+                "pending": "順位変化・時計差変化を観測し、敗因や克服は別途確認する"
+              }
+            }
+          ],
+          "assessment": "unknown"
+        },
+        "observed_runs": [
+          {
+            "race_id": "202609050101",
+            "date": "2026/12/05",
+            "surface": "ダート",
+            "distance": 1400,
+            "rank": 4,
+            "time": "1:25.7",
+            "margin": "0.9",
+            "passing": "6-4",
+            "last3f": 38.0
+          },
+          {
+            "race_id": "202609040903",
+            "date": "2026/09/27",
+            "surface": "ダート",
+            "distance": 1800,
+            "rank": 4,
+            "time": "1:56.0",
+            "margin": "1.9",
+            "passing": "2-2-2-2",
+            "last3f": 39.5
+          },
+          {
+            "race_id": "202609040306",
+            "date": "2026/09/12",
+            "surface": "ダート",
+            "distance": 1800,
+            "rank": 3,
+            "time": "1:57.0",
+            "margin": "1.5",
+            "passing": "2-2-2-4",
+            "last3f": 38.1
+          }
+        ],
+        "assessment": "unknown",
+        "pending": "条件経験と、今回能力を出せる根拠を区別する"
+      },
+      "pace_and_position": {
+        "source": "pace_analysis functions + validated runner_history.json",
+        "hypotheses": {
+          "running_style": "先行",
+          "likely_leader": false,
+          "slow_pace": "プラス",
+          "middle_pace": "プラス",
+          "high_pace": "標準",
+          "pace_dependency": "前目の位置を取れるかが重要"
+        },
+        "past_position_records": [
+          {
+            "date": "2026/12/05",
+            "race_name": "2歳未勝利",
+            "passing": "6-4",
+            "first_position": 6,
+            "final_position": 4,
+            "style": "先行"
+          },
+          {
+            "date": "2026/09/27",
+            "race_name": "2歳未勝利",
+            "passing": "2-2-2-2",
+            "first_position": 2,
+            "final_position": 2,
+            "style": "先行"
+          },
+          {
+            "date": "2026/09/12",
+            "race_name": "2歳新馬",
+            "passing": "2-2-2-4",
+            "first_position": 2,
+            "final_position": 4,
+            "style": "先行"
+          }
+        ],
+        "jockey": "高杉",
+        "assessment": "unknown",
+        "pending": "今回の位置取りと展開別評価は仮説として確認する"
+      },
+      "track_fit": {
+        "shared_observation_ref": "race_track_observations",
+        "assessment": "unknown",
+        "pending": "当日傾向と各馬の走り方の適合を照合する"
+      },
+      "body_and_burden": {
+        "source": "race.json + previous_race_analysis.json",
+        "body_weight": "486",
+        "body_weight_change": "0",
+        "carried_weight": "56.0",
+        "sex_age": "牡2",
+        "previous_body_weight": 486,
+        "previous_race_id": "202609050101",
+        "assessment": "unknown",
+        "pending": "馬体・斤量単独では状態や能力発揮を判定しない"
+      }
+    },
+    {
+      "horse_id": "2024106804",
+      "horse_number": "10",
+      "horse_name": "カリスマン",
+      "previous_issues": {
+        "source": "previous_race_analysis.json",
+        "observations": {
+          "race_id": "202603030503",
+          "date": "2026/11/21",
+          "rank": 9,
+          "surface": "ダート",
+          "distance": 1700,
+          "margin": "2.5",
+          "passing": "8-10-11-10",
+          "last3f": 37.3,
           "position_observations": [
             "後方位置依存"
           ],
@@ -2426,544 +2454,42 @@
         "late_observation": {
           "status": "available_for_review",
           "source": "runner_pace_context.json",
-          "past_race_id": "202608040301",
-          "past_race_date": "2026-10-10",
+          "past_race_id": "202603030503",
+          "past_race_date": "2026-11-21",
           "clock_comparison": {
             "status": "ok",
-            "comparison_count": 14,
-            "to_last_600m_seconds": 78.6,
-            "to_last_600m_rank": 12,
-            "to_last_600m_tie_count": 1,
-            "last3f_seconds": 38.9,
-            "last3f_rank": 10
-          },
-          "leader_gap_at_last_600m": {
-            "status": "ok",
-            "split_distance_m": 1200,
-            "horse_elapsed_seconds": 78.6,
-            "leader_elapsed_seconds": 76.8,
-            "horse_minus_leader_seconds": 1.8,
-            "negative_gap_within_tolerance": false,
-            "race_final_minus_preceding_seconds_per_200m": -0.7,
-            "race_delta_within_0_1_seconds_per_200m": false
-          },
-          "gap_change": {
-            "status": "ok",
-            "split_gap_to_leader_seconds": 1.8,
-            "finish_gap_to_winner_seconds": 3.7,
-            "finish_minus_split_gap_seconds": 1.9,
-            "direction": "widened"
-          },
-          "position_change": {
-            "status": "ok",
-            "comparison_count": 14,
-            "to_last_600m_rank_max": 12,
-            "to_last_600m_tie_count": 1,
-            "direction": "unchanged",
-            "to_last_600m_rank": 12,
-            "last3f_rank": 10,
-            "finish": 12,
-            "positions_gained": 0
-          },
-          "interpretation_status": "unknown",
-          "pending": "順位変化・時計差変化を観測し、敗因や克服は別途確認する"
-        },
-        "late_risk_check": "not_observed_in_comparison",
-        "pending": "前走の観測値だけでは敗因を確定しない"
-      },
-      "issue_resolution": {
-        "issue_refs": [],
-        "registered_evidence": [],
-        "pending": [
-          "今回の位置取り改善材料を確認"
-        ],
-        "summary": "課題候補の克服未確認 / 今回の位置取り改善材料を確認",
-        "assessment": "unknown",
-        "reason": "根拠の登録と出典内容の確認を区別する"
-      },
-      "condition_fit": {
-        "source": "runner_analysis.json",
-        "experience": {
-          "scope": "evaluated_past_races_only",
-          "evaluated_race_count": 2,
-          "excluded_race_count": 0,
-          "surface": {
-            "status": "observed",
-            "matched_race_count": 1,
-            "known_race_count": 2
-          },
-          "distance_any_surface": {
-            "status": "observed",
-            "matched_race_count": 1,
-            "known_race_count": 2
-          },
-          "surface_and_distance": {
-            "status": "observed",
-            "matched_race_count": 1,
-            "known_race_count": 2
-          },
-          "incompatibility_status": "unknown",
-          "incompatibility_reason": "条件の経験有無・着順だけでは不適性の原因を確定できない"
-        },
-        "reproduction_observations": {
-          "matched_run_count": 1,
-          "comparable_run_count": 1,
-          "runs": [
-            {
-              "race_id": "202608040301",
-              "date": "2026-10-10",
-              "race_name": "2歳未勝利",
-              "meeting": "京都",
-              "track_condition": "良",
-              "finish": 12,
-              "source_pace_code": "S",
-              "comparison": {
-                "status": "available_for_review",
-                "source": "runner_pace_context.json",
-                "past_race_id": "202608040301",
-                "past_race_date": "2026-10-10",
-                "clock_comparison": {
-                  "status": "ok",
-                  "comparison_count": 14,
-                  "to_last_600m_seconds": 78.6,
-                  "to_last_600m_rank": 12,
-                  "to_last_600m_tie_count": 1,
-                  "last3f_seconds": 38.9,
-                  "last3f_rank": 10
-                },
-                "leader_gap_at_last_600m": {
-                  "status": "ok",
-                  "split_distance_m": 1200,
-                  "horse_elapsed_seconds": 78.6,
-                  "leader_elapsed_seconds": 76.8,
-                  "horse_minus_leader_seconds": 1.8,
-                  "negative_gap_within_tolerance": false,
-                  "race_final_minus_preceding_seconds_per_200m": -0.7,
-                  "race_delta_within_0_1_seconds_per_200m": false
-                },
-                "gap_change": {
-                  "status": "ok",
-                  "split_gap_to_leader_seconds": 1.8,
-                  "finish_gap_to_winner_seconds": 3.7,
-                  "finish_minus_split_gap_seconds": 1.9,
-                  "direction": "widened"
-                },
-                "position_change": {
-                  "status": "ok",
-                  "comparison_count": 14,
-                  "to_last_600m_rank_max": 12,
-                  "to_last_600m_tie_count": 1,
-                  "direction": "unchanged",
-                  "to_last_600m_rank": 12,
-                  "last3f_rank": 10,
-                  "finish": 12,
-                  "positions_gained": 0
-                },
-                "interpretation_status": "unknown",
-                "pending": "順位変化・時計差変化を観測し、敗因や克服は別途確認する"
-              }
-            }
-          ],
-          "assessment": "unknown"
-        },
-        "observed_runs": [
-          {
-            "race_id": "202608040301",
-            "date": "2026-10-10",
-            "surface": "ダート",
-            "distance": 1800,
-            "rank": 12,
-            "time": "1:57.5",
-            "margin": "3.7",
-            "passing": "11-11-12-11",
-            "last3f": 38.9
-          },
-          {
-            "race_id": "202607030202",
-            "date": "2026-08-23",
-            "surface": "芝",
-            "distance": 2000,
-            "rank": 7,
-            "time": "2:05.0",
-            "margin": "2.3",
-            "passing": "8-8-8-8",
-            "last3f": 35.5
-          }
-        ],
-        "assessment": "unknown",
-        "pending": "条件経験と、今回能力を出せる根拠を区別する"
-      },
-      "pace_and_position": {
-        "source": "pace_analysis functions + validated runner_history.json",
-        "hypotheses": {
-          "running_style": "後方",
-          "likely_leader": false,
-          "slow_pace": "注意",
-          "middle_pace": "標準",
-          "high_pace": "プラス",
-          "pace_dependency": "位置取りの自由度あり"
-        },
-        "past_position_records": [
-          {
-            "date": "2026-10-10",
-            "race_name": "2歳未勝利",
-            "passing": "11-11-12-11",
-            "first_position": 11,
-            "final_position": 11,
-            "style": "後方"
-          },
-          {
-            "date": "2026-08-23",
-            "race_name": "2歳新馬",
-            "passing": "8-8-8-8",
-            "first_position": 8,
-            "final_position": 8,
-            "style": "中団"
-          }
-        ],
-        "jockey": "岩田康",
-        "assessment": "unknown",
-        "pending": "今回の位置取りと展開別評価は仮説として確認する"
-      },
-      "track_fit": {
-        "shared_observation_ref": "race_track_observations",
-        "assessment": "unknown",
-        "pending": "当日傾向と各馬の走り方の適合を照合する"
-      },
-      "body_and_burden": {
-        "source": "race.json + previous_race_analysis.json",
-        "body_weight": "",
-        "body_weight_change": "",
-        "carried_weight": "56.0",
-        "sex_age": "牡2",
-        "previous_body_weight": 452,
-        "previous_race_id": "202608040301",
-        "assessment": "unknown",
-        "pending": "馬体・斤量単独では状態や能力発揮を判定しない"
-      }
-    },
-    {
-      "horse_id": "2024105033",
-      "horse_number": "12",
-      "horse_name": "メイクアマーク",
-      "previous_issues": {
-        "source": "previous_race_analysis.json",
-        "observations": {
-          "race_id": "202609040903",
-          "date": "2026-09-27",
-          "rank": 9,
-          "surface": "ダート",
-          "distance": 1800,
-          "margin": "5.8",
-          "passing": "9-9-9-9",
-          "last3f": 41.2,
-          "position_observations": [
-            "やや後方からの競馬"
-          ],
-          "margin_observations": [
-            "着差が大きい"
-          ],
-          "condition_changes": [],
-          "unknowns": []
-        },
-        "issues": [],
-        "candidates": [
-          "やや後方からの競馬",
-          "着差が大きい"
-        ],
-        "summary": "課題候補あり・克服未確認（やや後方からの競馬、着差が大きい）",
-        "cause_assessment": "unknown",
-        "late_observation": {
-          "status": "available_for_review",
-          "source": "runner_pace_context.json",
-          "past_race_id": "202609040903",
-          "past_race_date": "2026-09-27",
-          "clock_comparison": {
-            "status": "ok",
-            "comparison_count": 9,
-            "to_last_600m_seconds": 78.7,
-            "to_last_600m_rank": 9,
-            "to_last_600m_tie_count": 1,
-            "last3f_seconds": 41.2,
-            "last3f_rank": 6
-          },
-          "leader_gap_at_last_600m": {
-            "status": "ok",
-            "split_distance_m": 1200,
-            "horse_elapsed_seconds": 78.7,
-            "leader_elapsed_seconds": 76.4,
-            "horse_minus_leader_seconds": 2.3,
-            "negative_gap_within_tolerance": false,
-            "race_final_minus_preceding_seconds_per_200m": -0.2667,
-            "race_delta_within_0_1_seconds_per_200m": false
-          },
-          "gap_change": {
-            "status": "ok",
-            "split_gap_to_leader_seconds": 2.3,
-            "finish_gap_to_winner_seconds": 5.8,
-            "finish_minus_split_gap_seconds": 3.5,
-            "direction": "widened"
-          },
-          "position_change": {
-            "status": "ok",
-            "comparison_count": 9,
-            "to_last_600m_rank_max": 9,
-            "to_last_600m_tie_count": 1,
-            "direction": "unchanged",
-            "to_last_600m_rank": 9,
-            "last3f_rank": 6,
-            "finish": 9,
-            "positions_gained": 0
-          },
-          "interpretation_status": "unknown",
-          "pending": "順位変化・時計差変化を観測し、敗因や克服は別途確認する"
-        },
-        "late_risk_check": "not_observed_in_comparison",
-        "pending": "前走の観測値だけでは敗因を確定しない"
-      },
-      "issue_resolution": {
-        "issue_refs": [],
-        "registered_evidence": [],
-        "pending": [
-          "今回の位置取り改善材料を確認"
-        ],
-        "summary": "課題候補の克服未確認 / 今回の位置取り改善材料を確認",
-        "assessment": "unknown",
-        "reason": "根拠の登録と出典内容の確認を区別する"
-      },
-      "condition_fit": {
-        "source": "runner_analysis.json",
-        "experience": {
-          "scope": "evaluated_past_races_only",
-          "evaluated_race_count": 2,
-          "excluded_race_count": 0,
-          "surface": {
-            "status": "observed",
-            "matched_race_count": 2,
-            "known_race_count": 2
-          },
-          "distance_any_surface": {
-            "status": "observed",
-            "matched_race_count": 1,
-            "known_race_count": 2
-          },
-          "surface_and_distance": {
-            "status": "observed",
-            "matched_race_count": 1,
-            "known_race_count": 2
-          },
-          "incompatibility_status": "unknown",
-          "incompatibility_reason": "条件の経験有無・着順だけでは不適性の原因を確定できない"
-        },
-        "reproduction_observations": {
-          "matched_run_count": 1,
-          "comparable_run_count": 1,
-          "runs": [
-            {
-              "race_id": "202609040903",
-              "date": "2026-09-27",
-              "race_name": "2歳未勝利",
-              "meeting": "阪神",
-              "track_condition": "良",
-              "finish": 9,
-              "source_pace_code": "M",
-              "comparison": {
-                "status": "available_for_review",
-                "source": "runner_pace_context.json",
-                "past_race_id": "202609040903",
-                "past_race_date": "2026-09-27",
-                "clock_comparison": {
-                  "status": "ok",
-                  "comparison_count": 9,
-                  "to_last_600m_seconds": 78.7,
-                  "to_last_600m_rank": 9,
-                  "to_last_600m_tie_count": 1,
-                  "last3f_seconds": 41.2,
-                  "last3f_rank": 6
-                },
-                "leader_gap_at_last_600m": {
-                  "status": "ok",
-                  "split_distance_m": 1200,
-                  "horse_elapsed_seconds": 78.7,
-                  "leader_elapsed_seconds": 76.4,
-                  "horse_minus_leader_seconds": 2.3,
-                  "negative_gap_within_tolerance": false,
-                  "race_final_minus_preceding_seconds_per_200m": -0.2667,
-                  "race_delta_within_0_1_seconds_per_200m": false
-                },
-                "gap_change": {
-                  "status": "ok",
-                  "split_gap_to_leader_seconds": 2.3,
-                  "finish_gap_to_winner_seconds": 5.8,
-                  "finish_minus_split_gap_seconds": 3.5,
-                  "direction": "widened"
-                },
-                "position_change": {
-                  "status": "ok",
-                  "comparison_count": 9,
-                  "to_last_600m_rank_max": 9,
-                  "to_last_600m_tie_count": 1,
-                  "direction": "unchanged",
-                  "to_last_600m_rank": 9,
-                  "last3f_rank": 6,
-                  "finish": 9,
-                  "positions_gained": 0
-                },
-                "interpretation_status": "unknown",
-                "pending": "順位変化・時計差変化を観測し、敗因や克服は別途確認する"
-              }
-            }
-          ],
-          "assessment": "unknown"
-        },
-        "observed_runs": [
-          {
-            "race_id": "202609040903",
-            "date": "2026-09-27",
-            "surface": "ダート",
-            "distance": 1800,
-            "rank": 9,
-            "time": "1:59.9",
-            "margin": "5.8",
-            "passing": "9-9-9-9",
-            "last3f": 41.2
-          },
-          {
-            "race_id": "202603020306",
-            "date": "2026-07-04",
-            "surface": "ダート",
-            "distance": 1700,
-            "rank": 12,
-            "time": "1:51.4",
-            "margin": "4.9",
-            "passing": "15-15-15-15",
-            "last3f": 40.0
-          }
-        ],
-        "assessment": "unknown",
-        "pending": "条件経験と、今回能力を出せる根拠を区別する"
-      },
-      "pace_and_position": {
-        "source": "pace_analysis functions + validated runner_history.json",
-        "hypotheses": {
-          "running_style": "後方",
-          "likely_leader": false,
-          "slow_pace": "注意",
-          "middle_pace": "標準",
-          "high_pace": "プラス",
-          "pace_dependency": "前崩れ依存度高め"
-        },
-        "past_position_records": [
-          {
-            "date": "2026-09-27",
-            "race_name": "2歳未勝利",
-            "passing": "9-9-9-9",
-            "first_position": 9,
-            "final_position": 9,
-            "style": "後方"
-          },
-          {
-            "date": "2026-07-04",
-            "race_name": "2歳新馬",
-            "passing": "15-15-15-15",
-            "first_position": 15,
-            "final_position": 15,
-            "style": "後方"
-          }
-        ],
-        "jockey": "酒井",
-        "assessment": "unknown",
-        "pending": "今回の位置取りと展開別評価は仮説として確認する"
-      },
-      "track_fit": {
-        "shared_observation_ref": "race_track_observations",
-        "assessment": "unknown",
-        "pending": "当日傾向と各馬の走り方の適合を照合する"
-      },
-      "body_and_burden": {
-        "source": "race.json + previous_race_analysis.json",
-        "body_weight": "",
-        "body_weight_change": "",
-        "carried_weight": "56.0",
-        "sex_age": "セ2",
-        "previous_body_weight": 492,
-        "previous_race_id": "202609040903",
-        "assessment": "unknown",
-        "pending": "馬体・斤量単独では状態や能力発揮を判定しない"
-      }
-    },
-    {
-      "horse_id": "2024104684",
-      "horse_number": "13",
-      "horse_name": "トリオノチカラ",
-      "previous_issues": {
-        "source": "previous_race_analysis.json",
-        "observations": {
-          "race_id": "202610020406",
-          "date": "2026-07-05",
-          "rank": 9,
-          "surface": "ダート",
-          "distance": 1700,
-          "margin": "4.9",
-          "passing": "6-9-11-11",
-          "last3f": 40.8,
-          "position_observations": [
-            "後方位置依存",
-            "道中で位置を下げた"
-          ],
-          "margin_observations": [
-            "着差が大きい"
-          ],
-          "condition_changes": [],
-          "unknowns": []
-        },
-        "issues": [],
-        "candidates": [
-          "後方位置依存",
-          "道中で位置を下げた",
-          "着差が大きい"
-        ],
-        "summary": "課題候補あり・克服未確認（後方位置依存、道中で位置を下げた、着差が大きい）",
-        "cause_assessment": "unknown",
-        "late_observation": {
-          "status": "available_for_review",
-          "source": "runner_pace_context.json",
-          "past_race_id": "202610020406",
-          "past_race_date": "2026-07-05",
-          "clock_comparison": {
-            "status": "ok",
-            "comparison_count": 11,
-            "to_last_600m_seconds": 69.2,
+            "comparison_count": 15,
+            "to_last_600m_seconds": 69.1,
             "to_last_600m_rank": 11,
             "to_last_600m_tie_count": 1,
-            "last3f_seconds": 40.8,
-            "last3f_rank": 9
+            "last3f_seconds": 37.3,
+            "last3f_rank": 5
           },
           "leader_gap_at_last_600m": {
             "status": "ok",
             "split_distance_m": 1100,
-            "horse_elapsed_seconds": 69.2,
-            "leader_elapsed_seconds": 67.9,
+            "horse_elapsed_seconds": 69.1,
+            "leader_elapsed_seconds": 67.8,
             "horse_minus_leader_seconds": 1.3,
             "negative_gap_within_tolerance": false,
-            "race_final_minus_preceding_seconds_per_200m": -0.0667,
-            "race_delta_within_0_1_seconds_per_200m": true
+            "race_final_minus_preceding_seconds_per_200m": -0.5333,
+            "race_delta_within_0_1_seconds_per_200m": false
           },
           "gap_change": {
             "status": "ok",
             "split_gap_to_leader_seconds": 1.3,
-            "finish_gap_to_winner_seconds": 4.9,
-            "finish_minus_split_gap_seconds": 3.6,
+            "finish_gap_to_winner_seconds": 2.5,
+            "finish_minus_split_gap_seconds": 1.2,
             "direction": "widened"
           },
           "position_change": {
             "status": "ok",
-            "comparison_count": 11,
+            "comparison_count": 15,
             "to_last_600m_rank_max": 11,
             "to_last_600m_tie_count": 1,
             "direction": "gained",
             "to_last_600m_rank": 11,
-            "last3f_rank": 9,
+            "last3f_rank": 5,
             "finish": 9,
             "positions_gained": 2
           },
@@ -2987,22 +2513,22 @@
         "source": "runner_analysis.json",
         "experience": {
           "scope": "evaluated_past_races_only",
-          "evaluated_race_count": 1,
+          "evaluated_race_count": 4,
           "excluded_race_count": 0,
           "surface": {
             "status": "observed",
-            "matched_race_count": 1,
-            "known_race_count": 1
+            "matched_race_count": 2,
+            "known_race_count": 4
           },
           "distance_any_surface": {
-            "status": "not_observed_in_evaluated_runs",
-            "matched_race_count": 0,
-            "known_race_count": 1
+            "status": "observed",
+            "matched_race_count": 2,
+            "known_race_count": 4
           },
           "surface_and_distance": {
             "status": "not_observed_in_evaluated_runs",
             "matched_race_count": 0,
-            "known_race_count": 1
+            "known_race_count": 4
           },
           "incompatibility_status": "unknown",
           "incompatibility_reason": "条件の経験有無・着順だけでは不適性の原因を確定できない"
@@ -3015,15 +2541,48 @@
         },
         "observed_runs": [
           {
-            "race_id": "202610020406",
-            "date": "2026-07-05",
+            "race_id": "202603030503",
+            "date": "2026/11/21",
             "surface": "ダート",
             "distance": 1700,
             "rank": 9,
-            "time": "1:50.0",
-            "margin": "4.9",
-            "passing": "6-9-11-11",
-            "last3f": 40.8
+            "time": "1:46.4",
+            "margin": "2.5",
+            "passing": "8-10-11-10",
+            "last3f": 37.3
+          },
+          {
+            "race_id": "202601020501",
+            "date": "2026/09/05",
+            "surface": "ダート",
+            "distance": 1700,
+            "rank": 6,
+            "time": "1:47.3",
+            "margin": "2.1",
+            "passing": "6-5-5-4",
+            "last3f": 40.0
+          },
+          {
+            "race_id": "202601010702",
+            "date": "2026/08/15",
+            "surface": "芝",
+            "distance": 1800,
+            "rank": 9,
+            "time": "1:50.5",
+            "margin": "1.4",
+            "passing": "10-10-10-10",
+            "last3f": 36.0
+          },
+          {
+            "race_id": "202602011205",
+            "date": "2026/07/19",
+            "surface": "芝",
+            "distance": 1800,
+            "rank": 11,
+            "time": "1:52.4",
+            "margin": "1.3",
+            "passing": "8-9-8-8",
+            "last3f": 38.1
           }
         ],
         "assessment": "unknown",
@@ -3037,19 +2596,43 @@
           "slow_pace": "注意",
           "middle_pace": "標準",
           "high_pace": "プラス",
-          "pace_dependency": "前崩れ依存度高め"
+          "pace_dependency": "位置取りの自由度あり"
         },
         "past_position_records": [
           {
-            "date": "2026-07-05",
-            "race_name": "2歳新馬",
-            "passing": "6-9-11-11",
-            "first_position": 6,
-            "final_position": 11,
+            "date": "2026/11/21",
+            "race_name": "2歳未勝利",
+            "passing": "8-10-11-10",
+            "first_position": 8,
+            "final_position": 10,
             "style": "後方"
+          },
+          {
+            "date": "2026/09/05",
+            "race_name": "2歳未勝利",
+            "passing": "6-5-5-4",
+            "first_position": 6,
+            "final_position": 4,
+            "style": "先行"
+          },
+          {
+            "date": "2026/08/15",
+            "race_name": "2歳未勝利",
+            "passing": "10-10-10-10",
+            "first_position": 10,
+            "final_position": 10,
+            "style": "後方"
+          },
+          {
+            "date": "2026/07/19",
+            "race_name": "2歳新馬",
+            "passing": "8-9-8-8",
+            "first_position": 8,
+            "final_position": 8,
+            "style": "中団"
           }
         ],
-        "jockey": "亀田",
+        "jockey": "△ 石神道",
         "assessment": "unknown",
         "pending": "今回の位置取りと展開別評価は仮説として確認する"
       },
@@ -3060,83 +2643,278 @@
       },
       "body_and_burden": {
         "source": "race.json + previous_race_analysis.json",
-        "body_weight": "",
-        "body_weight_change": "",
-        "carried_weight": "56.0",
-        "sex_age": "牡2",
-        "previous_body_weight": 482,
-        "previous_race_id": "202610020406",
+        "body_weight": "434",
+        "body_weight_change": "+4",
+        "carried_weight": "54.0",
+        "sex_age": "セ2",
+        "previous_body_weight": 430,
+        "previous_race_id": "202603030503",
         "assessment": "unknown",
         "pending": "馬体・斤量単独では状態や能力発揮を判定しない"
       }
     },
     {
-      "horse_id": "2024105933",
-      "horse_number": "14",
-      "horse_name": "サンライズサンダー",
+      "horse_id": "2024104220",
+      "horse_number": "11",
+      "horse_name": "ストロングボイス",
       "previous_issues": {
         "source": "previous_race_analysis.json",
         "observations": {
-          "race_id": "202608040504",
-          "date": "2026-10-12",
-          "rank": 4,
-          "surface": "ダート",
-          "distance": 1800,
-          "margin": "0.8",
-          "passing": "11-9-7-6",
-          "last3f": 37.7,
+          "race_id": "202605050902",
+          "date": "2026/11/30",
+          "rank": 8,
+          "surface": "芝",
+          "distance": 2000,
+          "margin": "0.6",
+          "passing": "9-9-9",
+          "last3f": 34.8,
           "position_observations": [
-            "道中から位置を押し上げた"
+            "やや後方からの競馬"
           ],
           "margin_observations": [],
-          "condition_changes": [],
+          "condition_changes": [
+            "前走は今回と異なる馬場種別"
+          ],
           "unknowns": []
         },
         "issues": [],
         "candidates": [],
-        "summary": "明確な課題なし",
+        "summary": "前走課題は未確認",
         "cause_assessment": "unknown",
         "late_observation": {
           "status": "available_for_review",
           "source": "runner_pace_context.json",
-          "past_race_id": "202608040504",
-          "past_race_date": "2026-10-12",
+          "past_race_id": "202605050902",
+          "past_race_date": "2026-11-30",
           "clock_comparison": {
             "status": "ok",
             "comparison_count": 16,
-            "to_last_600m_seconds": 76.7,
-            "to_last_600m_rank": 7,
-            "to_last_600m_tie_count": 3,
-            "last3f_seconds": 37.7,
-            "last3f_rank": 3
+            "to_last_600m_seconds": 88.1,
+            "to_last_600m_rank": 9,
+            "to_last_600m_tie_count": 1,
+            "last3f_seconds": 34.8,
+            "last3f_rank": 7
           },
           "leader_gap_at_last_600m": {
             "status": "ok",
-            "split_distance_m": 1200,
-            "horse_elapsed_seconds": 76.7,
-            "leader_elapsed_seconds": 75.8,
-            "horse_minus_leader_seconds": 0.9,
+            "split_distance_m": 1400,
+            "horse_elapsed_seconds": 88.1,
+            "leader_elapsed_seconds": 87.3,
+            "horse_minus_leader_seconds": 0.8,
             "negative_gap_within_tolerance": false,
-            "race_final_minus_preceding_seconds_per_200m": -0.2667,
+            "race_final_minus_preceding_seconds_per_200m": -0.9,
             "race_delta_within_0_1_seconds_per_200m": false
           },
           "gap_change": {
             "status": "ok",
-            "split_gap_to_leader_seconds": 0.9,
-            "finish_gap_to_winner_seconds": 0.8,
-            "finish_minus_split_gap_seconds": -0.1,
+            "split_gap_to_leader_seconds": 0.8,
+            "finish_gap_to_winner_seconds": 0.6,
+            "finish_minus_split_gap_seconds": -0.2,
             "direction": "narrowed"
           },
           "position_change": {
             "status": "ok",
             "comparison_count": 16,
             "to_last_600m_rank_max": 9,
-            "to_last_600m_tie_count": 3,
+            "to_last_600m_tie_count": 1,
             "direction": "gained",
-            "to_last_600m_rank": 7,
+            "to_last_600m_rank": 9,
+            "last3f_rank": 7,
+            "finish": 8,
+            "positions_gained": 1
+          },
+          "interpretation_status": "unknown",
+          "pending": "順位変化・時計差変化を観測し、敗因や克服は別途確認する"
+        },
+        "late_risk_check": "not_observed_in_comparison",
+        "pending": "前走の観測値だけでは敗因を確定しない"
+      },
+      "issue_resolution": {
+        "issue_refs": [],
+        "registered_evidence": [],
+        "pending": [
+          "今回の位置取り改善材料を確認",
+          "馬場種別変更への適応材料を確認"
+        ],
+        "summary": "今回の位置取り改善材料を確認 / 馬場種別変更への適応材料を確認",
+        "assessment": "unknown",
+        "reason": "根拠の登録と出典内容の確認を区別する"
+      },
+      "condition_fit": {
+        "source": "runner_analysis.json",
+        "experience": {
+          "scope": "evaluated_past_races_only",
+          "evaluated_race_count": 2,
+          "excluded_race_count": 0,
+          "surface": {
+            "status": "not_observed_in_evaluated_runs",
+            "matched_race_count": 0,
+            "known_race_count": 2
+          },
+          "distance_any_surface": {
+            "status": "observed",
+            "matched_race_count": 1,
+            "known_race_count": 2
+          },
+          "surface_and_distance": {
+            "status": "not_observed_in_evaluated_runs",
+            "matched_race_count": 0,
+            "known_race_count": 2
+          },
+          "incompatibility_status": "unknown",
+          "incompatibility_reason": "条件の経験有無・着順だけでは不適性の原因を確定できない"
+        },
+        "reproduction_observations": {
+          "matched_run_count": 0,
+          "comparable_run_count": 0,
+          "runs": [],
+          "assessment": "unknown"
+        },
+        "observed_runs": [
+          {
+            "race_id": "202605050902",
+            "date": "2026/11/30",
+            "surface": "芝",
+            "distance": 2000,
+            "rank": 8,
+            "time": "2:02.9",
+            "margin": "0.6",
+            "passing": "9-9-9",
+            "last3f": 34.8
+          },
+          {
+            "race_id": "202606040405",
+            "date": "2026/09/13",
+            "surface": "芝",
+            "distance": 1800,
+            "rank": 5,
+            "time": "1:53.8",
+            "margin": "0.6",
+            "passing": "6-7-6-6",
+            "last3f": 34.9
+          }
+        ],
+        "assessment": "unknown",
+        "pending": "条件経験と、今回能力を出せる根拠を区別する"
+      },
+      "pace_and_position": {
+        "source": "pace_analysis functions + validated runner_history.json",
+        "hypotheses": {
+          "running_style": "後方",
+          "likely_leader": false,
+          "slow_pace": "注意",
+          "middle_pace": "標準",
+          "high_pace": "プラス",
+          "pace_dependency": "位置取りの自由度あり"
+        },
+        "past_position_records": [
+          {
+            "date": "2026/11/30",
+            "race_name": "2歳未勝利",
+            "passing": "9-9-9",
+            "first_position": 9,
+            "final_position": 9,
+            "style": "後方"
+          },
+          {
+            "date": "2026/09/13",
+            "race_name": "2歳新馬",
+            "passing": "6-7-6-6",
+            "first_position": 6,
+            "final_position": 6,
+            "style": "中団"
+          }
+        ],
+        "jockey": "秋山稔",
+        "assessment": "unknown",
+        "pending": "今回の位置取りと展開別評価は仮説として確認する"
+      },
+      "track_fit": {
+        "shared_observation_ref": "race_track_observations",
+        "assessment": "unknown",
+        "pending": "当日傾向と各馬の走り方の適合を照合する"
+      },
+      "body_and_burden": {
+        "source": "race.json + previous_race_analysis.json",
+        "body_weight": "432",
+        "body_weight_change": "+2",
+        "carried_weight": "56.0",
+        "sex_age": "牡2",
+        "previous_body_weight": 430,
+        "previous_race_id": "202605050902",
+        "assessment": "unknown",
+        "pending": "馬体・斤量単独では状態や能力発揮を判定しない"
+      }
+    },
+    {
+      "horse_id": "2024108210",
+      "horse_number": "12",
+      "horse_name": "ノヴァアクレイム",
+      "previous_issues": {
+        "source": "previous_race_analysis.json",
+        "observations": {
+          "race_id": "202608040301",
+          "date": "2026/10/10",
+          "rank": 5,
+          "surface": "ダート",
+          "distance": 1800,
+          "margin": "1.2",
+          "passing": "10-10-6-6",
+          "last3f": 37.3,
+          "position_observations": [
+            "道中から位置を押し上げた"
+          ],
+          "margin_observations": [
+            "着差が大きい"
+          ],
+          "condition_changes": [],
+          "unknowns": []
+        },
+        "issues": [],
+        "candidates": [],
+        "summary": "前走課題は未確認",
+        "cause_assessment": "unknown",
+        "late_observation": {
+          "status": "available_for_review",
+          "source": "runner_pace_context.json",
+          "past_race_id": "202608040301",
+          "past_race_date": "2026-10-10",
+          "clock_comparison": {
+            "status": "ok",
+            "comparison_count": 14,
+            "to_last_600m_seconds": 77.7,
+            "to_last_600m_rank": 6,
+            "to_last_600m_tie_count": 1,
+            "last3f_seconds": 37.3,
+            "last3f_rank": 3
+          },
+          "leader_gap_at_last_600m": {
+            "status": "ok",
+            "split_distance_m": 1200,
+            "horse_elapsed_seconds": 77.7,
+            "leader_elapsed_seconds": 76.8,
+            "horse_minus_leader_seconds": 0.9,
+            "negative_gap_within_tolerance": false,
+            "race_final_minus_preceding_seconds_per_200m": -0.7,
+            "race_delta_within_0_1_seconds_per_200m": false
+          },
+          "gap_change": {
+            "status": "ok",
+            "split_gap_to_leader_seconds": 0.9,
+            "finish_gap_to_winner_seconds": 1.2,
+            "finish_minus_split_gap_seconds": 0.3,
+            "direction": "widened"
+          },
+          "position_change": {
+            "status": "ok",
+            "comparison_count": 14,
+            "to_last_600m_rank_max": 6,
+            "to_last_600m_tie_count": 1,
+            "direction": "gained",
+            "to_last_600m_rank": 6,
             "last3f_rank": 3,
-            "finish": 4,
-            "positions_gained": 3
+            "finish": 5,
+            "positions_gained": 1
           },
           "interpretation_status": "unknown",
           "pending": "順位変化・時計差変化を観測し、敗因や克服は別途確認する"
@@ -3156,79 +2934,133 @@
         "source": "runner_analysis.json",
         "experience": {
           "scope": "evaluated_past_races_only",
-          "evaluated_race_count": 1,
+          "evaluated_race_count": 2,
           "excluded_race_count": 0,
           "surface": {
             "status": "observed",
-            "matched_race_count": 1,
-            "known_race_count": 1
+            "matched_race_count": 2,
+            "known_race_count": 2
           },
           "distance_any_surface": {
             "status": "observed",
-            "matched_race_count": 1,
-            "known_race_count": 1
+            "matched_race_count": 2,
+            "known_race_count": 2
           },
           "surface_and_distance": {
             "status": "observed",
-            "matched_race_count": 1,
-            "known_race_count": 1
+            "matched_race_count": 2,
+            "known_race_count": 2
           },
           "incompatibility_status": "unknown",
           "incompatibility_reason": "条件の経験有無・着順だけでは不適性の原因を確定できない"
         },
         "reproduction_observations": {
-          "matched_run_count": 1,
-          "comparable_run_count": 1,
+          "matched_run_count": 2,
+          "comparable_run_count": 2,
           "runs": [
             {
-              "race_id": "202608040504",
-              "date": "2026-10-12",
-              "race_name": "2歳新馬",
-              "meeting": "京都",
-              "track_condition": "良",
-              "finish": 4,
-              "source_pace_code": "M",
+              "race_id": "202608040301",
+              "date": "2026/10/10",
+              "race_name": "2歳未勝利",
+              "meeting": "4京都3",
+              "track_condition": "",
+              "finish": 5,
+              "source_pace_code": "S",
               "comparison": {
                 "status": "available_for_review",
                 "source": "runner_pace_context.json",
-                "past_race_id": "202608040504",
-                "past_race_date": "2026-10-12",
+                "past_race_id": "202608040301",
+                "past_race_date": "2026-10-10",
                 "clock_comparison": {
                   "status": "ok",
-                  "comparison_count": 16,
-                  "to_last_600m_seconds": 76.7,
-                  "to_last_600m_rank": 7,
-                  "to_last_600m_tie_count": 3,
-                  "last3f_seconds": 37.7,
+                  "comparison_count": 14,
+                  "to_last_600m_seconds": 77.7,
+                  "to_last_600m_rank": 6,
+                  "to_last_600m_tie_count": 1,
+                  "last3f_seconds": 37.3,
                   "last3f_rank": 3
                 },
                 "leader_gap_at_last_600m": {
                   "status": "ok",
                   "split_distance_m": 1200,
-                  "horse_elapsed_seconds": 76.7,
-                  "leader_elapsed_seconds": 75.8,
+                  "horse_elapsed_seconds": 77.7,
+                  "leader_elapsed_seconds": 76.8,
                   "horse_minus_leader_seconds": 0.9,
                   "negative_gap_within_tolerance": false,
-                  "race_final_minus_preceding_seconds_per_200m": -0.2667,
+                  "race_final_minus_preceding_seconds_per_200m": -0.7,
                   "race_delta_within_0_1_seconds_per_200m": false
                 },
                 "gap_change": {
                   "status": "ok",
                   "split_gap_to_leader_seconds": 0.9,
-                  "finish_gap_to_winner_seconds": 0.8,
-                  "finish_minus_split_gap_seconds": -0.1,
-                  "direction": "narrowed"
+                  "finish_gap_to_winner_seconds": 1.2,
+                  "finish_minus_split_gap_seconds": 0.3,
+                  "direction": "widened"
                 },
                 "position_change": {
                   "status": "ok",
-                  "comparison_count": 16,
-                  "to_last_600m_rank_max": 9,
-                  "to_last_600m_tie_count": 3,
+                  "comparison_count": 14,
+                  "to_last_600m_rank_max": 6,
+                  "to_last_600m_tie_count": 1,
                   "direction": "gained",
-                  "to_last_600m_rank": 7,
+                  "to_last_600m_rank": 6,
                   "last3f_rank": 3,
-                  "finish": 4,
-                  "positions_gained": 3
+                  "finish": 5,
+                  "positions_gained": 1
+                },
+                "interpretation_status": "unknown",
+                "pending": "順位変化・時計差変化を観測し、敗因や克服は別途確認する"
+              }
+            },
+            {
+              "race_id": "202609040906",
+              "date": "2026/09/27",
+              "race_name": "2歳新馬",
+              "meeting": "4阪神9",
+              "track_condition": "",
+              "finish": 6,
+              "source_pace_code": "M",
+              "comparison": {
+                "status": "available_for_review",
+                "source": "runner_pace_context.json",
+                "past_race_id": "202609040906",
+                "past_race_date": "2026-09-27",
+                "clock_comparison": {
+                  "status": "ok",
+                  "comparison_count": 15,
+                  "to_last_600m_seconds": 77.0,
+                  "to_last_600m_rank": 3,
+                  "to_last_600m_tie_count": 3,
+                  "last3f_seconds": 39.9,
+                  "last3f_rank": 7
+                },
+                "leader_gap_at_last_600m": {
+                  "status": "ok",
+                  "split_distance_m": 1200,
+                  "horse_elapsed_seconds": 77.0,
+                  "leader_elapsed_seconds": 76.7,
+                  "horse_minus_leader_seconds": 0.3,
+                  "negative_gap_within_tolerance": false,
+                  "race_final_minus_preceding_seconds_per_200m": -0.1667,
+                  "race_delta_within_0_1_seconds_per_200m": false
+                },
+                "gap_change": {
+                  "status": "ok",
+                  "split_gap_to_leader_seconds": 0.3,
+                  "finish_gap_to_winner_seconds": 1.5,
+                  "finish_minus_split_gap_seconds": 1.2,
+                  "direction": "widened"
+                },
+                "position_change": {
+                  "status": "ok",
+                  "comparison_count": 15,
+                  "to_last_600m_rank_max": 5,
+                  "to_last_600m_tie_count": 3,
+                  "direction": "lost",
+                  "to_last_600m_rank": 3,
+                  "last3f_rank": 7,
+                  "finish": 6,
+                  "positions_gained": -3
                 },
                 "interpretation_status": "unknown",
                 "pending": "順位変化・時計差変化を観測し、敗因や克服は別途確認する"
@@ -3239,15 +3071,26 @@
         },
         "observed_runs": [
           {
-            "race_id": "202608040504",
-            "date": "2026-10-12",
+            "race_id": "202608040301",
+            "date": "2026/10/10",
             "surface": "ダート",
             "distance": 1800,
-            "rank": 4,
-            "time": "1:54.4",
-            "margin": "0.8",
-            "passing": "11-9-7-6",
-            "last3f": 37.7
+            "rank": 5,
+            "time": "1:55.0",
+            "margin": "1.2",
+            "passing": "10-10-6-6",
+            "last3f": 37.3
+          },
+          {
+            "race_id": "202609040906",
+            "date": "2026/09/27",
+            "surface": "ダート",
+            "distance": 1800,
+            "rank": 6,
+            "time": "1:56.9",
+            "margin": "1.5",
+            "passing": "4-5-4-4",
+            "last3f": 39.9
           }
         ],
         "assessment": "unknown",
@@ -3265,15 +3108,23 @@
         },
         "past_position_records": [
           {
-            "date": "2026-10-12",
-            "race_name": "2歳新馬",
-            "passing": "11-9-7-6",
-            "first_position": 11,
+            "date": "2026/10/10",
+            "race_name": "2歳未勝利",
+            "passing": "10-10-6-6",
+            "first_position": 10,
             "final_position": 6,
             "style": "中団"
+          },
+          {
+            "date": "2026/09/27",
+            "race_name": "2歳新馬",
+            "passing": "4-5-4-4",
+            "first_position": 4,
+            "final_position": 4,
+            "style": "先行"
           }
         ],
-        "jockey": "吉村",
+        "jockey": "△ 柴田裕",
         "assessment": "unknown",
         "pending": "今回の位置取りと展開別評価は仮説として確認する"
       },
@@ -3284,12 +3135,474 @@
       },
       "body_and_burden": {
         "source": "race.json + previous_race_analysis.json",
-        "body_weight": "",
-        "body_weight_change": "",
-        "carried_weight": "56.0",
+        "body_weight": "510",
+        "body_weight_change": "+12",
+        "carried_weight": "54.0",
         "sex_age": "牡2",
-        "previous_body_weight": 476,
-        "previous_race_id": "202608040504",
+        "previous_body_weight": 498,
+        "previous_race_id": "202608040301",
+        "assessment": "unknown",
+        "pending": "馬体・斤量単独では状態や能力発揮を判定しない"
+      }
+    },
+    {
+      "horse_id": "2024109093",
+      "horse_number": "13",
+      "horse_name": "サウザンボム",
+      "previous_issues": {
+        "source": "previous_race_analysis.json",
+        "observations": {
+          "race_id": "202606050103",
+          "date": "2026/12/05",
+          "rank": 15,
+          "surface": "芝",
+          "distance": 1600,
+          "margin": "3.1",
+          "passing": "16-16-16",
+          "last3f": 35.0,
+          "position_observations": [
+            "後方位置依存"
+          ],
+          "margin_observations": [
+            "着差が大きい"
+          ],
+          "condition_changes": [
+            "前走は今回と異なる馬場種別"
+          ],
+          "unknowns": []
+        },
+        "issues": [],
+        "candidates": [
+          "後方位置依存",
+          "着差が大きい"
+        ],
+        "summary": "課題候補あり・克服未確認（後方位置依存、着差が大きい）",
+        "cause_assessment": "unknown",
+        "late_observation": {
+          "status": "available_for_review",
+          "source": "runner_pace_context.json",
+          "past_race_id": "202606050103",
+          "past_race_date": "2026-12-05",
+          "clock_comparison": {
+            "status": "ok",
+            "comparison_count": 16,
+            "to_last_600m_seconds": 61.7,
+            "to_last_600m_rank": 16,
+            "to_last_600m_tie_count": 1,
+            "last3f_seconds": 35.0,
+            "last3f_rank": 8
+          },
+          "leader_gap_at_last_600m": {
+            "status": "ok",
+            "split_distance_m": 1000,
+            "horse_elapsed_seconds": 61.7,
+            "leader_elapsed_seconds": 58.9,
+            "horse_minus_leader_seconds": 2.8,
+            "negative_gap_within_tolerance": false,
+            "race_final_minus_preceding_seconds_per_200m": -0.2333,
+            "race_delta_within_0_1_seconds_per_200m": false
+          },
+          "gap_change": {
+            "status": "ok",
+            "split_gap_to_leader_seconds": 2.8,
+            "finish_gap_to_winner_seconds": 3.1,
+            "finish_minus_split_gap_seconds": 0.3,
+            "direction": "widened"
+          },
+          "position_change": {
+            "status": "ok",
+            "comparison_count": 16,
+            "to_last_600m_rank_max": 16,
+            "to_last_600m_tie_count": 1,
+            "direction": "gained",
+            "to_last_600m_rank": 16,
+            "last3f_rank": 8,
+            "finish": 15,
+            "positions_gained": 1
+          },
+          "interpretation_status": "unknown",
+          "pending": "順位変化・時計差変化を観測し、敗因や克服は別途確認する"
+        },
+        "late_risk_check": "not_observed_in_comparison",
+        "pending": "前走の観測値だけでは敗因を確定しない"
+      },
+      "issue_resolution": {
+        "issue_refs": [],
+        "registered_evidence": [],
+        "pending": [
+          "今回の位置取り改善材料を確認",
+          "馬場種別変更への適応材料を確認"
+        ],
+        "summary": "課題候補の克服未確認 / 今回の位置取り改善材料を確認 / 馬場種別変更への適応材料を確認",
+        "assessment": "unknown",
+        "reason": "根拠の登録と出典内容の確認を区別する"
+      },
+      "condition_fit": {
+        "source": "runner_analysis.json",
+        "experience": {
+          "scope": "evaluated_past_races_only",
+          "evaluated_race_count": 3,
+          "excluded_race_count": 0,
+          "surface": {
+            "status": "not_observed_in_evaluated_runs",
+            "matched_race_count": 0,
+            "known_race_count": 3
+          },
+          "distance_any_surface": {
+            "status": "not_observed_in_evaluated_runs",
+            "matched_race_count": 0,
+            "known_race_count": 3
+          },
+          "surface_and_distance": {
+            "status": "not_observed_in_evaluated_runs",
+            "matched_race_count": 0,
+            "known_race_count": 3
+          },
+          "incompatibility_status": "unknown",
+          "incompatibility_reason": "条件の経験有無・着順だけでは不適性の原因を確定できない"
+        },
+        "reproduction_observations": {
+          "matched_run_count": 0,
+          "comparable_run_count": 0,
+          "runs": [],
+          "assessment": "unknown"
+        },
+        "observed_runs": [
+          {
+            "race_id": "202606050103",
+            "date": "2026/12/05",
+            "surface": "芝",
+            "distance": 1600,
+            "rank": 15,
+            "time": "1:36.7",
+            "margin": "3.1",
+            "passing": "16-16-16",
+            "last3f": 35.0
+          },
+          {
+            "race_id": "202605050602",
+            "date": "2026/11/23",
+            "surface": "芝",
+            "distance": 1600,
+            "rank": 11,
+            "time": "1:35.8",
+            "margin": "1.3",
+            "passing": "11-10",
+            "last3f": 35.3
+          },
+          {
+            "race_id": "202605041104",
+            "date": "2026/11/01",
+            "surface": "芝",
+            "distance": 1600,
+            "rank": 8,
+            "time": "1:37.5",
+            "margin": "1.1",
+            "passing": "4-5",
+            "last3f": 34.9
+          }
+        ],
+        "assessment": "unknown",
+        "pending": "条件経験と、今回能力を出せる根拠を区別する"
+      },
+      "pace_and_position": {
+        "source": "pace_analysis functions + validated runner_history.json",
+        "hypotheses": {
+          "running_style": "後方",
+          "likely_leader": false,
+          "slow_pace": "注意",
+          "middle_pace": "標準",
+          "high_pace": "プラス",
+          "pace_dependency": "位置取りの自由度あり"
+        },
+        "past_position_records": [
+          {
+            "date": "2026/12/05",
+            "race_name": "2歳未勝利",
+            "passing": "16-16-16",
+            "first_position": 16,
+            "final_position": 16,
+            "style": "後方"
+          },
+          {
+            "date": "2026/11/23",
+            "race_name": "2歳未勝利",
+            "passing": "11-10",
+            "first_position": 11,
+            "final_position": 10,
+            "style": "後方"
+          },
+          {
+            "date": "2026/11/01",
+            "race_name": "2歳新馬",
+            "passing": "4-5",
+            "first_position": 4,
+            "final_position": 5,
+            "style": "中団"
+          }
+        ],
+        "jockey": "▲ 遠藤",
+        "assessment": "unknown",
+        "pending": "今回の位置取りと展開別評価は仮説として確認する"
+      },
+      "track_fit": {
+        "shared_observation_ref": "race_track_observations",
+        "assessment": "unknown",
+        "pending": "当日傾向と各馬の走り方の適合を照合する"
+      },
+      "body_and_burden": {
+        "source": "race.json + previous_race_analysis.json",
+        "body_weight": "420",
+        "body_weight_change": "0",
+        "carried_weight": "53.0",
+        "sex_age": "牡2",
+        "previous_body_weight": 420,
+        "previous_race_id": "202606050103",
+        "assessment": "unknown",
+        "pending": "馬体・斤量単独では状態や能力発揮を判定しない"
+      }
+    },
+    {
+      "horse_id": "2024104068",
+      "horse_number": "14",
+      "horse_name": "ナニワダマシイ",
+      "previous_issues": {
+        "source": "previous_race_analysis.json",
+        "observations": {
+          "race_id": "202606050403",
+          "date": "2026/12/13",
+          "rank": 8,
+          "surface": "ダート",
+          "distance": 1800,
+          "margin": "1.1",
+          "passing": "9-7-8-5",
+          "last3f": 40.4,
+          "position_observations": [
+            "道中から位置を押し上げた"
+          ],
+          "margin_observations": [
+            "着差が大きい"
+          ],
+          "condition_changes": [],
+          "unknowns": []
+        },
+        "issues": [],
+        "candidates": [],
+        "summary": "前走課題は未確認",
+        "cause_assessment": "unknown",
+        "late_observation": {
+          "status": "available_for_review",
+          "source": "runner_pace_context.json",
+          "past_race_id": "202606050403",
+          "past_race_date": "2026-12-13",
+          "clock_comparison": {
+            "status": "ok",
+            "comparison_count": 16,
+            "to_last_600m_seconds": 75.7,
+            "to_last_600m_rank": 8,
+            "to_last_600m_tie_count": 2,
+            "last3f_seconds": 40.4,
+            "last3f_rank": 6
+          },
+          "leader_gap_at_last_600m": {
+            "status": "ok",
+            "split_distance_m": 1200,
+            "horse_elapsed_seconds": 75.7,
+            "leader_elapsed_seconds": 75.1,
+            "horse_minus_leader_seconds": 0.6,
+            "negative_gap_within_tolerance": false,
+            "race_final_minus_preceding_seconds_per_200m": 0.4333,
+            "race_delta_within_0_1_seconds_per_200m": false
+          },
+          "gap_change": {
+            "status": "ok",
+            "split_gap_to_leader_seconds": 0.6,
+            "finish_gap_to_winner_seconds": 1.1,
+            "finish_minus_split_gap_seconds": 0.5,
+            "direction": "widened"
+          },
+          "position_change": {
+            "status": "ok",
+            "comparison_count": 16,
+            "to_last_600m_rank_max": 9,
+            "to_last_600m_tie_count": 2,
+            "direction": "undetermined",
+            "to_last_600m_rank": 8,
+            "last3f_rank": 6,
+            "finish": 8,
+            "positions_gained": 0
+          },
+          "interpretation_status": "unknown",
+          "pending": "順位変化・時計差変化を観測し、敗因や克服は別途確認する"
+        },
+        "late_risk_check": "not_observed_in_comparison",
+        "pending": "前走の観測値だけでは敗因を確定しない"
+      },
+      "issue_resolution": {
+        "issue_refs": [],
+        "registered_evidence": [],
+        "pending": [],
+        "summary": "客観データ上の明確な克服材料なし",
+        "assessment": "unknown",
+        "reason": "根拠の登録と出典内容の確認を区別する"
+      },
+      "condition_fit": {
+        "source": "runner_analysis.json",
+        "experience": {
+          "scope": "evaluated_past_races_only",
+          "evaluated_race_count": 2,
+          "excluded_race_count": 0,
+          "surface": {
+            "status": "observed",
+            "matched_race_count": 2,
+            "known_race_count": 2
+          },
+          "distance_any_surface": {
+            "status": "observed",
+            "matched_race_count": 1,
+            "known_race_count": 2
+          },
+          "surface_and_distance": {
+            "status": "observed",
+            "matched_race_count": 1,
+            "known_race_count": 2
+          },
+          "incompatibility_status": "unknown",
+          "incompatibility_reason": "条件の経験有無・着順だけでは不適性の原因を確定できない"
+        },
+        "reproduction_observations": {
+          "matched_run_count": 1,
+          "comparable_run_count": 1,
+          "runs": [
+            {
+              "race_id": "202606050403",
+              "date": "2026/12/13",
+              "race_name": "2歳未勝利",
+              "meeting": "5中山4",
+              "track_condition": "",
+              "finish": 8,
+              "source_pace_code": "H",
+              "comparison": {
+                "status": "available_for_review",
+                "source": "runner_pace_context.json",
+                "past_race_id": "202606050403",
+                "past_race_date": "2026-12-13",
+                "clock_comparison": {
+                  "status": "ok",
+                  "comparison_count": 16,
+                  "to_last_600m_seconds": 75.7,
+                  "to_last_600m_rank": 8,
+                  "to_last_600m_tie_count": 2,
+                  "last3f_seconds": 40.4,
+                  "last3f_rank": 6
+                },
+                "leader_gap_at_last_600m": {
+                  "status": "ok",
+                  "split_distance_m": 1200,
+                  "horse_elapsed_seconds": 75.7,
+                  "leader_elapsed_seconds": 75.1,
+                  "horse_minus_leader_seconds": 0.6,
+                  "negative_gap_within_tolerance": false,
+                  "race_final_minus_preceding_seconds_per_200m": 0.4333,
+                  "race_delta_within_0_1_seconds_per_200m": false
+                },
+                "gap_change": {
+                  "status": "ok",
+                  "split_gap_to_leader_seconds": 0.6,
+                  "finish_gap_to_winner_seconds": 1.1,
+                  "finish_minus_split_gap_seconds": 0.5,
+                  "direction": "widened"
+                },
+                "position_change": {
+                  "status": "ok",
+                  "comparison_count": 16,
+                  "to_last_600m_rank_max": 9,
+                  "to_last_600m_tie_count": 2,
+                  "direction": "undetermined",
+                  "to_last_600m_rank": 8,
+                  "last3f_rank": 6,
+                  "finish": 8,
+                  "positions_gained": 0
+                },
+                "interpretation_status": "unknown",
+                "pending": "順位変化・時計差変化を観測し、敗因や克服は別途確認する"
+              }
+            }
+          ],
+          "assessment": "unknown"
+        },
+        "observed_runs": [
+          {
+            "race_id": "202606050403",
+            "date": "2026/12/13",
+            "surface": "ダート",
+            "distance": 1800,
+            "rank": 8,
+            "time": "1:56.1",
+            "margin": "1.1",
+            "passing": "9-7-8-5",
+            "last3f": 40.4
+          },
+          {
+            "race_id": "202605041004",
+            "date": "2026/10/31",
+            "surface": "ダート",
+            "distance": 1400,
+            "rank": 8,
+            "time": "1:27.6",
+            "margin": "2.0",
+            "passing": "12-11",
+            "last3f": 37.0
+          }
+        ],
+        "assessment": "unknown",
+        "pending": "条件経験と、今回能力を出せる根拠を区別する"
+      },
+      "pace_and_position": {
+        "source": "pace_analysis functions + validated runner_history.json",
+        "hypotheses": {
+          "running_style": "後方",
+          "likely_leader": false,
+          "slow_pace": "注意",
+          "middle_pace": "標準",
+          "high_pace": "プラス",
+          "pace_dependency": "位置取りの自由度あり"
+        },
+        "past_position_records": [
+          {
+            "date": "2026/12/13",
+            "race_name": "2歳未勝利",
+            "passing": "9-7-8-5",
+            "first_position": 9,
+            "final_position": 5,
+            "style": "中団"
+          },
+          {
+            "date": "2026/10/31",
+            "race_name": "2歳新馬",
+            "passing": "12-11",
+            "first_position": 12,
+            "final_position": 11,
+            "style": "後方"
+          }
+        ],
+        "jockey": "△ 石田",
+        "assessment": "unknown",
+        "pending": "今回の位置取りと展開別評価は仮説として確認する"
+      },
+      "track_fit": {
+        "shared_observation_ref": "race_track_observations",
+        "assessment": "unknown",
+        "pending": "当日傾向と各馬の走り方の適合を照合する"
+      },
+      "body_and_burden": {
+        "source": "race.json + previous_race_analysis.json",
+        "body_weight": "474",
+        "body_weight_change": "+4",
+        "carried_weight": "54.0",
+        "sex_age": "牡2",
+        "previous_body_weight": 470,
+        "previous_race_id": "202606050403",
         "assessment": "unknown",
         "pending": "馬体・斤量単独では状態や能力発揮を判定しない"
       }
