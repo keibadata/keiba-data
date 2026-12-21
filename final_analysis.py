@@ -669,7 +669,8 @@ def evaluate_issue_resolution_support(previous_horse):
 # 未知をプラス評価するのではなく、
 # 未知による過剰な減点だけを消す。
 def evaluate_unknown_condition_guard(noise_flags, original_performance_rate):
-    text = ' '.join(normalize_list(noise_flags))
+    flags = normalize_list(noise_flags)
+    text = ' '.join(flags)
     unknown_keywords = (
         '芝実績なし',
         'ダート実績なし',
@@ -681,11 +682,20 @@ def evaluate_unknown_condition_guard(noise_flags, original_performance_rate):
         '初ダート',
         '初距離',
     )
-    condition_unknown = any(keyword in text for keyword in unknown_keywords)
+    # runner_analysis.py の現行フラグは項目単位で照合する。
+    # 昇級初戦の「再現性未確認」などは条件未経験に含めない。
+    current_unknown = any(
+        flag in ('芝実績未確認', 'ダート実績未確認', '障害実績未確認')
+        or re.fullmatch(r'[1-9][0-9]*m実績未確認', flag)
+        for flag in flags
+    )
+    condition_unknown = current_unknown or any(
+        keyword in text for keyword in unknown_keywords
+    )
     performance_floor = None
     reasons = []
     if condition_unknown:
-        reasons.append('今回条件の実績なしを未知数として処理')
+        reasons.append('今回条件の実績未確認を未知数として処理' if current_unknown else '今回条件の実績なしを未知数として処理')
         reasons.append('未知条件による条件適性マイナスを遮断')
         if original_performance_rate is not None and original_performance_rate < 85.0:
             performance_floor = 85.0
@@ -1223,7 +1233,7 @@ for runner in runners:
         reasons.append('補正後発揮率UNKNOWN')
 
     if condition_unknown:
-        reasons.append('条件適性は実績なし由来の未知数としてニュートラル')
+        reasons.append('条件適性は実績が確認できないためニュートラル')
     elif condition_fit_known:
         reasons.append('条件適性' + format(condition_fit, '.1f'))
     else:
