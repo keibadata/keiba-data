@@ -1585,6 +1585,159 @@ output = {
 
 
 # 保存
+# D案の並行検証。正式な ranking、発揮率、alignment_v2 の計算は変更しない。
+def d_clock(value):
+    """走破時計を0.1秒単位の整数に変換する。"""
+    match = re.fullmatch(r'(\d{1,2}):([0-5]\d)\.(\d)', str(value).strip())
+    if match:
+        minutes, seconds, tenth = map(int, match.groups())
+        return minutes * 600 + seconds * 10 + tenth
+    return None
+
+
+def d_closing(value):
+    raw = str(value).strip()
+    if re.fullmatch(r'\d{2}(?:\.\d+)?', raw) and 25 < float(raw) < 60:
+        return float(raw)
+    return None
+
+
+def d_past_index(db, target_id, target_date):
+    if (not target_id or not target_date or db.get('target_race_id') != target_id
+            or db.get('target_date') != target_date
+            or db.get('leak_check_passed') is not True
+            or db.get('future_race_usage') is not False):
+        return {}
+    cutoff = datetime.strptime(target_date, '%Y-%m-%d').date()
+    index = {}
+    seen = set()
+    for past in db.get('races', []):
+        key = str(past.get('race_id') or '').strip()
+        if not key or key == target_id:
+            continue
+        if key in seen:
+            index.pop(key, None)
+            continue
+        seen.add(key)
+        try:
+            day = datetime.strptime(str(past.get('race_date')), '%Y-%m-%d').date()
+        except ValueError:
+            continue
+        if day >= cutoff:
+            continue
+        field = past.get('results') or []
+        winners = [d_clock(x.get('time')) for x in field if str(x.get('rank')) == '1']
+        if not winners or not all(winners) or len(set(winners)) != 1:
+            continue
+        closings = [d_closing(x.get('last3f')) for x in field]
+        values = [x for x in closings if x is not None]
+        if len(values) < 2:
+            continue
+        by_id = {}
+        for x, closing in zip(field, closings):
+            hid = str(x.get('horse_id') or '').strip()
+            if not hid:
+                continue
+            clock = d_clock(x.get('time'))
+            if hid in by_id or closing is None or clock is None or clock < winners[0]:
+                by_id[hid] = None
+                continue
+            faster = sum(v < closing for v in values)
+            by_id[hid] = (len(values), faster, (clock - winners[0]) / 10)
+        index[key] = by_id
+    return index
+
+
+def d_ability(horse, index):
+    hid = str(horse['horse_id'])
+    scores = []
+    used = 0
+    for run in horse.get('analysis', []):
+        legacy = run.get('performance_score')
+        if legacy is None:
+            continue
+        key = str(run.get('race_id') or '')
+        data = index.get(key, {}).get(hid)
+        finish = run.get('finish_score')
+        if data is None or finish is None:
+            # 未取得の走りだけ従来点を保持。未知の能力を補完しない。
+            scores.append(legacy)
+            continue
+        size, faster, gap = data
+        closing = 1 - 0.65 * faster / (size - 1)
+        position = run.get('position_score')
+        score = (0.30 * finish + 0.30 * (2 ** (-gap))
+                 + 0.25 * closing + 0.15 * (position or 0))
+        scores.append(score if position is not None else score / 0.85)
+        used += 1
+    if not scores or horse.get('ability_score') is None:
+        return None, 0, 0
+    recent = (1.0, 0.82, 0.67, 0.55, 0.45)
+    weights = [recent[i] if i < len(recent) else 0.35 for i in range(len(scores))]
+    value = sum(v * w for v, w in zip(scores, weights)) / sum(weights)
+    return round(value * 100, 1), used, len(scores) - used
+
+
+def d_comparison(race_info, abilities, db, official):
+    target = str(race_info.get('race_id') or '')
+    report = {'version': 'd_shadow_v1', 'official': False, 'race_id': target}
+    if abilities.get('target_race_id') != target:
+        return dict(report, status='ability_id_mismatch')
+    index = d_past_index(db, target, race_info.get('race_date'))
+    if not index:
+        return dict(report, status='no_safe_past_data')
+    current = {str(h['horse_id']): h for h in official}
+    horses = abilities['horses']
+    ids = {str(h.get('horse_id') or '') for h in horses}
+    if ('' in ids or ids != set(current) or len(ids) != len(horses)
+            or len(current) != len(official)):
+        return dict(report, status='horse_id_mismatch')
+    rows = []
+    for horse in horses:
+        h = current[str(horse['horse_id'])]
+        if horse['ability_score'] != h['ability_score']:
+            return dict(report, status='ability_mismatch')
+        d, used, fallback = d_ability(horse, index)
+        row = {
+            'horse_number': h['horse_number'], 'horse_id': h['horse_id'],
+            'horse_name': h['horse_name'], 'current_rank': h['rank'],
+            'current_ability': h['ability_score'], 'd_runs': used,
+            'legacy_runs': fallback, 'd': d, 'd5': None, 'd6': None,
+        }
+        if d is not None:
+            issue = h['issue_resolution_performance_adjustment']
+            track = h['track_performance_rate_adjustment'] - h['previous_week_performance_rate_adjustment']
+            row['d5'] = round(d * (100 + issue) / 100, 1)
+            row['d6'] = round(d * (100 + track) / 100 + h['pace_adjustment'], 1)
+        rows.append(row)
+    used = sum(r['d_runs'] for r in rows)
+    fallback = sum(r['legacy_runs'] for r in rows)
+    if not used:
+        return dict(report, status='no_matching_runs', legacy_runs=fallback)
+    top = {'current': [h['horse_number'] for h in official if h['rank'] is not None][:5]}
+    for method in ('d', 'd5', 'd6'):
+        # 同点時はD能力、さらに同点なら元の出走表順。能力不明馬に順位を付けない。
+        for row in rows:
+            row[method + '_rank'] = None
+        ranked = sorted((r for r in rows if r[method] is not None),
+                        key=lambda r: (r[method], r['d']), reverse=True)
+        for rank, row in enumerate(ranked, 1):
+            row[method + '_rank'] = rank
+        top[method] = [r['horse_number'] for r in ranked[:5]]
+    return dict(report, status='partial' if fallback else 'complete',
+                d_runs=used, legacy_runs=fallback, top5=top, horses=rows)
+
+
+try:
+    comparison = d_comparison(race, ability_data, load_json('runner_race_db.json'), results)
+except (KeyError, TypeError, ValueError, AttributeError, ArithmeticError) as error:
+    # 比較用の入力異常で正式予想の保存を止めない。
+    comparison = {'version': 'd_shadow_v1', 'official': False,
+                  'status': 'invalid_input', 'error': type(error).__name__}
+output['d_comparison'] = comparison
+print('D comparison:', comparison['status'], comparison.get('top5', {}))
+
+
 with open(OUTPUT_FILE, 'w', encoding='utf-8') as f:
     json.dump(output, f, ensure_ascii=False, indent=2)
 
