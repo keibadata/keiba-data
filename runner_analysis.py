@@ -14,7 +14,7 @@ ABILITY_VERSION = "legacy_weights_unknown_guard_v1"
 RECENCY_WEIGHTS = [1.00, 0.82, 0.67, 0.55, 0.45]
 COMPONENT_WEIGHTS = {"finish": 0.60, "last3f": 0.25, "position": 0.15}
 CLASSES_ABOVE_MAIDEN = {"1勝クラス", "2勝クラス", "3勝クラス", "OP", "L", "G3", "G2", "G1"}
-NON_START_FINISHES = {"取消", "除外", "出走取消", "競走除外"}
+NON_START_FINISHES = {"取", "消", "除", "取消", "除外", "出走取消", "競走除外", "発走除外"}
 
 
 def load_json(path):
