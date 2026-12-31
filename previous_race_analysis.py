@@ -348,14 +348,23 @@ def analyze_previous_race(race_row):
     }
 
 
+NON_START_FINISHES = {"取", "消", "除", "取消", "除外", "出走取消", "競走除外", "発走除外"}
+
+
 def analyze_horse(horse, late_runs=None):
-    races = horse.get("past_races", []) or []
+    rows = horse.get("past_races", []) or []
+    # 取消・除外は実走なし。競走中止・失格・着順不明を勝手に飛ばさない。
+    races = [r for r in rows if txt(r.get("rank")) not in NON_START_FINISHES]
+    skipped = [{"race_id": txt(r.get("race_id")), "date": txt(r.get("date")),
+                "status": txt(r.get("rank"))}
+               for r in rows if txt(r.get("rank")) in NON_START_FINISHES]
 
     if not races:
         return {
             "horse_id": txt(horse.get("horse_id")),
             "horse_number": txt(horse.get("horse_number")),
             "horse_name": txt(horse.get("horse_name")),
+            "non_starts": skipped,
             "previous_race_available": False,
             "previous_race": None,
             "previous_race_summary": "前走データなし",
@@ -368,6 +377,11 @@ def analyze_horse(horse, late_runs=None):
 
     # runner_historyは新しい順。
     previous = races[0]
+    target_day = datetime.strptime(txt(race.get("race_date") or source.get("target_date")), "%Y-%m-%d")
+    day = datetime.strptime(txt(previous.get("date")), "%Y-%m-%d")
+    if day >= target_day or txt(previous.get("race_id")) == TARGET_RACE_ID:
+        raise ValueError("前走に対象レースまたは同日以降のデータが混入")
+
     analysis = analyze_previous_race(previous)
     late = previous_late_observation(txt(horse.get("horse_id")), analysis, late_runs or {})
     if previous_late_risk_check(late) == "position_lost_and_gap_widened":
@@ -394,6 +408,7 @@ def analyze_horse(horse, late_runs=None):
         "horse_id": txt(horse.get("horse_id")),
         "horse_number": txt(horse.get("horse_number")),
         "horse_name": txt(horse.get("horse_name")),
+        "non_starts": skipped,
         "previous_race_available": True,
         "previous_race": analysis,
         "previous_race_summary": " / ".join(summary_parts),
