@@ -296,6 +296,17 @@ runners = race.get('horses') or race.get('runners') or race.get('entries') or []
 
 # Index
 ability_index = make_index(ability_data.get('horses', []))
+previous_ok = (
+    isinstance(previous_data, dict) and bool(race_id) and str(previous_data.get('target_race_id') or '') == race_id
+    and previous_data.get('future_race_usage') is False
+    and previous_data.get('leak_check_passed') is True
+    and isinstance(previous_data.get('horses'), list)
+    and bool(previous_data.get('horses'))
+    and all(isinstance(x, dict) and get_id(x) for x in previous_data['horses'])
+    and len({get_id(x) for x in previous_data['horses']}) == len(previous_data['horses'])
+)
+if not previous_ok:
+    previous_data = {}
 previous_index = make_index(previous_data.get('horses', []))
 pace_index = make_index(pace_data.get('horses', []))
 blood_index = make_index(blood_data.get('ranking', []))
@@ -1031,11 +1042,172 @@ def evaluate_ability_performance_gap(ability_score, performance_rate):
     return adjustment, reasons
 
 
+# 公式の alignment_v2 と並行して比較。公開済みの小数1桁の値から再計算する。
+def compare_2027(rows):
+    selected = []
+    for h in rows:
+        h['trial_score'] = None
+        h['trial_rank'] = None
+        if (h.get('rank') is None or not h.get('ability_known')
+                or h.get('ability_score') is None or h.get('final_score') is None
+                or h.get('performance_rate') is None):
+            continue
+        h['trial_score'] = round((h['ability_score'] + h['final_score']) / 2, 2)
+        selected.append(h)
+    selected.sort(key=lambda h: (-h['trial_score'], -h['ability_score'], h['rank']))
+    for i, h in enumerate(selected, 1):
+        h['trial_rank'] = i
+        h['reasons'].append(f"比較案 {i}位・{h['trial_score']:.2f}点（能力点と最終点の平均）")
+        if h['rank'] != i and min(i, h['rank']) <= 5:
+            h['judgement'] += f'/比較{i}位'
+    return {
+        'version': 'ability_blend_2027_v1', 'official': False,
+        'ranked_count': len(selected),
+        'top5': [h['horse_number'] for h in selected[:5]],
+        'ranking': [{k: h[k] for k in ('horse_id','horse_number','horse_name',
+                     'rank','trial_rank','trial_score')} for h in selected],
+    }
+
+
+def past_date(value):
+    try:
+        return datetime.strptime(str(value), '%Y-%m-%d').date()
+    except (TypeError, ValueError):
+        return None
+
+
+def previous_input(runner):
+    # 馬番の再利用による誤対応と、別日付の前走情報の取り込みを防ぐ。
+    hid = get_id(runner)
+    record = previous_index['id'].get(hid) if hid else None
+    if not record or not record.get('previous_race_available'):
+        return {}
+    p = record.get('previous_race')
+    if not isinstance(p, dict):
+        return {}
+    when, target = past_date(p.get('date')), past_date(race.get('race_date'))
+    if (not when or not target or when >= target
+            or not p.get('race_id') or str(p['race_id']) == race_id):
+        return {}
+    # 克服材料の件数は対象レース・課題・出典が一致する確認済み情報だけで算出。
+    verified = []
+    seen = set()
+    for item in p.get('verified_overcoming_evidence') or []:
+        if not isinstance(item, dict):
+            continue
+        issue = item.get('issue')
+        fact = item.get('fact')
+        if (item.get('status') == 'confirmed' and item.get('kind') == 'issue_resolution'
+                and str(item.get('target_race_id')) == race_id
+                and isinstance(item.get('source'), str) and item['source'].strip()
+                and isinstance(fact, str) and fact.strip()
+                and isinstance(issue, str) and issue in normalize_list(p.get('issues'))
+                and issue not in seen):
+            verified.append(fact.strip())
+            seen.add(issue)
+    return dict(record, previous_race=dict(p, overcoming_materials=verified))
+
+
+def observed_pattern(r):
+    # 前走の事実に限定。馬群の不利、出遅れ、失速の原因は推測しない。
+    rank = str(r.get('rank') or '').strip()
+    gap = str(r.get('margin') if r.get('margin') is not None else '').strip()
+    passing = str(r.get('passing') or '').strip()
+    if not (re.fullmatch(r'[1-9][0-9]?', rank)
+            and re.fullmatch(r'-?[0-9]+(?:[.][0-9]+)?', gap)
+            and re.fullmatch(r'[1-9][0-9]?(?:-[1-9][0-9]?)*', passing)):
+        return None
+    positions = list(map(int, passing.split('-')))
+    first, last = positions[0], positions[-1]
+    finish, margin = int(rank), float(gap)
+    if finish > 1 and margin < 0:
+        return None
+    patterns = []
+    if finish > 1 and margin >= 1.0:
+        if finish - last >= 3:
+            patterns.append('最終通過から3つ以上順位低下')
+        if last - first >= 3:
+            patterns.append('道中で3つ以上順位低下')
+        if last >= 7:
+            patterns.append('最終通過7番手以降で1秒以上の着差')
+    return patterns, last, finish, margin
+
+
+def review_history(prev, ability, runner):
+    result = {'status': 'unknown', 'patterns': [], 'repeat': [],
+              'other_runs': [], 'checks': [], 'confirmed': []}
+    if not prev:
+        return result
+    p = prev['previous_race']
+    result['checks'] = normalize_list(p.get('overcoming_checks'))
+    result['confirmed'] = normalize_list(p.get('overcoming_materials'))
+    result['previous_id'] = str(p['race_id'])
+    result['non_starts'] = prev.get('non_starts') or []
+    observed = observed_pattern(p)
+    if not observed:
+        return result
+    patterns, last, finish, gap = observed
+    result.update(patterns=patterns, status='candidate' if patterns else 'no_trigger')
+    if not patterns:
+        return result
+    result['observation'] = f'最終通過{last}番手→{finish}着、着差{gap:.1f}秒'
+    if (get_id(ability) != get_id(runner) or
+            str(ability_data.get('target_race_id') or '') != race_id
+            or not target_distance or target_surface not in ('芝', 'ダート')):
+        return result
+    cutoff = past_date(p.get('date'))
+    seen = set()
+    for row in get_analysis_rows(ability):
+        rid = str(row.get('race_id') or '').strip()
+        when = past_date(row.get('date'))
+        if (not rid or rid in seen or rid in (race_id, str(p['race_id']))
+                or not when or when >= cutoff or get_row_surface(row) != target_surface
+                or get_row_distance(row) != target_distance):
+            continue
+        other = observed_pattern(row)
+        if not other:
+            continue
+        seen.add(rid)
+        labels, pos, rank, diff = other
+        info = {'race_id': rid, 'date': row['date'], 'meeting': get_row_meeting(row),
+                'last_position': pos, 'finish': rank, 'margin': diff}
+        shared = sorted(set(patterns).intersection(labels))
+        if shared:
+            result['repeat'].append(dict(info, patterns=shared))
+        elif rank <= 3 and (rank == 1 or diff <= 0.7):
+            result['other_runs'].append(info)
+    return result
+
+
+def add_history_review(h, info):
+    h['issue_review_2027'] = info
+    if info.get('non_starts'):
+        h['reasons'].append('取消・除外を実走から除外。前走ID ' + info['previous_id'])
+    if info['status'] == 'unknown':
+        h['reasons'].append('前走の着差・通過順による再確認は資料不足')
+    if info['patterns']:
+        h['reasons'].append('前走観測 ' + info['observation'] + '／' + '・'.join(info['patterns']))
+        h['reasons'].append('今回と同じ芝ダート・距離での過去の同傾向 '
+                            + str(len(info['repeat'])) + '走、好走例 '
+                            + str(len(info['other_runs'])) + '走。原因と克服は別途確認')
+        if not info['confirmed']:
+            h['previous_review_pending'] = True
+            h['previous_review_candidates'] = list(dict.fromkeys(
+                h['previous_review_candidates'] + info['patterns']))
+            h['previous_review_status'] = '課題候補・克服未確認'
+    for fact in info['confirmed']:
+        h['reasons'].append('確認済みの克服材料 ' + fact)
+
+
 # 最終統合
 results = []
 for runner in runners:
     ability = find_horse(ability_index, runner)
-    previous_horse = find_horse(previous_index, runner)
+    previous_horse = previous_input(runner)
+    history_check = review_history(previous_horse, ability, runner)
+    review_source = (previous_horse or {}).get('previous_race') or {}
+    review_candidates = normalize_list(review_source.get('issue_candidates'))
+    review_pending = bool(review_candidates or '未確認' in str(review_source.get('issue_summary') or ''))
     pace = find_horse(pace_index, runner)
     blood = find_horse(blood_index, runner)
     body_fallback = find_horse(body_weight_index, runner)
@@ -1329,8 +1501,14 @@ for runner in runners:
         'noise_flags': noise_flags,
         'reasons': reasons,
         'rank': None,
+        'previous_review_pending': review_pending,
+        'previous_review_candidates': review_candidates,
+        'previous_review_status': review_source.get('issue_summary') or '不明',
         'judgement': '',
     })
+
+
+    add_history_review(results[-1], history_check)
 
 
 # ランキング
@@ -1373,11 +1551,58 @@ for horse in unknown_results:
 results = known_results + unknown_results
 
 
+# 2027年用の確認欄。順位、発揮率、買い目には加算しない。
+def review_predictions(rows, previous_ok, pace):
+    ordered = sorted(
+        (h for h in rows if h['ability_score'] is not None and h['rank'] is not None),
+        key=lambda h: (-h['ability_score'], horse_number_sort_value(h['horse_number'])))
+    ranks = {id(h): n for n, h in enumerate(ordered, 1)}
+    report = {
+        'version': 'review_2027_v1', 'previous_input_valid': previous_ok,
+        'ability_review': [], 'pending': [], 'limited_evidence': [],
+        'unranked': [], 'pace_review': pace == 'ハイ',
+        'confirmed_issue_horses': 0, 'resolution_horses': 0,
+    }
+    for h in rows:
+        n = h['horse_number']
+        ar = ranks.get(id(h))
+        h['review_ability_rank'] = ar
+        alerts = []
+        if ar is not None and ar <= 2 and h['rank'] > 5:
+            report['ability_review'].append(n)
+            alerts.append('能力上位・圏外')
+            h['reasons'].append(f"能力{ar}位→最終{h['rank']}位。発揮率と条件根拠を再確認")
+        if h['rank'] is None:
+            report['unranked'].append(n)
+        if any('評価可能な過去走は1走のみ' in str(s) for s in h['noise_flags']):
+            report['limited_evidence'].append(n)
+            if h['rank'] in (1, 2):
+                alerts.append('実績1走')
+        if h['previous_issue_count']:
+            report['confirmed_issue_horses'] += 1
+        if h['overcoming_material_count'] and h['previous_issue_count']:
+            report['resolution_horses'] += 1
+        if h['previous_review_pending']:
+            report['pending'].append(n)
+            if h['previous_review_candidates'] and h['rank'] in (1, 2, 3, 4, 5):
+                alerts.append('課題未確認')
+        if not previous_ok:
+            alerts.append('前走入力不明')
+        if report['pace_review']:
+            h['reasons'].append('ハイ想定。逃げ候補の競り合いとミドル時の位置取りも確認')
+        h['review_alerts'] = alerts
+        if alerts:
+            h['judgement'] += '/' + '/'.join(alerts)
+    return report
+
+
+race_review = review_predictions(results, previous_ok, base_pace)
+
 # 接続状況
 ability_record_connected = sum(1 for runner in runners if find_horse(ability_index, runner))
 ability_known_count = sum(1 for horse in results if horse['ability_known'])
 ability_unknown_count = len(results) - ability_known_count
-previous_connected = sum(1 for runner in runners if find_horse(previous_index, runner))
+previous_connected = sum(1 for runner in runners if previous_input(runner))
 pace_connected = sum(1 for runner in runners if find_horse(pace_index, runner))
 blood_connected = sum(1 for runner in runners if find_horse(blood_index, runner))
 time_fit_connected = sum(1 for runner in runners if find_horse(time_fit_index, runner))
@@ -1734,6 +1959,9 @@ except (KeyError, TypeError, ValueError, AttributeError, ArithmeticError) as err
     # 比較用の入力異常で正式予想の保存を止めない。
     comparison = {'version': 'd_shadow_v1', 'official': False,
                   'status': 'invalid_input', 'error': type(error).__name__}
+output['race_review'] = race_review
+output['comparison_2027'] = compare_2027(results)
+print('2027 comparison:', output['comparison_2027']['top5'])
 output['d_comparison'] = comparison
 print('D comparison:', comparison['status'], comparison.get('top5', {}))
 
